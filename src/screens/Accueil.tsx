@@ -15,7 +15,7 @@ function Paysage() {
     <svg className="paysage" viewBox="0 0 375 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
         <linearGradient id="cielh" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3a1644" /><stop offset=".62" stopColor="#b23a5c" /><stop offset="1" stopColor="#ff8a66" />
+          <stop offset="0" stopColor="#2a1030" /><stop offset=".62" stopColor="#b23a5c" /><stop offset="1" stopColor="#ff8a66" />
         </linearGradient>
       </defs>
       <rect width="375" height="300" fill="url(#cielh)" />

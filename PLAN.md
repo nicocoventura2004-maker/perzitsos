@@ -14,7 +14,7 @@
 - Les sons à l'oreille. Les plus loin du rythme visé : « Ao iderēbā », « hūra », « Kesīr umbi », « Kirimvose, yn… geros! », « Pōnte izūgi ».
 
 ## Choix à connaître
-- Bug d'iOS au lancement (bugs.webkit.org 313800) : la page est trop courte de la hauteur de la zone de l'heure, et la bande du bas ne peut pas être dessinée. `src/lib/ecran.ts` le détecte et retire la marge du bas en double. Il reste environ 28 points de trop. Seul autre remède connu : retirer `black-translucent` de `index.html`, puis supprimer et remettre l'icône (la progression du téléphone est perdue, et le ciel ne passe plus derrière l'heure).
+- Bas de l'écran sur iPhone : avec `apple-mobile-web-app-status-bar-style` à `black-translucent`, iOS amputait la page de la hauteur de la zone de l'heure et laissait une bande vide en bas (bugs.webkit.org 313800, 317153). Réglage remis à `default`, comme Xué : la page commence sous l'heure et va jusqu'en bas. iOS lit ce réglage quand on ajoute l'icône : il faut la remettre, après une copie de la progression (Réglages). `src/lib/ecran.ts` limite l'écart pour l'ancienne icône.
 - Les formes seules des exercices « Mets à la bonne forme » n'ont pas de son.
 - Une carte ratée revient deux fois au plus dans la séance, puis le lendemain.
 - Comprendre un mot : le lire d'abord, l'écouter la fois d'après.

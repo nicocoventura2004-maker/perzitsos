@@ -25,7 +25,9 @@ export default defineConfig({
         orientation: 'portrait',
         background_color: '#2a1030',
         theme_color: '#2a1030',
-        start_url: base,
+        id: base,
+        // ?barre=2 : icône ajoutée depuis que la page commence sous l'heure (voir src/lib/ecran.ts)
+        start_url: `${base}?barre=2`,
         scope: base,
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },

@@ -20,6 +20,7 @@
 }
 /* Bug d'iOS au lancement : voir src/lib/ecran.ts */
 .page-courte { --bas: 0px; }
+.page-sous-heure { --haut: 0px; }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html { background: var(--nuit); -webkit-text-size-adjust: 100%; }
 body {
@@ -81,7 +82,7 @@ p { text-wrap: pretty; }
 .serie-mini { display: flex; align-items: center; gap: 4px; background: rgba(42, 16, 48, 0.75); padding: 7px 14px 7px 9px; border-radius: 22px; font: 600 22px/1 var(--hv); }
 .accueil { position: relative; }
 .accueil > * { position: relative; }
-.accueil > .paysage { position: absolute; left: -18px; top: calc(-14px - var(--haut)); width: calc(100% + 36px); height: calc(236px + var(--haut)); }
+.accueil > .paysage { position: absolute; left: -18px; top: calc(-14px - var(--haut)); width: calc(100% + 36px); height: calc(236px + var(--haut)); -webkit-mask-image: linear-gradient(transparent, #000 90px); mask-image: linear-gradient(transparent, #000 90px); }
 .salut { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .salut-dragon { flex: none; line-height: 0; }
 .salut-dragon:not(.c0) .d-corps { animation: d-saut 0.6s ease-out; }
@@ -105,7 +106,7 @@ p { text-wrap: pretty; }
 .volcan-page { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
 .volcan-page::-webkit-scrollbar, .chaine::-webkit-scrollbar, .filtres::-webkit-scrollbar { display: none; }
 .carte { display: block; width: 100%; padding-top: calc(96px + var(--haut)); background: #3a1644; }
-.volcan-tete { position: absolute; inset: 0 0 auto; padding: calc(8px + var(--haut)) 18px 30px; background: linear-gradient(#3a1644 78%, rgba(58, 22, 68, 0)); pointer-events: none; }
+.volcan-tete { position: absolute; inset: 0 0 auto; padding: calc(8px + var(--haut)) 18px 30px; background: linear-gradient(var(--nuit), #3a1644 40%, #3a1644 78%, rgba(58, 22, 68, 0)); pointer-events: none; }
 .volcan-tete > * { pointer-events: auto; }
 .volcan-tete > p { color: #f3c3c8; font-size: 15px; }
 .volcan-tete h1 { font-size: 27px; margin: 1px 0 4px; }
