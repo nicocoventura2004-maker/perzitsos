@@ -3,7 +3,7 @@
 ## État au 19 décembre 2026
 - Plan des 14 volcans validé (`C:\High Valyrian\app\plan-lecons.txt`). Volcans 1 à 3 construits : 36 leçons, 145 mots, 492 sons.
 - Faits : leçons, « Je connais déjà », révisions, entraînement, lexique et grammaire, progrès, série, fêtes, réveil des volcans, copie de la progression par fichier, hors ligne.
-- Pas encore en ligne : publication en cours sur GitHub Pages.
+- En ligne depuis le 19 décembre 2026 : https://nicocoventura2004-maker.github.io/perzitsos/ . Cette adresse ne change plus : la progression du téléphone y est liée.
 
 ## Vérifié
 - Les 36 leçons jouées en entier avec les bonnes réponses, à 375 px, sans défaut. Les 145 fiches ouvertes.
@@ -14,12 +14,13 @@
 - Les sons à l'oreille. Les plus loin du rythme visé : « Ao iderēbā », « hūra », « Kesīr umbi », « Kirimvose, yn… geros! », « Pōnte izūgi ».
 
 ## Choix à connaître
+- Bug d'iOS au lancement (bugs.webkit.org 313800) : la page est trop courte de la hauteur de la zone de l'heure, et la bande du bas ne peut pas être dessinée. `src/lib/ecran.ts` le détecte et retire la marge du bas en double. Il reste environ 28 points de trop. Seul autre remède connu : retirer `black-translucent` de `index.html`, puis supprimer et remettre l'icône (la progression du téléphone est perdue, et le ciel ne passe plus derrière l'heure).
 - Les formes seules des exercices « Mets à la bonne forme » n'ont pas de son.
 - Une carte ratée revient deux fois au plus dans la séance, puis le lendemain.
 - Comprendre un mot : le lire d'abord, l'écouter la fois d'après.
 - Licence des sons du wiki inconnue : ne pas les publier. L'app n'utilise que la voix Azure.
 
 ## Suite
-1. Mise en ligne, essai sur iPhone, corrections.
+1. Essai sur iPhone, corrections.
 2. Sur PC : tableau et script Google pour les feedbacks et la sauvegarde en ligne (`src/config.ts`, `FEEDBACK_URL`).
 3. Volcans 4 à 10, puis 11 à 14 et les glyphes.

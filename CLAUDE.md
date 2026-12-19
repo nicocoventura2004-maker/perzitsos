@@ -12,6 +12,7 @@ PWA en français pour apprendre le haut-valyrien sur iPhone, pour son propriéta
 - `src/data/lecons1.ts` à `lecons3.ts` : les 36 leçons ; `lecons.ts` : volcans et mots ; `formes.json` : tableaux du dictionnaire, faits par `scripts/formes.py`, ne pas modifier à la main
 - `src/lib/juger.ts` : correction des réponses (accent oublié, mauvaise fin, ordre, aide) ; `parcours.ts` : étapes d'une leçon ; `srs.ts` : révisions ; `store.ts` et `migrate.ts` : sauvegarde (`perzitsos:v1`)
 - `src/lib/speech.ts` : sons et cache hors ligne ; `update.ts` : mises à jour, jamais pendant une leçon
+- `src/lib/ecran.ts` : page trop courte au lancement sur iPhone (bug d’iOS)
 - `src/components/Dragon.tsx` : mascotte ; `VolcanDessin.tsx` : volcan
 
 ## Règles

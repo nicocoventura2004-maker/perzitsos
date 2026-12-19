@@ -5,7 +5,32 @@ export type Fete = 'danse' | 'looping' | 'envol' | 'souffle' | 'oeuf'
 const AILE = 'M78 128 C44 66 18 70 4 104 C18 100 25 108 27 122 C38 114 47 121 50 136 C59 129 69 135 78 150Z'
 const CORNE = 'M70 44 C64 22 52 12 38 10 C39 30 46 48 58 60Z'
 const OREILLE = 'M52 80 L31 72 L41 88 L28 98 L54 104Z'
+const PATTE = 'M69 143 Q68 155 80 157'
 const MIROIR = 'translate(200 0) scale(-1 1)'
+
+// Ongles ronds posés sur la patte : on les voit sur le ventre, les ailes et le fond
+const Ongle = ({ x, y, r, l = 4.2 }: { x: number; y: number; r: number; l?: number }) => (
+  <ellipse cx={x} cy={y} rx={l} ry="2.5" fill="#fff1d6" transform={`rotate(${r} ${x} ${y})`} />
+)
+// Petite patte de gauche, avec un contour plus foncé qui la détache du corps
+const Patte = () => (
+  <>
+    <path d={PATTE} fill="none" stroke="#d63f2c" strokeWidth="19" strokeLinecap="round" />
+    <circle cx="82" cy="157" r="13" fill="#d63f2c" />
+    <path d={PATTE} fill="none" stroke="#ff5a3c" strokeWidth="14" strokeLinecap="round" />
+    <circle cx="82" cy="157" r="10.5" fill="#ff5a3c" />
+    <Ongle x={89.1} y={161.6} r={33} />
+    <Ongle x={84.2} y={165.2} r={75} />
+    <Ongle x={78.1} y={164.6} r={117} />
+  </>
+)
+const Ongles = () => (
+  <>
+    <Ongle x={62} y={211.5} r={90} l={4.6} />
+    <Ongle x={73} y={213} r={90} l={4.6} />
+    <Ongle x={84} y={211.5} r={90} l={4.6} />
+  </>
+)
 
 export function Dragon({ humeur = 'content', taille = 160, fete }: { humeur?: Humeur; taille?: number; fete?: Fete }) {
   const dort = humeur === 'dort'
@@ -22,8 +47,17 @@ export function Dragon({ humeur = 'content', taille = 160, fete }: { humeur?: Hu
         <ellipse cx="100" cy="162" rx="43" ry="46" fill="#ff5a3c" />
         <ellipse cx="100" cy="170" rx="27" ry="36" fill="#ffd2bf" />
         <path d="M78 156 H122 M75 170 H125 M78 184 H122" stroke="#ff5a3c" strokeWidth="3" opacity=".45" />
-        <ellipse cx="74" cy="205" rx="20" ry="11" fill="#ff5a3c" />
-        <ellipse cx="126" cy="205" rx="20" ry="11" fill="#ff5a3c" />
+        {/* Dans l'œuf, les pieds dépasseraient sous la coquille */}
+        {fete !== 'oeuf' && (
+          <>
+            <ellipse cx="74" cy="205" rx="20" ry="11" fill="#ff5a3c" />
+            <ellipse cx="126" cy="205" rx="20" ry="11" fill="#ff5a3c" />
+            <Ongles />
+            <g transform={MIROIR}><Ongles /></g>
+          </>
+        )}
+        <g className="d-patte-g"><Patte /></g>
+        <g className="d-patte-d"><g transform={MIROIR}><Patte /></g></g>
         <g className="d-tete">
           <path d={CORNE} fill="#ffd2bf" />
           <path d={CORNE} fill="#ffd2bf" transform={MIROIR} />

@@ -18,6 +18,8 @@
   --vh: 100dvh;
   color-scheme: dark;
 }
+/* Bug d'iOS au lancement : voir src/lib/ecran.ts */
+.page-courte { --bas: 0px; }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html { background: var(--nuit); -webkit-text-size-adjust: 100%; }
 body {
@@ -385,6 +387,10 @@ p { text-wrap: pretty; }
 @keyframes d-aile-d { 50% { transform: rotate(-7deg); } }
 .d-queue { transform-origin: 128px 186px; animation: d-queue 2.6s ease-in-out infinite alternate; }
 @keyframes d-queue { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
+.d-patte-g { transform-origin: 69px 143px; animation: d-patte 3.2s ease-in-out infinite; }
+.d-patte-d { transform-origin: 131px 143px; animation: d-patte-d 3.2s ease-in-out infinite; }
+@keyframes d-patte { 50% { transform: rotate(-6deg); } }
+@keyframes d-patte-d { 50% { transform: rotate(6deg); } }
 .d-tete { transform-origin: 100px 122px; }
 .d-yeux { transform-origin: 100px 70px; animation: d-cligne 4.6s infinite; }
 @keyframes d-cligne { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.08); } }
@@ -401,6 +407,10 @@ p { text-wrap: pretty; }
 .fete-danse .d-aile-d, .fete-envol .d-aile-d { animation: f-bat-d 0.5s ease-in-out infinite alternate; }
 @keyframes f-bat { from { transform: rotate(-16deg); } to { transform: rotate(20deg); } }
 @keyframes f-bat-d { from { transform: rotate(16deg); } to { transform: rotate(-20deg); } }
+.fete-danse .d-patte-g, .fete-envol .d-patte-g { animation: f-patte 0.5s ease-in-out infinite alternate; }
+.fete-danse .d-patte-d, .fete-envol .d-patte-d { animation: f-patte-d 0.5s ease-in-out infinite alternate; }
+@keyframes f-patte { from { transform: rotate(70deg); } to { transform: rotate(125deg); } }
+@keyframes f-patte-d { from { transform: rotate(-70deg); } to { transform: rotate(-125deg); } }
 .fete-looping .d-corps { transform-origin: 100px 120px; animation: f-loop 3s ease-in-out infinite; }
 @keyframes f-loop { 0%, 12%, 72%, 100% { transform: none; } 18% { transform: translateY(8px) scale(1.06, 0.9); } 60% { transform: translateY(-14px) rotate(360deg); } 66% { transform: translateY(6px) rotate(360deg) scale(1.05, 0.93); } 72.01% { transform: none; } }
 .fete-envol .d-corps { animation: f-envol 2.6s ease-in-out infinite; }
