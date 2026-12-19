@@ -1,20 +1,24 @@
-// Les volcans : une chaîne de 14 sommets en haut, et le volcan choisi avec ses leçons le long de la lave.
+// Les volcans : une chaîne de 14 sommets en haut, et le volcan choisi. On le grimpe leçon par leçon, la lave monte ;
+// une fois au cratère il entre en éruption, et il y reste.
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../components/icons'
+import { Lave, Panache, Roches } from '../components/VolcanDessin'
 import { leconsDu, LECON_PAR_ID, VOLCANS, type Lecon } from '../data/lecons'
 import { ouverte, prochaineLecon } from '../lib/srs'
-import { useAppState } from '../lib/store'
+import { getState, useAppState } from '../lib/store'
 
 const PAS = 74
 const HAUT = 250
-// Position de chaque leçon : la lave serpente, plus large vers le bas
-const point = (i: number) => ({ x: 170 + (i % 2 ? 1 : -1) * Math.min(62, 26 + i * 6), y: HAUT + i * PAS })
+const H = HAUT + 11 * PAS + 190
+// On grimpe : la première leçon est en bas, la douzième juste sous le cratère
+const point = (i: number) => ({ x: 170 + (i % 2 ? 1 : -1) * Math.min(62, 26 + (11 - i) * 6), y: HAUT + (11 - i) * PAS })
 
-function chemin(n: number): string {
-  let d = 'M169 196'
-  let [px, py] = [169, 196]
-  for (let i = 0; i < n; i++) {
-    const { x, y } = point(i)
+/** Chemin de lave depuis le pied du volcan jusqu'à la n-ième leçon, et jusqu'au cratère s'il est terminé. */
+function chemin(n: number, cratere = false): string {
+  let d = `M170 ${H + 10}`
+  let [px, py] = [170, H + 10]
+  const etapes = Array.from({ length: n }, (_, i) => point(i))
+  for (const { x, y } of cratere ? [...etapes, { x: 169, y: 198 }] : etapes) {
     d += ` C${px} ${py + (y - py) * 0.55} ${x} ${y - (y - py) * 0.55} ${x} ${y}`
     ;[px, py] = [x, y]
   }
@@ -62,9 +66,10 @@ export function Volcans({ ouvrir }: { ouvrir: (id: string) => void }) {
     const p = page.current
     if (!p) return
     if (g) p.scrollTop += g.getBoundingClientRect().top - p.getBoundingClientRect().top - p.clientHeight * 0.45
-    else p.scrollTop = 0
+    // Pas encore ouvert : le pied. Terminé ou sans leçons : le cratère
+    else p.scrollTop = leconsDu(n).some((l) => !getState().lecons[l.id]) ? p.scrollHeight : 0
   }, [n])
-  const h = HAUT + 11 * PAS + 190
+  const h = H
 
   return (
     <div className="ecran-volcan">
@@ -78,17 +83,28 @@ export function Volcans({ ouvrir }: { ouvrir: (id: string) => void }) {
           <rect width="340" height={h} fill="url(#cielv)" />
           <circle cx="292" cy="190" r="30" fill="#ffd2bf" opacity=".85" />
           <path d={`M0 400 L48 318 L72 318 L120 400 L176 340 L196 340 L258 410 L300 352 L318 352 L340 384 V${h} H0Z`} fill="#8d2f5c" />
-          {(fini(n) || !ls.length) && <path className="fumee" d="M140 180 C118 144 168 130 144 96 C190 112 176 146 196 156 C206 168 198 184 190 192Z" fill="#f3c3c8" opacity=".45" />}
+          {fini(n) && <Panache x={169} y={188} r={17} />}
+          {!ls.length && <path className="fumee" d="M140 180 C118 144 168 130 144 96 C190 112 176 146 196 156 C206 168 198 184 190 192Z" fill="#f3c3c8" opacity=".45" />}
           <path d={`M-60 ${h} C10 ${h * 0.62} 92 400 132 198 L206 198 C246 400 330 ${h * 0.62} 400 ${h}Z`} fill="#4a1c50" />
           <path d={`M206 198 C246 400 330 ${h * 0.62} 400 ${h} H230 C236 800 196 400 178 198Z`} fill="#36123e" opacity=".75" />
           <ellipse cx="169" cy="198" rx="37" ry="9" fill="#ffb199" />
-          <ellipse cx="169" cy="200" rx="28" ry="6" fill={faites ? '#ff5a3c' : '#7a1f3c'} />
-          {fini(n) && <path className="jet-petit" d="M156 198 C150 168 158 150 169 130 C180 150 188 168 182 198Z" fill="#ff5a3c" />}
+          <ellipse cx="169" cy="200" rx="28" ry="6" fill="#7a1f3c" />
+          <ellipse cx="169" cy="200" rx="28" ry="6" fill="#ff5a3c" opacity={faites / 12} />
+          {fini(n) && (
+            <>
+              <path className="jet-petit" d="M150 199 C142 168 150 146 157 124 C163 140 166 128 170 108 C175 130 178 140 184 128 C190 150 196 170 188 199Z" fill="#ff5a3c" />
+              <path className="jet-petit vif" d="M160 199 C156 178 162 160 169 142 C177 160 182 178 178 199Z" fill="#ffc46b" />
+              <Roches x={169} y={194} />
+              {/* Deux rivières juste à l'intérieur des flancs */}
+              <Lave d={`M146 202 C108 400 30 ${h * 0.62} -34 ${h}`} l={8} />
+              <Lave d={`M192 202 C230 400 310 ${h * 0.62} 374 ${h}`} l={8} />
+            </>
+          )}
           {ls.length > 0 && (
             <>
-              <path d={chemin(12)} fill="none" stroke="#2a1030" strokeWidth="13" strokeLinecap="round" opacity=".55" />
-              {(faites > 0 || suite?.volcan === n) && <path className="lave" d={chemin(Math.min(12, faites + (suite?.volcan === n ? 1 : 0)))} fill="none" stroke="#ff5a3c" strokeWidth="13" strokeLinecap="round" />}
-              {faites > 0 && <path className="lave-claire" d={chemin(faites)} fill="none" stroke="#ffc9a8" strokeWidth="4" strokeLinecap="round" />}
+              <path d={chemin(12, true)} fill="none" stroke="#2a1030" strokeWidth="13" strokeLinecap="round" opacity=".55" />
+              {fini(n) && <Lave d={chemin(12, true)} l={15} classe="descend" />}
+              {!fini(n) && (faites > 0 || suite?.volcan === n) && <Lave d={chemin(Math.min(12, faites + (suite?.volcan === n ? 1 : 0)))} l={12} />}
               {ls.map((l, i) => {
                 const { x, y } = point(i)
                 const faite = !!s.lecons[l.id]
@@ -123,7 +139,7 @@ export function Volcans({ ouvrir }: { ouvrir: (id: string) => void }) {
             <p>{s.lecons[cible.id] ? 'Leçon déjà faite' : suite?.id === cible.id ? (s.cours?.lecon === cible.id && s.cours.faites > 0 ? 'Leçon en cours' : 'Prochaine leçon') : `Leçon ${cible.rang}`}</p>
             <b>{cible.titre}</b>
           </div>
-          {ouverte(s, cible.id) ? <button className="btn principal" onClick={() => ouvrir(cible.id)}>{s.lecons[cible.id] ? 'Refaire' : 'Partir'}</button> : <span className="verrou">Plus tard</span>}
+          {ouverte(s, cible.id) ? <button className="btn principal" onClick={() => ouvrir(cible.id)}>{s.lecons[cible.id] ? 'Refaire' : 'Commencer'}</button> : <span className="verrou">Plus tard</span>}
         </div>
       ) : !ls.length ? (
         <div className="panneau"><div><p>Ce volcan dort encore</p><b>Ses leçons arrivent bientôt</b></div></div>

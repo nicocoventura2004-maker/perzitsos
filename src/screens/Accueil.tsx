@@ -76,7 +76,7 @@ export function Accueil({ lecon, reviser, onglet }: { lecon: (id: string) => voi
             <h2>{l.titre}</h2>
             <p>{l.regle}</p>
           </div>
-          <button className={'btn ' + (dues.length ? 'second' : 'principal')} onClick={() => lecon(l.id)}>{enCours ? 'Reprendre' : 'Partir'}</button>
+          <button className={'btn ' + (dues.length ? 'second' : 'principal')} onClick={() => lecon(l.id)}>{enCours ? 'Reprendre' : 'Commencer'}</button>
         </section>
       ) : (
         <section className="carte-jour">

@@ -255,17 +255,45 @@ p { text-wrap: pretty; }
 .liste-mots { font-size: 20px; color: var(--braise); }
 .plein > .btn.large { flex: none; max-width: 400px; margin-top: 10px; }
 .reveil { padding: 0; max-width: none; }
-.volcan { position: absolute; inset: 0; width: 100%; height: 100%; }
-.reveil-texte { position: relative; margin-top: auto; width: 100%; max-width: 560px; align-self: center; padding: 70px 22px calc(20px + var(--bas)); display: flex; flex-direction: column; gap: 8px; background: linear-gradient(rgba(42, 16, 48, 0), rgba(42, 16, 48, 0.92) 70px, var(--nuit)); animation: monte 0.8s 1.4s ease-out both; }
+.reveil-texte { position: relative; margin-top: auto; width: 100%; max-width: 560px; align-self: center; padding: 70px 22px calc(20px + var(--bas)); display: flex; flex-direction: column; gap: 8px; background: linear-gradient(rgba(42, 16, 48, 0), rgba(42, 16, 48, 0.92) 70px, var(--nuit)); animation: monte 0.8s 3s ease-out both; }
 .citation { font-size: 23px; line-height: 1.3; color: var(--braise); }
-.jet { transform-box: fill-box; transform-origin: 50% 100%; animation: jet 1.2s cubic-bezier(0.2, 1.4, 0.5, 1) 0.3s both, jet-vit 1.1s ease-in-out 1.5s infinite alternate; }
-@keyframes jet { from { transform: scale(0.6, 0); } }
-@keyframes jet-vit { to { transform: scale(1.06, 0.93); } }
-.braise { animation: braise 1.8s ease-out infinite; transform-box: fill-box; }
-.b1 { animation-delay: 0.4s; } .b2 { animation-delay: 0.8s; } .b3 { animation-delay: 1.3s; }
-@keyframes braise { from { transform: translateY(40px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-40px); opacity: 0; } }
-.coulee { stroke-dasharray: 900; animation: coule 2.4s ease-in 0.8s both; }
-@keyframes coule { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+
+/* Éruption : le volcan tremble, explose à 1,2 s, puis coule sans fin */
+.eruption { position: absolute; inset: 0; overflow: hidden; background: #3a1644; --t: 1.2s; }
+.volcan { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); animation: gronde 1.2s linear both, secousse 0.9s var(--t) ease-out; }
+@keyframes gronde { 0%, 12% { transform: none; } 20% { transform: translate(-1px, 1px); } 28% { transform: translate(1px, 0); } 36% { transform: translate(-2px, 0); } 44% { transform: translate(2px, 1px); } 52% { transform: translate(-2px, -1px); } 60% { transform: translate(3px, 0); } 68% { transform: translate(-3px, 1px); } 76% { transform: translate(3px, -1px); } 84% { transform: translate(-4px, 1px); } 92% { transform: translate(4px, 0); } 100% { transform: none; } }
+@keyframes secousse { 0% { transform: translateY(10px) scale(1.05); } 12% { transform: translate(-9px, -6px) scale(1.04); } 25% { transform: translate(8px, 5px) scale(1.03); } 40% { transform: translate(-6px, 3px) scale(1.02); } 58% { transform: translate(4px, -2px); } 78% { transform: translate(-2px, 1px); } 100% { transform: none; } }
+.eclair { position: absolute; inset: 0; background: radial-gradient(circle at 50% 28%, #fff1d6, #ffc46b 45%, #ff5a3c); opacity: 0; animation: eclair 0.65s var(--t) ease-out; }
+@keyframes eclair { from { opacity: 0.9; } to { opacity: 0; } }
+.onde { opacity: 0; transform-box: fill-box; transform-origin: center; animation: onde 0.9s var(--t) ease-out; }
+@keyframes onde { from { opacity: 0.9; transform: scale(0.4); } to { opacity: 0; transform: scale(7); } }
+.lueur { animation: lueur-vient 0.5s var(--t) ease-out backwards, lueur 1.6s calc(var(--t) + 0.5s) ease-in-out infinite alternate; }
+@keyframes lueur-vient { from { opacity: 0; } }
+@keyframes lueur { to { opacity: 0.7; } }
+.braises { animation: braises 1.2s ease-in backwards; }
+@keyframes braises { from { opacity: 0; } }
+.jet { transform-box: fill-box; transform-origin: 50% 100%; animation: jet 0.7s var(--t) cubic-bezier(0.15, 1.5, 0.4, 1) backwards, jet-vit 0.5s calc(var(--t) + 0.7s) ease-in-out infinite alternate; }
+@keyframes jet { from { transform: scale(0.5, 0); } }
+@keyframes jet-vit { to { transform: scale(1.08, 0.88); } }
+.roche { animation: roche-x var(--d) calc(var(--t, 0s) + var(--r)) linear infinite backwards; }
+.roche-y { opacity: 0; animation: roche-y var(--d) calc(var(--t, 0s) + var(--r)) infinite; }
+@keyframes roche-x { to { transform: translateX(var(--dx)); } }
+@keyframes roche-y { 0% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); } 42% { opacity: 1; transform: translateY(var(--h)); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); } 92% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--b)); } }
+.bouffee { opacity: 0; animation: bouffee 4.5s calc(var(--t, 0s) + var(--r)) ease-out infinite; }
+@keyframes bouffee { 0% { opacity: 0; transform: scale(0.4); } 15% { opacity: 0.5; } 100% { opacity: 0; transform: translate(var(--dx), var(--h)) scale(2.4); } }
+.eruption .rive { stroke-dasharray: 1000 1100; animation: coule 2.2s calc(var(--t) + 0.35s) cubic-bezier(0.4, 0.1, 0.5, 1) backwards; }
+.eruption .r2 .rive, .eruption .r3 .rive { animation-duration: 3s; }
+@keyframes coule { from { stroke-dashoffset: 1060; } }
+.courant { stroke-dasharray: 26 34; animation: courant 1.7s linear infinite; }
+.courant.vif { stroke-dasharray: 10 50; animation-duration: 1.1s; }
+/* Le chemin est tracé du pied au cratère : la lave y monte, puis redescend une fois le volcan terminé */
+.descend .courant { animation-direction: reverse; }
+@keyframes courant { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+.eruption .courant { animation: courant 1.7s linear infinite, courant-vient 0.6s calc(var(--t) + 2s) backwards; }
+@keyframes courant-vient { from { opacity: 0; } }
+.jet-petit { transform-box: fill-box; transform-origin: 50% 100%; animation: jet-vit 0.6s ease-in-out infinite alternate; }
+.jet-petit.vif { animation-duration: 0.42s; }
+.sommet.eveille .s-feu { transform-box: fill-box; transform-origin: 50% 100%; animation: jet-vit 0.7s ease-in-out infinite alternate; }
 .serie-flamme { position: relative; line-height: 0; }
 .serie-flamme b { position: absolute; inset: 46% 0 auto; font: 600 44px/1 var(--hv); color: var(--nuit); }
 .semaine { display: flex; gap: 8px; }

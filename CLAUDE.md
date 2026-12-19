@@ -13,7 +13,7 @@ PWA en français pour apprendre le haut-valyrien sur iPhone, pour son propriéta
 - `src/lib/juger.ts` : correction des réponses (accent oublié, mauvaise fin, ordre, aide) ; `parcours.ts` : étapes d'une leçon ; `srs.ts` : révisions ; `store.ts` et `migrate.ts` : sauvegarde (`perzitsos:v1`)
 - `src/lib/speech.ts` : sons et cache hors ligne ; `update.ts` : mises à jour, jamais pendant une leçon
 - `src/lib/ecran.ts` : page trop courte au lancement sur iPhone (bug d’iOS)
-- `src/components/Dragon.tsx` : mascotte ; `VolcanDessin.tsx` : volcan
+- `src/components/Dragon.tsx` : mascotte ; `VolcanDessin.tsx` : éruption, lave, roches et fumée des volcans
 
 ## Règles
 - N'inventer aucun mot ni aucune forme : tout se vérifie dans `C:\High Valyrian\hv2_pack` (lecture seule, fichiers 130 et 131). Garder les macrons. Ne jamais demander une forme pas encore montrée.

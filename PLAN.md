@@ -14,6 +14,7 @@
 - Les sons à l'oreille. Les plus loin du rythme visé : « Ao iderēbā », « hūra », « Kesīr umbi », « Kirimvose, yn… geros! », « Pōnte izūgi ».
 
 ## Choix à connaître
+- Volcans : on grimpe du pied au cratère (leçon 1 en bas), la lave monte avec les leçons. La douzième leçon déclenche l'éruption (`Eruption` dans `VolcanDessin.tsx`, son `eruption` calculé, explosion à 1,2 s dans les deux), puis le volcan reste en éruption calme sur sa page.
 - Bas de l'écran sur iPhone : avec `apple-mobile-web-app-status-bar-style` à `black-translucent`, iOS amputait la page de la hauteur de la zone de l'heure et laissait une bande vide en bas (bugs.webkit.org 313800, 317153). Réglage remis à `default`, comme Xué : la page commence sous l'heure et va jusqu'en bas. iOS lit ce réglage quand on ajoute l'icône : il faut la remettre, après une copie de la progression (Réglages). `src/lib/ecran.ts` limite l'écart pour l'ancienne icône.
 - Les formes seules des exercices « Mets à la bonne forme » n'ont pas de son.
 - Une carte ratée revient deux fois au plus dans la séance, puis le lendemain.

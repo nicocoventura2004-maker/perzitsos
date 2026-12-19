@@ -4,9 +4,9 @@ import { Dragon } from '../components/Dragon'
 import { Compte, Confettis, DecorFete, FeuArtifice, useVraiToucher } from '../components/Fete'
 import { Flamme } from '../components/Flamme'
 import { Ecouter } from '../components/ui'
-import { VolcanDessin } from '../components/VolcanDessin'
+import { Eruption } from '../components/VolcanDessin'
 import { LECON_PAR_ID, leconsDu, MOT_PAR_ID, VOLCANS } from '../data/lecons'
-import { choisirFete, sonFete } from '../lib/fete'
+import { animationsReduites, choisirFete, sonFete } from '../lib/fete'
 import { avancee, estPalier, marquerSerieVue, motPalier, palierPrecedent, prochainPalier, semaine } from '../lib/serie'
 import { autoSpeak } from '../lib/speech'
 import { getState, useAppState } from '../lib/store'
@@ -48,17 +48,18 @@ export function Fin({ bilan, onFermer }: { bilan: { lecon: string; good: number;
   )
 }
 
+/** Le volcan tremble, explose à 1,2 s (son et image ensemble), puis le texte monte et la citation est lue. */
 function Reveil({ n, onFermer }: { n: number; onFermer: () => void }) {
   const v = VOLCANS[n - 1]
-  const t = useVraiToucher(700)
+  const t = useVraiToucher(animationsReduites() ? 700 : 3200)
   useEffect(() => {
-    sonFete('palier')
-    const m = setTimeout(() => autoSpeak(v.citation), 2600)
+    sonFete('eruption')
+    const m = setTimeout(() => autoSpeak(v.citation), 4600)
     return () => clearTimeout(m)
   }, [v.citation])
   return (
     <div className="plein reveil" onPointerDown={t.surPose}>
-      <VolcanDessin eveille />
+      <Eruption />
       <div className="reveil-texte">
         <p className="doux">Volcan {n} réveillé</p>
         <h1>{v.titre}</h1>

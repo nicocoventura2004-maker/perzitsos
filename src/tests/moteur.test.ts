@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { existsSync, statSync } from 'node:fs'
 import { LECONS, LECON_PAR_ID, MOTS } from '../data/lecons'
+import { calculerSon } from '../lib/sons'
 import { aUnSon, fichierAudio, textesAudio } from '../lib/audio'
 import { formesLecon } from '../lib/formes'
 import { juger, modele } from '../lib/juger'
@@ -152,6 +153,15 @@ describe('série', () => {
 })
 
 describe('sons', () => {
+  it('l’éruption : la montagne gronde, puis l’explosion tombe à 1,2 s, comme à l’écran', () => {
+    const [g] = calculerSon('eruption')
+    const force = (de: number, a: number) => Math.sqrt(g.slice(de * 44100, a * 44100).reduce((t, x) => t + x * x, 0) / ((a - de) * 44100))
+    expect(g.every((x) => Number.isFinite(x) && Math.abs(x) <= 0.43)).toBe(true)
+    expect(force(0.8, 1.1)).toBeGreaterThan(force(0, 0.3))
+    expect(force(1.2, 1.4)).toBeGreaterThan(2 * force(0.9, 1.15))
+    expect(force(3.5, 4)).toBeGreaterThan(0.003)
+  })
+
   it('chaque texte lu a son fichier', () => {
     for (const t of textesAudio()) {
       const f = `public/audio/${fichierAudio(t)}`

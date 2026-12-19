@@ -144,7 +144,7 @@ try {
   await new Promise((r) => serveur.close(r))
   controle('sans réseau, l’app s’ouvre', await ouvrir())
   controle('sans réseau, l’adresse de l’icône s’ouvre', await ouvrir('?barre=2'))
-  await js(`[...document.querySelectorAll('button')].find((b) => b.textContent === 'Partir').click()`)
+  await js(`[...document.querySelectorAll('button')].find((b) => b.textContent === 'Commencer').click()`)
   await jusqua(`!!document.querySelector('.btn.principal')`)
   await js(`document.querySelector('.btn.principal').click()`)
   controle('sans réseau, une leçon commence', await jusqua(`!!document.querySelector('.etape')`))

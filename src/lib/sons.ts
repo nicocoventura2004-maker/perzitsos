@@ -2,7 +2,7 @@
 // Les sons imitent de vrais instruments : un marimba (lame de bois frappée), des clochettes et un souffle
 // de flamme, avec un peu d'écho et chaque note placée un peu à gauche ou à droite. Calcul en stéréo, 44 100 Hz.
 
-type Instrument = 'marimba' | 'clochette' | 'souffle'
+type Instrument = 'marimba' | 'clochette' | 'souffle' | 'grondement' | 'explosion'
 type Note = { f: number; t: number; v?: number; i?: Instrument; p?: number; d?: number }
 
 const SR = 44100
@@ -12,7 +12,7 @@ const DO3 = 130.81, SOL3 = 196, DO4 = 261.63, MI4 = 329.63, SOL4 = 392, SI4 = 49
 const DO5 = 523.25, RE5 = 587.33, MI5 = 659.25, SOL5 = 783.99, SI5 = 987.77
 const DO6 = 1046.5, RE6 = 1174.66, MI6 = 1318.51, SOL6 = 1567.98, SI6 = 1975.53, DO7 = 2093, RE7 = 2349.32, MI7 = 2637.02
 
-export type Son = 'fin' | 'serie' | 'palier'
+export type Son = 'fin' | 'serie' | 'palier' | 'eruption'
 
 const SONS: Record<Son, { notes: Note[]; echo: number }> = {
   // quatre notes qui montent, puis l'accord de do avec la basse et trois clochettes
@@ -78,6 +78,22 @@ const SONS: Record<Son, { notes: Note[]; echo: number }> = {
       { f: MI7, t: 1.27, v: 0.16, i: 'clochette', p: 0 },
     ],
   },
+  // la montagne gronde, explose à 1,2 s (comme à l'écran), puis l'accord de do sur la lave qui retombe
+  eruption: {
+    echo: 0.3,
+    notes: [
+      { f: 0, t: 0, d: 1.35, v: 0.5, i: 'grondement', p: -0.15 },
+      { f: 0, t: 1.2, d: 2.6, v: 1.1, i: 'explosion' },
+      { f: 0, t: 1.25, d: 0.9, v: 0.3, i: 'souffle', p: 0.3 },
+      { f: DO3, t: 2.7, v: 0.5 },
+      { f: DO4, t: 2.7, v: 0.4, p: -0.2 },
+      { f: SOL4, t: 2.78, v: 0.42, p: -0.3 },
+      { f: DO5, t: 2.86, v: 0.46, p: 0 },
+      { f: MI5, t: 2.94, v: 0.5, p: 0.2 },
+      { f: SOL5, t: 3.02, v: 0.5, p: 0.35 },
+      { f: DO6, t: 3.1, v: 0.6, p: 0.1 },
+    ],
+  },
 }
 
 /** Ajoute une note dans les deux canaux. `brouillon` sert à calculer la note seule avant de la placer. */
@@ -101,6 +117,21 @@ function jouer(g: Float32Array, d: Float32Array, brouillon: Float32Array, note: 
       bande += f1 * haut
       const env = Math.sin(Math.PI * Math.min(1, x * 1.6)) ** 2 * (1 - x * 0.4)
       brouillon[i] = 2.5 * v * env * bande
+    }
+  } else if (note.i === 'grondement' || note.i === 'explosion') {
+    // bruit sourd : il enfle (grondement) ou claque puis s'assombrit (explosion), avec une note très grave dessous
+    const boum = note.i === 'explosion'
+    longueur = Math.min(place, Math.round((note.d ?? 1) * SR))
+    let a = 0, b = 0, phase = 0
+    for (let i = 0; i < longueur; i++) {
+      const x = i / longueur
+      const coupure = boum ? 160 + 3200 * Math.exp(-x * 9) : 130 + 260 * x
+      const k = 1 - Math.exp((-2 * Math.PI * coupure) / SR)
+      a += k * (hasard() * 2 - 1 - a)
+      b += k * (a - b)
+      phase += (2 * Math.PI * (boum ? 42 + 70 * Math.exp(-x * 14) : 48 + 6 * Math.sin(x * 40))) / SR
+      const env = boum ? Math.min(1, i / (0.004 * SR)) * Math.exp(-x * 4.2) * (1 - x) : x * x * Math.min(1, (1 - x) * 12) * (0.75 + 0.25 * Math.sin(x * 95))
+      brouillon[i] = v * env * (b * (boum ? 4 : 7) + Math.sin(phase) * 0.55)
     }
   } else {
     // Partiels de l'instrument : rapport de fréquence, force, durée de la résonance (s)

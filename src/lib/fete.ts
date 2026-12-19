@@ -62,7 +62,7 @@ function possible() {
 /** Prépare les sons peu après le début d'une station ou d'une révision. */
 export function preparerSons(): () => void {
   if (!possible()) return () => {}
-  const minuteur = setTimeout(() => (['fin', 'serie', 'palier'] as const).forEach(demander), 2500)
+  const minuteur = setTimeout(() => (['fin', 'serie', 'palier', 'eruption'] as const).forEach(demander), 2500)
   return () => clearTimeout(minuteur)
 }
 
