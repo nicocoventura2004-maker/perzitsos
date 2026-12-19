@@ -376,6 +376,10 @@ p { text-wrap: pretty; }
 .bloc .discret { background: var(--trait); }
 .fichier { position: relative; overflow: hidden; }
 .fichier input { position: absolute; inset: 0; opacity: 0; font-size: 60px; }
+.code-ligne { display: flex; align-items: baseline; justify-content: space-between; background: var(--nuit); border-radius: 12px; padding: 10px 14px; }
+.code-ligne b { font-size: 24px; letter-spacing: 0.08em; user-select: text; -webkit-user-select: text; }
+.champ-code { display: flex; flex-direction: column; gap: 6px; color: var(--doux); }
+.champ-code input { height: 50px; min-width: 0; border: 0; border-radius: 12px; padding: 0 14px; background: var(--nuit); color: var(--texte); font: inherit; font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
 .confirme { border-top: 1px solid var(--trait); padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
 .ok { color: var(--bien); }
 .ok svg { vertical-align: -3px; }

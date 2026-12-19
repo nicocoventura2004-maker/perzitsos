@@ -2,6 +2,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Icon } from '../components/icons'
 import { PHRASE_ESSAI } from '../lib/audio'
+import { appliquerSauvegarde, chercherSauvegarde, codeLisible, peutSauvegarder, rienAGarder, sauvegarderEnLigne, useEnLigne, type Trouvee } from '../lib/enLigne'
 import { sinceReport, useFeedback, VERSION } from '../lib/feedback'
 import { sendReport } from '../lib/feedbackSend'
 import { speak } from '../lib/speech'
@@ -26,6 +27,62 @@ function Options({ nom, aide, valeur, options, change }: { nom: string; aide?: s
 }
 
 const Bloc = ({ titre, children }: { titre: string; children: ReactNode }) => <section className="bloc"><h2>{titre}</h2>{children}</section>
+
+const nb = (n: number, un: string, plusieurs: string) => `${n} ${n > 1 ? plusieurs : un}`
+const quand = (iso: string) => (iso ? new Date(iso).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' }) : 'date inconnue')
+
+function EnLigne({ dire }: { dire: (t: string) => void }) {
+  const e = useEnLigne()
+  const [ouvert, setOuvert] = useState(false)
+  const [tape, setTape] = useState('')
+  const [cherche, setCherche] = useState(false)
+  const [note, setNote] = useState('')
+  const [trouvee, setTrouvee] = useState<Trouvee | null>(null)
+  const etat = e.envoi ? 'Sauvegarde en cours…'
+    : rienAGarder() ? 'La première copie partira après ta première leçon.'
+    : e.erreur ? `Pas de sauvegarde pour l’instant. Nouvel essai tout seul plus tard.${e.date ? ` Dernière copie : ${quand(e.date)}.` : ''}`
+    : e.date ? `Dernière copie : ${quand(e.date)}.` : 'Pas encore de copie en ligne.'
+  async function chercher() {
+    setNote('')
+    setCherche(true)
+    try { setTrouvee(await chercherSauvegarde(tape)) } catch (x) { setNote((x as Error).message) }
+    setCherche(false)
+  }
+  return (
+    <>
+      <p className="doux">Une copie part en ligne après chaque leçon et chaque révision.</p>
+      <p className="code-ligne"><span className="doux">Ton code</span><b>{codeLisible(e.code)}</b></p>
+      <p className="doux">Fais-en une capture d’écran : il sert à tout retrouver sur un autre téléphone, ou si tu remets l’icône.</p>
+      <p role="status">{etat}</p>
+      {e.ancien && <p className="doux">Une copie plus complète est gardée sous le code {codeLisible(e.ancien)}.</p>}
+      <div className="exo-boutons">
+        <button className="btn discret" disabled={e.envoi || rienAGarder()} onClick={() => void sauvegarderEnLigne(true)}>Sauvegarder</button>
+        <button className="btn discret" aria-expanded={ouvert} onClick={() => { setOuvert(!ouvert); setTrouvee(null); setNote('') }}>Récupérer</button>
+      </div>
+      {ouvert && !trouvee && (
+        <div className="confirme">
+          <label className="champ-code">Code de la copie
+            <input value={tape} onChange={(x) => setTape(x.target.value)} placeholder="ABCD 2345" autoCapitalize="characters" autoCorrect="off" autoComplete="off" spellCheck={false} enterKeyHint="go" onKeyDown={(x) => { if (x.key === 'Enter' && tape.trim() && !cherche) void chercher() }} />
+          </label>
+          {note && <p role="alert">{note}</p>}
+          <button className="btn principal large" disabled={!tape.trim() || cherche} onClick={() => void chercher()}>{cherche ? 'Recherche…' : 'Chercher'}</button>
+        </div>
+      )}
+      {ouvert && trouvee && (
+        <div className="confirme">
+          <p>Copie du {quand(trouvee.date)} : {nb(trouvee.lecons, 'leçon', 'leçons')}, {nb(trouvee.mots, 'mot', 'mots')}, {nb(trouvee.jours, 'jour', 'jours')} de travail. Remplacer ta progression actuelle ?</p>
+          <div className="exo-boutons">
+            <button className="btn discret" onClick={() => setTrouvee(null)}>Annuler</button>
+            <button className="btn principal" onClick={() => {
+              try { appliquerSauvegarde(tape, trouvee); setOuvert(false); setTape(''); dire('Progression récupérée.') } catch { setNote('Cette copie est illisible. Rien n’a changé.') }
+              setTrouvee(null)
+            }}>Remplacer</button>
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
 
 export function Reglages() {
   const s = useAppState()
@@ -85,10 +142,10 @@ export function Reglages() {
         <Options nom="Cartes par jour au plus" aide="Le reste attend le lendemain" valeur={r.limite} options={[[30, '30'], [60, '60'], [100, '100']]} change={(v) => reglage({ limite: v })} />
       </Bloc>
       <Bloc titre="Ta progression">
-        <p className="doux">Elle n’existe que sur ce téléphone. Fais-en une copie de temps en temps.</p>
-        <button className="btn discret large" onClick={() => void copier()}>Enregistrer une copie</button>
+        {peutSauvegarder() ? <EnLigne dire={setAvis} /> : <p className="doux">Elle n’existe que sur ce téléphone. Fais-en une copie de temps en temps.</p>}
+        <button className="btn discret large" onClick={() => void copier()}>{peutSauvegarder() ? 'Enregistrer un fichier' : 'Enregistrer une copie'}</button>
         <label className="btn discret large fichier">
-          Récupérer une copie
+          {peutSauvegarder() ? 'Récupérer un fichier' : 'Récupérer une copie'}
           <input type="file" accept=".json,application/json,text/plain" onChange={(e) => { const f = e.target.files?.[0]; setAvis(''); void f?.text().then(setTexte); e.target.value = '' }} />
         </label>
         {texte !== null && (

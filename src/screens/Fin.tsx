@@ -6,6 +6,7 @@ import { Flamme } from '../components/Flamme'
 import { Ecouter } from '../components/ui'
 import { Eruption } from '../components/VolcanDessin'
 import { LECON_PAR_ID, leconsDu, MOT_PAR_ID, VOLCANS } from '../data/lecons'
+import { sauvegarderApresSession } from '../lib/enLigne'
 import { animationsReduites, choisirFete, sonFete } from '../lib/fete'
 import { avancee, estPalier, marquerSerieVue, motPalier, palierPrecedent, prochainPalier, semaine } from '../lib/serie'
 import { autoSpeak } from '../lib/speech'
@@ -32,7 +33,7 @@ export function Fin({ bilan, onFermer }: { bilan: { lecon: string; good: number;
   })
   const [acte, setActe] = useState<'bilan' | 'reveil'>('bilan')
   const t = useVraiToucher(450)
-  useEffect(() => sonFete('fin'), [])
+  useEffect(() => { sonFete('fin'); sauvegarderApresSession() }, [])
   if (acte === 'reveil') return <Reveil n={l.volcan} onFermer={onFermer} />
   return (
     <div className="plein centre-tout fin" onPointerDown={t.surPose}>
@@ -75,7 +76,7 @@ function Reveil({ n, onFermer }: { n: number; onFermer: () => void }) {
 export function FinRevision({ bonnes, total, ms, libre, onFermer }: { bonnes: number; total: number; ms: number; libre: boolean; onFermer: () => void }) {
   const [fete] = useState(choisirFete)
   const t = useVraiToucher(450)
-  useEffect(() => sonFete('fin'), [])
+  useEffect(() => { sonFete('fin'); sauvegarderApresSession() }, [])
   return (
     <div className="plein centre-tout fin" onPointerDown={t.surPose}>
       <Confettis />

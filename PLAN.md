@@ -23,5 +23,5 @@
 
 ## Suite
 1. Essai sur iPhone, corrections.
-2. Sur PC : tableau et script Google pour les feedbacks et la sauvegarde en ligne (`src/config.ts`, `FEEDBACK_URL`).
+2. Sauvegarde en ligne et feedbacks : script installé dans le tableau « Perzitsos Feedbacks », adresse dans `src/config.ts`. Essayé en vrai le 19 décembre 2026 : sauvegarde, récupération et feedback. Pas encore essayé : le rapport par e-mail, et le tout sur iPhone. En ligne depuis ce jour.
 3. Volcans 4 à 10, puis 11 à 14 et les glyphes.
