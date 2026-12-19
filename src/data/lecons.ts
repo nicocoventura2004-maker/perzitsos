@@ -1,0 +1,129 @@
+// Lecture des leçons écrites dans lecons1.ts, lecons2.ts et lecons3.ts (format décrit en tête de lecons1.ts).
+import { LECONS_1 } from './lecons1'
+import { LECONS_2 } from './lecons2'
+import { LECONS_3 } from './lecons3'
+import FORMES from './formes.json'
+
+export type Genre = 'lune' | 'soleil' | 'terre' | 'mer'
+
+/** Tableaux d'un mot (src/data/formes.json, fait par scripts/formes.py). */
+export type Fiche = {
+  type: 'nom' | 'verbe' | 'adjectif' | 'pronom' | 'mot'
+  ipa?: string
+  genre?: Genre
+  /** nom et pronom : une ligne par cas (CAS), colonnes singulier, pluriel, paucal, collectif */
+  cas?: string[][]
+  /** adjectif, avant et après le nom : une ligne par cas, 8 colonnes (4 familles, singulier puis pluriel) */
+  avant?: string[][]
+  apres?: string[][]
+  /** verbe : temps de l'indicatif (6 personnes) et impératif (singulier, pluriel) */
+  temps?: Record<string, string[]>
+}
+
+export type Mot = { id: string; fr: string; note: string; lecon: string; volcan: number; fiche: Fiche }
+export type Replique = { qui: string; hv: string; fr: string }
+export type Phrase = { fr: string; hv: string }
+export type Ligne = { genre: 'texte' | 'tableau' | 'exemple'; a: string; b: string }
+export type Lecon = {
+  id: string
+  volcan: number
+  /** rang dans le volcan, à partir de 1 */
+  rang: number
+  titre: string
+  regle: string
+  mots: string[]
+  texte: Ligne[]
+  contexte: string
+  scene: Replique[]
+  phrases: Phrase[]
+  choix: { hv: string; bon: string; faux: string[] }
+  formes: string[]
+}
+export type Volcan = { n: number; titre: string; resume: string; citation: string; source: string; traduction: string }
+
+/** Les 14 volcans du plan validé ; seuls les premiers ont déjà leurs leçons. */
+export const VOLCANS: Volcan[] = [
+  { n: 1, titre: 'Qui fait quoi', resume: 'La phrase de base : sujet, objet, verbe', citation: 'Valar morghūlis. Valar dohaeris.', traduction: 'Tous les hommes meurent. Tous les hommes servent.', source: 'Thoros et Melisandre, Game of Thrones, saison 3' },
+  { n: 2, titre: 'Moi, toi, nous', resume: 'Tout le présent, et les verbes être, avoir, aller', citation: 'Nyke Daenerys Jelmāzmo hen Targārio Lentrot, hen Valyrio Uēpo ānogār iksan.', traduction: 'Je suis Daenerys du Typhon, de la maison Targaryen, du sang de l’antique Valyria.', source: 'Daenerys, Game of Thrones, saison 3' },
+  { n: 3, titre: 'Les quatre familles', resume: 'Lune, soleil, terre, mer, et les adjectifs', citation: 'Drakarys!', traduction: 'Feu-dragon !', source: 'Daenerys, Game of Thrones, saison 3' },
+  { n: 4, titre: 'À qui ?', resume: 'Le possesseur et le destinataire', citation: '', traduction: '', source: '' },
+  { n: 5, titre: 'Non, et pourquoi', resume: 'La négation et tous les mots de question', citation: '', traduction: '', source: '' },
+  { n: 6, titre: 'Ordonner', resume: 'L’impératif et l’appel : la langue des dragons et des armées', citation: '', traduction: '', source: '' },
+  { n: 7, titre: 'Où ?', resume: 'Le lieu, et les petits mots placés après le nom', citation: '', traduction: '', source: '' },
+  { n: 8, titre: 'C’est fait', resume: 'Raconter au passé', citation: '', traduction: '', source: '' },
+  { n: 9, titre: 'Demain', resume: 'Le futur, les nombres et le ciel', citation: '', traduction: '', source: '' },
+  { n: 10, titre: 'Avec quoi, avec qui', resume: 'Les deux derniers cas, puis pouvoir, vouloir, devoir', citation: '', traduction: '', source: '' },
+  { n: 11, titre: 'Tous et quelques-uns', resume: 'Les deux nombres que le français n’a pas, et la comparaison', citation: '', traduction: '', source: '' },
+  { n: 12, titre: 'Autrefois', resume: 'Les quatre autres temps', citation: '', traduction: '', source: '' },
+  { n: 13, titre: 'Celui qui', resume: 'Le passif et les phrases longues', citation: '', traduction: '', source: '' },
+  { n: 14, titre: 'La Valyrie entière', resume: 'Deviner un mot inconnu, nuancer, écrire librement', citation: '', traduction: '', source: '' },
+]
+
+export const CAS = ['Sujet (nominatif)', 'Objet (accusatif)', 'Possesseur (génitif)', 'Destinataire (datif)', 'Lieu (locatif)', 'Moyen (instrumental)', 'Compagnie (comitatif)', 'Appel (vocatif)']
+export const TEMPS: [string, string][] = [
+  ['Present', 'Présent'],
+  ['Perfect', 'Parfait (passé)'],
+  ['Imperfect', 'Imparfait'],
+  ['Future', 'Futur'],
+  ['Aorist', 'Aoriste (habitude)'],
+  ['Pluperfect', 'Plus-que-parfait'],
+  ['Past Habitual', 'Habitude passée'],
+]
+export const GENRES: Genre[] = ['lune', 'soleil', 'terre', 'mer']
+export const NOM_GENRE: Record<Genre, string> = { lune: 'lune (lunaire)', soleil: 'soleil (solaire)', terre: 'terre (terrestre)', mer: 'mer (aquatique)' }
+
+export const FICHES = FORMES as unknown as Record<string, Fiche>
+export const MOTS: Mot[] = []
+export const LECONS: Lecon[] = []
+
+// Apostrophes et espaces typographiques, pour écrire simplement dans les fichiers de contenu
+const joli = (s: string) =>
+  s
+    .replace(/'/g, '’')
+    .replace(/ ([?!:;»])/g, '\u00a0$1')
+    .replace(/« /g, '«\u00a0')
+
+for (const [i, brut] of [LECONS_1, LECONS_2, LECONS_3].entries()) {
+  const volcan = i + 1
+  let l: Lecon | null = null
+  let rang = 0
+  for (const ligne of brut.split('\n')) {
+    if (!ligne.trim()) continue
+    const k = ligne[0]
+    const p = ligne.slice(2).split('|').map((x) => x.trim())
+    if (k === '=') {
+      l = { id: p[0], volcan, rang: ++rang, titre: joli(p[1]), regle: joli(p[2]), mots: [], texte: [], contexte: '', scene: [], phrases: [], choix: { hv: '', bon: '', faux: [] }, formes: [] }
+      LECONS.push(l)
+      continue
+    }
+    if (!l) throw new Error(`Ligne avant la première leçon : ${ligne}`)
+    if (k === 'm') {
+      l.mots.push(p[0])
+      MOTS.push({ id: p[0], fr: joli(p[1]), note: joli(p[2] ?? ''), lecon: l.id, volcan, fiche: FICHES[p[0]] ?? { type: 'mot' } })
+    } else if (k === 'r') l.texte.push({ genre: 'texte', a: joli(p.join('|')), b: '' })
+    else if (k === 't') l.texte.push({ genre: 'tableau', a: p[0], b: joli(p[1]) })
+    else if (k === 'e') l.texte.push({ genre: 'exemple', a: p[0], b: joli(p[1]) })
+    else if (k === 'c') l.contexte = joli(p[0])
+    else if (k === 'd') l.scene.push({ qui: joli(p[0]), hv: p[1], fr: joli(p[2]) })
+    else if (k === 'p') l.phrases.push({ fr: joli(p[0]), hv: p[1] })
+    else if (k === 'q') {
+      const [bon, ...faux] = joli(p[1]).split('//').map((x) => x.trim())
+      l.choix = { hv: p[0], bon, faux }
+    } else if (k === 'f') l.formes = p[0].split(' ')
+    else throw new Error(`Ligne inconnue : ${ligne}`)
+  }
+}
+
+export const LECON_PAR_ID: Record<string, Lecon> = Object.fromEntries(LECONS.map((l) => [l.id, l]))
+export const MOT_PAR_ID: Record<string, Mot> = Object.fromEntries(MOTS.map((m) => [m.id, m]))
+/** Rang de chaque leçon dans tout le parcours, à partir de 0. */
+export const RANG: Record<string, number> = Object.fromEntries(LECONS.map((l, i) => [l.id, i]))
+export const leconsDu = (n: number) => LECONS.filter((l) => l.volcan === n)
+/** Nombre de volcans qui ont déjà leurs leçons. */
+export const VOLCANS_PRETS = Math.max(...LECONS.map((l) => l.volcan))
+
+/** Texte sans les marques de couleur { }. */
+export const sansMarque = (s: string) => s.replace(/[{}]/g, '')
+
+/** Toutes les formes d'une case « a / b ». */
+export const variantes = (c: string | undefined) => (c ?? '').split(' / ').filter(Boolean)

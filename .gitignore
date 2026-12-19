@@ -1,0 +1,7 @@
+node_modules
+dist
+.claude
+*.log
+azure.env
+# Captures refaites par npm run verif
+design/captures
