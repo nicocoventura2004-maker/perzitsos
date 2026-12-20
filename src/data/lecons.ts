@@ -31,6 +31,8 @@ export type Lecon = {
   rang: number
   titre: string
   regle: string
+  /** ce que la leçon apprend en grammaire, en une ou deux phrases, montré avant de commencer */
+  apercu: string
   mots: string[]
   texte: Ligne[]
   contexte: string
@@ -92,7 +94,7 @@ for (const [i, brut] of [LECONS_1, LECONS_2, LECONS_3].entries()) {
     const k = ligne[0]
     const p = ligne.slice(2).split('|').map((x) => x.trim())
     if (k === '=') {
-      l = { id: p[0], volcan, rang: ++rang, titre: joli(p[1]), regle: joli(p[2]), mots: [], texte: [], contexte: '', scene: [], phrases: [], choix: { hv: '', bon: '', faux: [] }, formes: [] }
+      l = { id: p[0], volcan, rang: ++rang, titre: joli(p[1]), regle: joli(p[2]), apercu: '', mots: [], texte: [], contexte: '', scene: [], phrases: [], choix: { hv: '', bon: '', faux: [] }, formes: [] }
       LECONS.push(l)
       continue
     }
@@ -103,6 +105,7 @@ for (const [i, brut] of [LECONS_1, LECONS_2, LECONS_3].entries()) {
     } else if (k === 'r') l.texte.push({ genre: 'texte', a: joli(p.join('|')), b: '' })
     else if (k === 't') l.texte.push({ genre: 'tableau', a: p[0], b: joli(p[1]) })
     else if (k === 'e') l.texte.push({ genre: 'exemple', a: p[0], b: joli(p[1]) })
+    else if (k === 'a') l.apercu = joli(p.join('|'))
     else if (k === 'c') l.contexte = joli(p[0])
     else if (k === 'd') l.scene.push({ qui: joli(p[0]), hv: p[1], fr: joli(p[2]) })
     else if (k === 'p') l.phrases.push({ fr: joli(p[0]), hv: p[1] })

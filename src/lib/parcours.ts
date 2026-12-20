@@ -70,10 +70,11 @@ export function valable(lecon: string, e: string): boolean {
   return ['scene', 'regle', 'choix', 'relire'].includes(type)
 }
 
-export function commencer(id: string, test = false) {
+/** `zero` : repartir du début, même si la leçon était en cours. */
+export function commencer(id: string, test = false, zero = false) {
   const l = LECON_PAR_ID[id]
   const s = getState()
-  if (!test && s.cours?.lecon === id && !s.cours.test && s.cours.faites < s.cours.etapes.length) {
+  if (!test && !zero && s.cours?.lecon === id && !s.cours.test && s.cours.faites < s.cours.etapes.length) {
     // Reprise : les étapes disparues du contenu sont laissées de côté
     const c = s.cours
     if (c.etapes.every((e) => valable(id, e))) return

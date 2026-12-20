@@ -1,6 +1,7 @@
 // Volcan 3, « Les quatre familles ». Format décrit en tête de lecons1.ts.
 export const LECONS_3 = `
 = quatre-familles | Lune, soleil, terre, mer | Les quatre familles de noms
+a Les quatre familles de noms : lune, soleil, terre, mer. La dernière lettre du nom la donne presque toujours.
 m hūra | lune
 m vēzos | soleil
 m tegon | sol, terre
@@ -27,6 +28,7 @@ q Vēzos hembis, se hūra māzis. | Le soleil part, et la lune arrive. // La lun
 f genre
 
 = le-pain | Le pain | Les mots en -on
+a Les noms en {-on}, famille de la terre : l'objet est pareil au sujet, le pluriel est en {-a}.
 m havon | pain
 m parklon | viande
 m drōmon | œuf
@@ -50,6 +52,7 @@ q Ābra drōma sindis. | La femme achète des œufs. // Les femmes achètent un 
 f pluriel-on
 
 = l-eau | L'eau | Les mots en -ar et en -or
+a Les noms en {-ar} et en {-or}, famille de la mer, avec leur objet et leur pluriel.
 m qelbar | rivière, fleuve
 m iēdar | eau
 m ānogar | sang
@@ -73,6 +76,7 @@ q Azantys ānogri urnes. | Le chevalier voit du sang. // Le chevalier boit de l'
 f mer
 
 = l-ami | L'ami | Les mots en -os
+a Les noms en {-os}, famille du soleil : l'objet est pareil au sujet, le pluriel est en {-ossa}.
 m raqiros | ami
 m jaos | chien
 m qēlos | étoile
@@ -96,6 +100,7 @@ q Jaohossa ondos jurnesi. | Les chiens regardent la main. // Le chien regarde le
 f pluriel-os
 
 = chat-et-maitre | Le chat et le maître | Les mots en -i, -io, -y
+a Les noms en -i, -io et -y, de la famille de la lune.
 m kēli | chat
 m āeksio | maître, seigneur
 m trēsy | fils
@@ -121,6 +126,7 @@ q Trēsy kēla ellas. | Le fils serre les chats dans ses bras. // Les fils serre
 f pluriel-iy
 
 = grand-loup | Le grand loup | L'adjectif, famille de la lune
+a L'adjectif : il se place devant le nom et copie sa famille, son nombre et son rôle. D'abord avec la famille de la lune.
 m rōva | grand, gros
 m byka | petit
 m lyka | calme, silencieux
@@ -146,6 +152,7 @@ q Byka kēli rōve zokle izūgas. | Le petit chat craint le grand loup. // Le gr
 f adj-lune
 
 = grand-dragon | Le grand dragon | L'adjectif, famille du soleil
+a Devant un nom de la famille du soleil, l'adjectif rōva prend d'autres fins.
 m sȳz | bon
 m kōz | mauvais
 m kostōba | puissant, fort
@@ -173,6 +180,7 @@ q Kōz azantys sȳz dāri buqsa. | Le mauvais chevalier déteste le bon roi. // 
 f adj-soleil
 
 = grande-mer | Grande mer, grande maison | L'adjectif, familles de la terre et de la mer
+a L'adjectif avec les familles de la terre et de la mer. Et dire qu'on a froid ou chaud.
 m bōsa | long, grand (en hauteur)
 m mība | court
 m qapa | froid | Ce qu'on ressent : j'ai froid.
@@ -200,6 +208,7 @@ q Byka lenta urnī. | Nous voyons de petites maisons. // Nous voyons une petite 
 f adj-terre-mer
 
 = adjectif-apres | L'adjectif après le nom | Une forme plus solennelle
+a L'adjectif peut aussi venir après le nom, comme dans un vieux récit. Les fins restent presque les mêmes.
 m ēngenka | bon (au goût)
 m nēdys | personne courageuse | C'est un nom : nēdys issa, c'est quelqu'un de courageux.
 m blēnon | montagne
@@ -222,6 +231,7 @@ q Nēdyssy rōvī zaldrīzī kipsi. | Des gens courageux montent de grands drago
 f adj-apres
 
 = beau-heureux | Beau et heureux | Les adjectifs en -e et -ie
+a Ces adjectifs changent moins : lune et soleil sont pareils, le sujet et l'objet aussi.
 m gevie | beau
 m kirine | heureux
 m arlie | nouveau
@@ -247,6 +257,7 @@ q Litse dāria kirine issa. | La jolie reine est heureuse. // La reine heureuse 
 f adj-e
 
 = couleurs | Les couleurs | Cinq mots pour toutes les couleurs
+a Les cinq mots de couleur, et le modèle que suit chacun.
 m kasta | vert, bleu
 m timpa | blanc, clair
 m zōbrie | noir, sombre | Aussi gris et violet foncé.
@@ -270,6 +281,7 @@ q Qeldlie kēlio melior parklon ipradas. | Le lion doré mange de la viande roug
 f adj-tous
 
 = ceci-cela | Ceci, cela | Vivant ou chose, près ou loin
+a Dire « ceci » et « cela » : un mot pour ce qui vit, un autre pour les choses, selon que c'est près ou loin.
 m bisy | celui-ci (vivant)
 m bony | celui-là (vivant)
 m kesy | ceci (une chose)

@@ -1,5 +1,6 @@
 // Volcan 1, « Qui fait quoi ». Format (aussi pour lecons2.ts et lecons3.ts), une ligne par élément :
 // = identifiant | titre | nom de la règle
+// a texte                                   ce que la leçon apprend en grammaire, montré avant de commencer
 // m mot | français | note (facultatif)      un mot de la leçon
 // r texte                                   un paragraphe de la règle ; {…} = en couleur
 // t valyrien | français                     une ligne de tableau dans la règle
@@ -13,6 +14,7 @@
 // Toutes les phrases sont écrites pour l'app ; les tests contrôlent que chaque forme est dans les tableaux.
 export const LECONS_1 = `
 = premiers-sons | Premiers sons | Les voyelles longues
+a Le trait sur une voyelle la rend longue : a court, {ā} long. Tu l'écris en doublant la lettre ({aa}, {uu}). Et où tombe l'accent.
 m vala | homme
 m ābra | femme
 m rytsas | bonjour
@@ -33,6 +35,7 @@ p Au revoir ! | Geros!
 q Geros! | Au revoir ! // Bonjour ! // Une femme !
 
 = c-est-une-mere | C'est une mère | Issa, et pas d'article
+a Dire « est » et « c'est » avec {issa}, placé à la fin de la phrase. Il n'y a pas d'article.
 m muña | mère | Aussi la tante, si c'est la sœur de la mère.
 m kepa | père | Aussi l'oncle, si c'est le frère du père.
 m taoba | garçon
@@ -53,6 +56,7 @@ p L'homme est un père. | Vala kepa issa.
 q Riña issa. | C'est une fille. // C'est un garçon. // C'est une mère.
 
 = il-dort | Il dort, elle pleure | Le verbe à « il » ou « elle »
+a Le verbe à « il » ou « elle » : enlever {-gon} et mettre {-s} ou {-as}.
 m morghūljagon | mourir
 m ēdrugon | dormir
 m limagon | pleurer
@@ -76,6 +80,7 @@ q Taoba limas. | Le garçon pleure. // Le garçon sourit. // Le garçon dort.
 f il
 
 = les-hommes | Les hommes | Le pluriel en -i, et le verbe à « ils »
+a Le pluriel des noms ({-a} devient {-i}) et le verbe à « ils » ({-si} ou {-is}).
 m tala | fille (de quelqu'un)
 m lēkia | grand frère
 m mandia | grande sœur
@@ -98,6 +103,7 @@ q Mandī ēdrusi. | Les grandes sœurs dorment. // La grande sœur dort. // Les 
 f ils pluriel-a
 
 = l-objet | L'homme voit la femme | L'objet : -a devient -e
+a L'objet (accusatif), celui qui reçoit l'action : {-a} devient {-e}. L'ordre : sujet, objet, verbe.
 m urnegon | voir
 m rȳbagon | entendre, écouter
 m jorrāelagon | aimer | Le verbe de l'amour, plus fort que raqagon. Aussi « avoir besoin de ».
@@ -121,6 +127,7 @@ q Ābra vale urnes. | La femme voit l'homme. // L'homme voit la femme. // Les fe
 f objet-a
 
 = ordre | L'ordre des mots | L'objet peut passer en premier
+a Mettre l'objet en premier pour insister. Le verbe reste à la fin.
 m ipradagon | manger
 m jurnegon | regarder
 m kipagon | monter (un animal) | Pour un cheval ou un dragon.
@@ -143,6 +150,7 @@ q Taobe zokla ipradas. | Le loup mange le garçon. // Le garçon mange le loup. 
 f objet-a
 
 = le-dragon | Le dragon | L'objet des mots en -es : -ī
+a Quand le dragon reçoit l'action, zaldrīzes devient zaldrīz{ī}, avec un ī long.
 m zaldrīzes | dragon
 m gryves | ours
 m hontes | oiseau
@@ -164,6 +172,7 @@ q Gryvī zaldrīzes idakos. | Le dragon attaque l'ours. // L'ours attaque le dra
 f objet-es
 
 = le-roi | Le roi | L'objet des mots en -ys : -i
+a Quand le roi reçoit l'action, dārys devient dār{i}, avec un i court.
 m dārys | roi
 m azantys | chevalier
 m mentys | soldat
@@ -185,6 +194,7 @@ q Dāri mentys jurnes. | Le soldat regarde le roi. // Le roi regarde le soldat. 
 f objet-ys
 
 = rois-et-dragons | Les rois et les dragons | Les pluriels -esse et -yssy
+a Plusieurs dragons ou plusieurs rois qui agissent : zaldrīz{esse}, dār{yssy}.
 m urnerys | garde
 m zentys | invité
 m jentys | chef
@@ -206,6 +216,7 @@ q Jentyssy arghuri jurnesi. | Les chefs regardent le chasseur. // Le chef regard
 f pluriel-s
 
 = voit-les-hommes | Il voit les hommes | L'objet pluriel : -ī
+a Plusieurs hommes qui reçoivent l'action : val{ī}, avec un ī long. À ne pas confondre avec vali, les hommes qui agissent.
 m qryldes | sanglier, cochon
 m vōljes | corbeau | Devant ī, le lj devient l : vōlī.
 m atroksia | hibou, chouette
@@ -228,6 +239,7 @@ q Vali zoklī urnesi. | Les hommes voient les loups. // Les loups voient les hom
 f objet-pluriel
 
 = et-mais-ou | Et, mais, ou | « Et » en allongeant la fin
+a Dire « et » entre deux noms en allongeant la dernière voyelle, et relier deux phrases.
 m se | et
 m yn | mais
 m iā | ou
@@ -250,6 +262,7 @@ p Un roi ou une reine. | Dārys iā dāria.
 q Kepa muñā riñe jurnesi. | Le père et la mère regardent la fille. // Le père regarde la mère et la fille. // La mère regarde le père et la fille.
 
 = oui | Oui ? | Les questions, et issa pour « oui »
+a Poser une question sans changer l'ordre des mots, et dire « oui » avec {issa}.
 m kirimvose | merci
 m kostilus | s'il te plaît | Aussi « peut-être ».
 m sīr | maintenant

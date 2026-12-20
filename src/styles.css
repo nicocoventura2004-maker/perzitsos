@@ -163,6 +163,17 @@ p { text-wrap: pretty; }
 .mots-apercu .hv { font-size: 22px; }
 .mots-apercu span:last-child { color: var(--doux); text-align: right; }
 .apercu-dragon { text-align: center; margin-top: 18px; }
+.au-programme { margin: 22px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+.apercu-bloc { margin-top: 14px; }
+.apercu-bloc h2 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 4px; font-size: 20px; }
+.apercu-bloc h2 span { font-size: 15px; font-weight: 400; color: var(--doux); }
+.apercu-bloc .mots-apercu { margin-top: 6px; }
+.apercu-bloc .regle-nom { margin: 0; }
+.apercu-texte { margin: 6px 0 0; line-height: 1.45; }
+.apercu-exemple { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--trait); }
+.apercu-exemple .hv, .apercu-exemple > span:first-child { font-size: 20px; }
+.apercu-exemple > span:last-child { color: var(--doux); }
+.apercu-reprise { margin-top: 18px; }
 
 .nature { display: inline-flex; align-items: center; gap: 7px; color: var(--doux); font-size: 16px; }
 .genre { flex: none; }

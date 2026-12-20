@@ -53,7 +53,7 @@ describe('leçons', () => {
       expect(l.phrases.length, l.id).toBeGreaterThanOrEqual(3)
       expect(l.choix.faux.length, l.id).toBe(2)
       expect(new Set([l.choix.bon, ...l.choix.faux]).size, l.id).toBe(3)
-      expect(l.contexte && l.regle && l.titre, l.id).toBeTruthy()
+      expect(l.contexte && l.regle && l.titre && l.apercu, l.id).toBeTruthy()
       expect(l.texte.filter((t) => t.genre === 'exemple').length, l.id).toBeGreaterThanOrEqual(2)
     }
   })

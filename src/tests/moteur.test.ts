@@ -82,6 +82,13 @@ describe('parcours', () => {
     commencer(LECONS[0].id)
     expect(getState().cours!.faites).toBe(2)
   })
+  it('une leçon quittée peut aussi recommencer de zéro', () => {
+    commencer(LECONS[0].id)
+    avancer()
+    avancer()
+    commencer(LECONS[0].id, false, true)
+    expect(getState().cours).toMatchObject({ lecon: LECONS[0].id, faites: 0, good: 0, asked: 0, test: false })
+  })
   it('les leçons s’ouvrent dans l’ordre', () => {
     expect(ouverte(getState(), LECONS[0].id)).toBe(true)
     expect(ouverte(getState(), LECONS[1].id)).toBe(false)

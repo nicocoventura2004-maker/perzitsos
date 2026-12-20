@@ -1,6 +1,7 @@
 // Volcan 2, « Moi, toi, nous ». Format décrit en tête de lecons1.ts.
 export const LECONS_2 = `
 = je | Je | Le verbe à « je »
+a Le verbe à « je » : {-an} ou {-n}. Le pronom nyke sert à insister.
 m nyke | je, moi
 m maghagon | apporter
 m mōzugon | boire
@@ -23,6 +24,7 @@ q Voktī rȳban. | J'entends les prêtres. // Les prêtres entendent. // Le prê
 f je
 
 = tu | Tu | Le verbe à « tu »
+a Le verbe à « tu » : une voyelle longue à la fin ({-ā}, {-ē}…).
 m ao | tu, toi
 m jumbagon | attendre
 m korigon | chercher | Verbe irrégulier. Son complément prend une autre forme, vue au volcan 4.
@@ -45,6 +47,7 @@ q Vōlī jurnē. | Tu regardes le corbeau. // Il regarde le corbeau. // Le corbe
 f tu
 
 = il-elle | Il, elle | Les fins -za et -sa
+a Les deux autres fins de « il » : {-za} après l ou r, {-sa} après p, t, k ou q.
 m ziry | il, elle | Sert aussi d'objet : le, la.
 m tepagon | donner
 m baelagon | aider
@@ -68,6 +71,7 @@ q Riña taobe baelza. | La fille aide le garçon. // Le garçon aide la fille. /
 f il
 
 = nous | Nous | Le verbe à « nous »
+a Le verbe à « nous » : {-i} ou {-ī}.
 m īlon | nous
 m memēbagon | marcher au pas | Pour les soldats. Aller à pied, c'est un autre verbe.
 m vīlībagon | se battre
@@ -90,6 +94,7 @@ q Azantī baeli. | Nous aidons les chevaliers. // Les chevaliers aident. // Tu a
 f nous
 
 = vous | Vous | Le verbe à « vous »
+a Le verbe à « vous » : la forme de « tu », plus {-t}.
 m jeme | vous | Pour parler à plusieurs personnes.
 m umbagon | rester, attendre
 m sōpagon | rire
@@ -112,6 +117,7 @@ q Dārie jorrāelāt? | Vous aimez la reine ? // La reine aime ? // Tu aimes la 
 f vous
 
 = ils-elles | Ils, elles | Toutes les fins de « ils »
+a Toutes les fins de « ils » : {-si}, {-is}, {-zi}.
 m pōnta | ils, elles
 m sōvegon | voler (dans l'air)
 m dakogon | courir
@@ -134,6 +140,7 @@ q Hontesse sōvesi, yn qryldes dakos. | Les oiseaux volent, mais le sanglier cou
 f ils
 
 = je-suis | Je suis | Le verbe être
+a Le verbe être est irrégulier : six formes à retenir, comme {iksan}, je suis.
 m sagon | être
 m Valyry | Valyrien, Valyrienne
 m Dovaogēdy | Immaculé | Les soldats d'Astapor.
@@ -161,6 +168,7 @@ q Jentyssy iksāt? | Vous êtes des chefs ? // Ce sont des chefs ? // Nous somme
 f etre
 
 = j-ai | J'ai | Le verbe avoir, et les mots en -y
+a Le verbe avoir est irrégulier : {eman}, j'ai. Et l'objet des noms en -y se termine en {-i}.
 m emagon | avoir
 m egry | couteau
 m qilōny | fouet
@@ -188,6 +196,7 @@ q Gryvī ēzi. | Ils ont un ours. // Ce sont des ours. // Il a un ours.
 f avoir objet-y
 
 = je-vais | Je vais | Le verbe aller
+a Le verbe aller est irrégulier. Partir suit le même modèle : {henujān}, je pars.
 m jagon | aller
 m māzigon | venir, arriver
 m dekurūbagon | aller à pied, marcher
@@ -216,6 +225,7 @@ q Mentyssy isi. | Les soldats y vont. // Ce sont des soldats. // Les soldats arr
 f aller
 
 = parler-ecrire | Parler, écrire | Les verbes en -a, -o, -u
+a Les verbes en -a, -o et -u suivent la même règle. Avec ȳdragon, la personne à qui l'on parle est à l'objet.
 m ȳdragon | parler | La personne à qui l'on parle est à l'objet.
 m nektogon | couper
 m bardugon | écrire
@@ -243,6 +253,7 @@ q Voktī ȳdrī. | Nous parlons aux prêtres. // Les prêtres parlent. // Tu par
 f personnes
 
 = il-me-voit | Il me voit | Les pronoms objets
+a Les pronoms objets : « me », « te », « nous »… Ils se placent devant le verbe.
 m raqagon | aimer bien
 m buqagon | détester
 m izūgagon | craindre, avoir peur de
@@ -271,6 +282,7 @@ q Zokli avy rȳbis. | Les loups t'entendent. // Tu entends les loups. // Les lou
 f pronoms
 
 = sans-pronom | Sans le pronom | Quand garder nyke, ao, īlon…
+a Quand enlever le pronom sujet, et quand le garder pour insister.
 m kisikagon | nourrir | Celui qu'on nourrit est à l'objet.
 m iderēbagon | choisir | Son complément prend une autre forme, vue au volcan 4.
 m jollōragon | étudier | Son complément prend une autre forme, vue au volcan 4.

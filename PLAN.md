@@ -21,6 +21,8 @@
 - Comprendre un mot : le lire d'abord, l'écouter la fois d'après.
 - Licence des sons du wiki inconnue : ne pas les publier. L'app n'utilise que la voix Azure.
 
+Début de leçon (20 décembre 2026) : « Au programme » montre les mots et un résumé de la grammaire (ligne `a` de chaque leçon, testée), avec un exemple de la règle. Une leçon commencée propose « Reprendre » ou « Recommencer depuis le début ».
+
 ## Suite
 1. Essai sur iPhone, corrections.
 2. Sauvegarde en ligne et feedbacks : script installé dans le tableau « Perzitsos Feedbacks », adresse dans `src/config.ts`. Essayé en vrai le 19 décembre 2026 : sauvegarde, récupération et feedback. Pas encore essayé : le rapport par e-mail, et le tout sur iPhone. En ligne depuis ce jour.

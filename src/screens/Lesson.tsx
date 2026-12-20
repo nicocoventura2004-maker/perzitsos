@@ -113,7 +113,8 @@ function Regle({ l, onSuite }: { l: Lecon; onSuite: () => void }) {
   )
 }
 
-function Apercu({ l, reprise, onPartir, onTest, onFermer }: { l: Lecon; reprise: boolean; onPartir: () => void; onTest: () => void; onFermer: () => void }) {
+function Apercu({ l, reprise, onPartir, onZero, onTest, onFermer }: { l: Lecon; reprise: boolean; onPartir: () => void; onZero: () => void; onTest: () => void; onFermer: () => void }) {
+  const exemple = l.texte.find((t) => t.genre === 'exemple')
   return (
     <div className="plein">
       <header className="barre"><button className="rond" onClick={onFermer} aria-label="Fermer"><Icon name="close" size={22} /></button><span className="pousse" /><SilentButton /></header>
@@ -121,15 +122,31 @@ function Apercu({ l, reprise, onPartir, onTest, onFermer }: { l: Lecon; reprise:
         <div className="page-corps">
           <p className="doux">Volcan {l.volcan}, leçon {l.rang} sur 12</p>
           <h1 className="titre-lecon">{l.titre}</h1>
-          <p className="regle-nom">{l.regle}</p>
-          <ul className="mots-apercu">
-            {l.mots.map((m) => <li key={m}><span className="hv">{m}</span><span>{MOT_PAR_ID[m].fr}</span></li>)}
-          </ul>
-          <div className="apercu-dragon"><Dragon taille={110} /></div>
+          <p className="au-programme">Au programme</p>
+          <section className="apercu-bloc">
+            <h2>Vocabulaire <span>{l.mots.length} mots</span></h2>
+            <ul className="mots-apercu">
+              {l.mots.map((m) => <li key={m}><span className="hv">{m}</span><span>{MOT_PAR_ID[m].fr}</span></li>)}
+            </ul>
+          </section>
+          <section className="apercu-bloc">
+            <h2>Grammaire</h2>
+            <p className="regle-nom">{l.regle}</p>
+            <p className="apercu-texte"><Riche t={l.apercu} /></p>
+            {exemple && (
+              <p className="apercu-exemple"><Riche t={exemple.a} hv /><span>{exemple.b}</span></p>
+            )}
+          </section>
+          {reprise && <p className="doux apercu-reprise">Tu as commencé cette leçon. Tu peux la reprendre où tu l’as laissée, ou la recommencer.</p>}
+          <div className="apercu-dragon"><Dragon taille={90} /></div>
         </div>
         <div className="exo-boutons bas colonne">
           <button className="btn principal" onClick={onPartir}>{reprise ? 'Reprendre' : 'Commencer'}</button>
-          <button className="btn discret" onClick={onTest}>Je connais déjà</button>
+          {reprise ? (
+            <button className="btn discret" onClick={onZero}>Recommencer depuis le début</button>
+          ) : (
+            <button className="btn discret" onClick={onTest}>Je connais déjà</button>
+          )}
         </div>
       </div>
     </div>
@@ -170,6 +187,7 @@ export function Lesson({ id, onFermer }: { id: string; onFermer: () => void }) {
         l={l}
         reprise={!!c && !c.test && c.faites > 0}
         onPartir={() => { commencer(id); setOuvert(true) }}
+        onZero={() => { logAction('leçon recommencée'); commencer(id, false, true); setOuvert(true) }}
         onTest={() => { logAction('je connais déjà'); commencer(id, true); setOuvert(true) }}
         onFermer={onFermer}
       />
