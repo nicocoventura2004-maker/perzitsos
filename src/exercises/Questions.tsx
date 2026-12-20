@@ -40,11 +40,11 @@ export function QuestionForme({ forme, onFini }: { forme: Forme; onFini: Fini })
   if (forme.famille)
     return (
       <Choix
-        titre="Quelle est sa famille ?"
+        titre="Quel est son genre ?"
         consigne={<><p className="grand-hv hv">{forme.mot}</p><p className="doux">{forme.fr}</p></>}
         options={GENRES.map((g) => ({ id: g, vue: <span className="opt-genre"><IconeGenre genre={g} /> {NOM_GENRE[g]}</span> }))}
         bon={forme.famille}
-        apres={<p className="retour-modele"><b className="hv">{forme.mot}</b> : famille {NOM_GENRE[forme.famille]}</p>}
+        apres={<p className="retour-modele"><b className="hv">{forme.mot}</b> : genre {NOM_GENRE[forme.famille]}</p>}
         onFini={onFini}
       />
     )

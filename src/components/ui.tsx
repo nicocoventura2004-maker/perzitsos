@@ -34,7 +34,7 @@ const DESSIN: Record<Genre, ReactNode> = {
 
 export function IconeGenre({ genre, taille = 22 }: { genre: Genre; taille?: number }) {
   return (
-    <svg className={`genre g-${genre}`} width={taille} height={taille} viewBox="0 0 24 24" role="img" aria-label={`famille ${NOM_GENRE[genre]}`}>
+    <svg className={`genre g-${genre}`} width={taille} height={taille} viewBox="0 0 24 24" role="img" aria-label={`genre ${NOM_GENRE[genre]}`}>
       {DESSIN[genre]}
     </svg>
   )

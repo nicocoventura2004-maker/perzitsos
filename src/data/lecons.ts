@@ -24,7 +24,9 @@ export type Mot = { id: string; fr: string; note: string; lecon: string; volcan:
 export type Replique = { qui: string; hv: string; fr: string }
 /** `aussi` : autres traductions françaises acceptées */
 export type Phrase = { fr: string; aussi: string[]; hv: string }
-export type Ligne = { genre: 'texte' | 'tableau' | 'exemple'; a: string; b: string }
+/** `plus` : pour une ligne de tableau apprise dans une autre leçon (identifiant, ou « v4 » pour un volcan pas encore écrit) ;
+ * `ou` : où elle est apprise, en clair ; `gris` : apprise plus tard que la leçon qui la montre. */
+export type Ligne = { genre: 'texte' | 'tableau' | 'exemple' | 'titre' | 'note'; a: string; b: string; plus?: string; ou?: string; gris?: boolean }
 export type Lecon = {
   id: string
   volcan: number
@@ -86,6 +88,9 @@ const joli = (s: string) =>
     .replace(/ ([?!:;»])/g, '\u00a0$1')
     .replace(/« /g, '«\u00a0')
 
+// Pas de retour à la ligne juste après le tiret d'une terminaison : « (-si) », pas « (- / si) »
+const colle = (s: string) => s.replace(/(^|[\s({])-(?=\p{L})/gu, '$1-\u2060')
+
 for (const [i, brut] of [LECONS_1, LECONS_2, LECONS_3].entries()) {
   const volcan = i + 1
   let l: Lecon | null = null
@@ -95,7 +100,7 @@ for (const [i, brut] of [LECONS_1, LECONS_2, LECONS_3].entries()) {
     const k = ligne[0]
     const p = ligne.slice(2).split('|').map((x) => x.trim())
     if (k === '=') {
-      l = { id: p[0], volcan, rang: ++rang, titre: joli(p[1]), regle: joli(p[2]), apercu: '', mots: [], texte: [], contexte: '', scene: [], phrases: [], choix: { hv: '', bon: '', faux: [] }, formes: [] }
+      l = { id: p[0], volcan, rang: ++rang, titre: colle(joli(p[1])), regle: colle(joli(p[2])), apercu: '', mots: [], texte: [], contexte: '', scene: [], phrases: [], choix: { hv: '', bon: '', faux: [] }, formes: [] }
       LECONS.push(l)
       continue
     }
@@ -103,10 +108,12 @@ for (const [i, brut] of [LECONS_1, LECONS_2, LECONS_3].entries()) {
     if (k === 'm') {
       l.mots.push(p[0])
       MOTS.push({ id: p[0], fr: joli(p[1]), note: joli(p[2] ?? ''), lecon: l.id, volcan, fiche: FICHES[p[0]] ?? { type: 'mot' } })
-    } else if (k === 'r') l.texte.push({ genre: 'texte', a: joli(p.join('|')), b: '' })
-    else if (k === 't') l.texte.push({ genre: 'tableau', a: p[0], b: joli(p[1]) })
+    } else if (k === 'r') l.texte.push({ genre: 'texte', a: colle(joli(p.join('|'))), b: '' })
+    else if (k === 't') l.texte.push({ genre: 'tableau', a: p[0], b: colle(joli(p[1])), ...(p[2] ? { plus: p[2] } : {}) })
+    else if (k === 'h') l.texte.push({ genre: 'titre', a: colle(joli(p.join('|'))), b: '' })
+    else if (k === 'n') l.texte.push({ genre: 'note', a: colle(joli(p.join('|'))), b: '' })
     else if (k === 'e') l.texte.push({ genre: 'exemple', a: p[0], b: joli(p[1]) })
-    else if (k === 'a') l.apercu = joli(p.join('|'))
+    else if (k === 'a') l.apercu = colle(joli(p.join('|')))
     else if (k === 'c') l.contexte = joli(p[0])
     else if (k === 'd') l.scene.push({ qui: joli(p[0]), hv: p[1], fr: joli(p[2]) })
     else if (k === 'p') {
@@ -122,6 +129,17 @@ for (const [i, brut] of [LECONS_1, LECONS_2, LECONS_3].entries()) {
 }
 
 export const LECON_PAR_ID: Record<string, Lecon> = Object.fromEntries(LECONS.map((l) => [l.id, l]))
+
+// Lignes de tableau apprises ailleurs : où, et grisées si c'est plus tard
+for (const [i, l] of LECONS.entries())
+  for (const t of l.texte) {
+    if (!t.plus) continue
+    const v = /^v(\d+)$/.exec(t.plus)
+    const cible = LECON_PAR_ID[t.plus]
+    if (v) Object.assign(t, { ou: `volcan ${v[1]}`, gris: true })
+    else if (cible) Object.assign(t, { ou: `volcan ${cible.volcan}, leçon ${cible.rang}`, gris: LECONS.indexOf(cible) > i })
+    else throw new Error(`Leçon inconnue dans ${l.id} : ${t.plus}`)
+  }
 export const MOT_PAR_ID: Record<string, Mot> = Object.fromEntries(MOTS.map((m) => [m.id, m]))
 /** Rang de chaque leçon dans tout le parcours, à partir de 0. */
 export const RANG: Record<string, number> = Object.fromEntries(LECONS.map((l, i) => [l.id, i]))

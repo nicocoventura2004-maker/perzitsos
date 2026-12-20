@@ -1,17 +1,29 @@
 // Volcan 3, « Les quatre familles ». Format décrit en tête de lecons1.ts.
 export const LECONS_3 = `
-= quatre-familles | Lune, soleil, terre, mer | Les quatre familles de noms
-a Les quatre familles de noms : lune, soleil, terre, mer. La dernière lettre du nom la donne presque toujours.
+= quatre-familles | Les quatre genres des noms | Lune, soleil, terre, mer : les reconnaître, et à quoi ils servent
+a Chaque nom a un genre : lune, soleil, terre ou mer. La dernière lettre le donne le plus souvent. Le genre décide des fins de l'adjectif.
 m hūra | lune
 m vēzos | soleil
 m tegon | sol, terre
 m embar | mer
-r Chaque nom a une famille (un genre) : lune, soleil, terre ou mer. La dernière lettre la donne presque toujours :
-t vala, egry | une voyelle : famille de la lune
-t dārys, zaldrīzes, vēzos | un s : famille du soleil
-t tegon | un n : famille de la terre
-t embar | un r : famille de la mer
-r La famille compte : l'adjectif, bientôt, changera selon elle. Une exception déjà vue : qilōny, le fouet, est du soleil.
+h Le genre
+r Chaque nom a un {genre}, qu'on appelle aussi sa famille. Le valyrien en a quatre, nommés d'après un nom modèle : lune (hūra), soleil (vēzos), terre (tegon) et mer (embar).
+r Le genre n'a rien à voir avec masculin et féminin : vala, l'homme, et ābra, la femme, sont tous deux du genre lune.
+h Le reconnaître
+t vala, egry, hūra | lune : finit le plus souvent par une voyelle
+t zaldrīzes, dārys, vēzos | soleil : le plus souvent par -s
+t tegon, havon | terre : le plus souvent par -n
+t embar, lōgor | mer : le plus souvent par -r
+n Ce n'est qu'une tendance. qilōny, le fouet, finit par une voyelle et pourtant il est du genre soleil. La fiche de chaque nom, dans le Lexique et pendant les leçons, donne son genre avec une icône.
+h Ce qu'on trouve dans chaque genre
+r Ce ne sont que des tendances, mais elles aident à retenir :
+t hūra | lune : beaucoup de personnes, des animaux de nuit (loup, chat, hibou)
+t vēzos | soleil : des personnes, des métiers, des animaux de jour (dragon, ours)
+t tegon | terre : la nourriture, les plantes, les métaux, des lieux
+t embar | mer : les liquides et les étendues d'eau
+h À quoi sert le genre
+r L'adjectif change de fin selon le genre du nom qu'il accompagne (leçons 6 à 8). C'est la raison pour laquelle il faut connaître le genre de chaque nom.
+r Le genre ne donne pas à lui seul toutes les fins d'un nom : vala et egry sont tous deux du genre lune, mais n'ont pas les mêmes fins. Ce modèle de fins s'appelle la {déclinaison} du nom. Les quatre leçons qui suivent en montrent de nouvelles.
 e Hūr{a} māzis. | La lune arrive.
 e Vēzo{s} hembis. | Le soleil part.
 c Sur le pont d'un bateau, la nuit, loin des côtes.
@@ -27,15 +39,22 @@ p La mer dort. | Embar ēdrus.
 q Vēzos hembis, se hūra māzis. | Le soleil part, et la lune arrive. // La lune part, et le soleil arrive. // Le soleil et la lune arrivent.
 f genre
 
-= le-pain | Le pain | Les mots en -on
-a Les noms en {-on}, famille de la terre : l'objet est pareil au sujet, le pluriel est en {-a}.
+= le-pain | Noms en -on (genre terre) | Objet pareil au sujet, pluriel en -a
+a Les noms en {-on}, du genre terre : l'objet est pareil au sujet, et le pluriel se fait en {-a}.
 m havon | pain
 m parklon | viande
 m drōmon | œuf
 m lenton | maison
-r Les mots en {-on} sont de la famille de la terre. L'objet est pareil au sujet : havon.
-r Au pluriel, {-on} devient {-a}, pour le sujet comme pour l'objet : drōmon, drōma.
-r Ne confonds pas : val{a} est un seul homme, mais drōm{a}, ce sont des œufs.
+h L'objet ne change pas
+r Les noms en {-on} sont du genre terre. Ils n'ont jamais d'objet différent du sujet : havon sert pour les deux.
+h Le pluriel en -a
+r Au pluriel, {-on} devient {-a}, pour le sujet comme pour l'objet.
+t havon | du pain : sujet et objet
+t hava | des pains : sujet et objet
+t drōmon | un œuf : sujet et objet
+t drōma | des œufs : sujet et objet
+n Piège : val{a} est un seul homme, mais drōm{a}, ce sont des œufs. Avant de lire la fin, regarde de quel nom il s'agit.
+r Comme sujet et objet se ressemblent, c'est l'ordre habituel (sujet, objet, verbe) et le sens qui disent qui fait quoi.
 e Hav{on} ipradan. | Je mange du pain.
 e Ābra drōm{a} kerza. | La femme cuisine des œufs.
 e Lent{a} urnī. | Nous voyons les maisons.
@@ -51,15 +70,22 @@ p Nous voyons les maisons. | (Īlon) + lenta + urnī.
 q Ābra drōma sindis. | La femme achète des œufs. // Les femmes achètent un œuf. // La femme achète un œuf.
 f pluriel-on
 
-= l-eau | L'eau | Les mots en -ar et en -or
-a Les noms en {-ar} et en {-or}, famille de la mer, avec leur objet et leur pluriel.
+= l-eau | Noms en -ar et -or (genre mer) | Deux modèles du genre mer, avec leur objet et leur pluriel
+a Les noms en {-ar} et en {-or}, du genre mer. En -ar, le a tombe dès qu'on ajoute une fin. En -or, l'objet ne change pas, et le pluriel est en {-ra}.
 m qelbar | rivière, fleuve
 m iēdar | eau
 m ānogar | sang
 m lōgor | bateau
-r Ces mots sont de la famille de la mer. En {-ar}, l'objet perd son a : iēdar, iēdr{i}.
-r Au pluriel aussi : qelbr{i}, les rivières. Et l'objet pluriel a un {ī} long : qelbr{ī}.
-r En {-or}, l'objet ne change pas : lōgor. Le pluriel est en {-ra} : lōgra.
+h Les noms en -ar
+r Dès qu'on ajoute une fin, le a de {-ar} tombe : iēdar, iēdr{i}.
+t iēdar | l'eau, sujet
+t iēdri | l'eau, objet ; des eaux, sujet
+t iēdrī | des eaux, objet
+n iēdri a deux sens : l'eau à l'objet, ou des eaux au sujet. La phrase dit lequel. De même qelbri : la rivière (objet) ou des rivières (sujet).
+h Les noms en -or
+r En {-or}, l'objet est pareil au sujet. Le pluriel perd le o et prend {-a} : lōgor, lōg{ra}.
+t lōgor | un bateau : sujet et objet
+t lōgra | des bateaux : sujet et objet
 e Iēdr{i} mōzun. | Je bois de l'eau.
 e Qelbr{ī} urnī. | Nous voyons les rivières.
 e Lōg{ra} māzisi. | Les bateaux arrivent.
@@ -75,15 +101,19 @@ p Les bateaux arrivent. // Les bateaux viennent. | Lōgra māzisi.
 q Azantys ānogri urnes. | Le chevalier voit du sang. // Le chevalier boit de l'eau. // Les chevaliers voient du sang.
 f mer
 
-= l-ami | L'ami | Les mots en -os
-a Les noms en {-os}, famille du soleil : l'objet est pareil au sujet, le pluriel est en {-ossa}.
+= l-ami | Noms en -os (genre soleil) | Objet pareil au sujet, pluriel en -ossa
+a Les noms en {-os}, du genre soleil : l'objet est pareil au sujet, et le pluriel se fait en {-ossa}.
 m raqiros | ami
 m jaos | chien
 m qēlos | étoile
 m ondos | main
-r Les mots en {-os} sont de la famille du soleil. L'objet est pareil au sujet : raqiros.
-r Au pluriel, sujet et objet finissent par {-ossa} : raqirossa. Pour « chien » : jaos, jaohossa.
-r Comme l'objet ne se voit pas, l'ordre aide : le sujet vient d'abord.
+h Un objet pareil au sujet
+r Les noms en {-os} sont du genre soleil. Comme ceux en -on, ils ont la même forme au sujet et à l'objet.
+t raqiros | un ami : sujet et objet
+t raqirossa | des amis : sujet et objet
+r Le pluriel double le s et ajoute un {a} : -os devient {-ossa}.
+n jaos, chien, est un peu à part : un h apparaît au pluriel. jaos, jaohossa.
+r Comme l'objet ne se voit pas, l'ordre habituel aide : le sujet vient d'abord.
 e Raqir{os} eman. | J'ai un ami.
 e Jaoh{ossa} dakosi. | Les chiens courent.
 e Qēl{ossa} jurnen. | Je regarde les étoiles.
@@ -99,17 +129,25 @@ p Les amis arrivent. // Les amis viennent. | Raqirossa māzisi.
 q Jaohossa ondos jurnesi. | Les chiens regardent la main. // Le chien regarde les mains. // Les chiens ont des mains.
 f pluriel-os
 
-= chat-et-maitre | Le chat et le maître | Les mots en -i, -io, -y
-a Les noms en -i, -io et -y, de la famille de la lune.
+= chat-et-maitre | Noms en -i, -io et -y (genre lune) | Trois autres modèles du genre lune
+a Trois autres modèles du genre lune : {-i} et {-io} font leur pluriel en {-a} ; {-y} suit le modèle d'egry.
 m kēli | chat
 m āeksio | maître, seigneur
 m trēsy | fils
 m kēlio | lion
-r Ces mots sont de la famille de la lune, comme vala. Seules les fins diffèrent :
-t trēsy, objet trēsi | pluriel trēsi, objet trēsī
-t kēli, objet kēli | pluriel kēla, objet kēla
-t āeksio, objet āeksio | pluriel āeksia, objet āeksia
-r {kēli}, c'est le chat ; {kēlio}, c'est le lion.
+h Les noms en -i et en -io
+r Ils ont la même forme au sujet et à l'objet. Leur pluriel remplace la dernière voyelle par {-a}.
+t kēli | un chat : sujet et objet
+t kēla | des chats : sujet et objet
+t āeksio | un seigneur : sujet et objet
+t āeksia | des seigneurs : sujet et objet
+n Piège : kēla ressemble à un nom en -a au singulier, mais c'est un pluriel : des chats.
+h Les noms en -y
+r Ils suivent egry (volcan 2) : objet en {-i}, pluriel en {-i}, objet pluriel en {-ī}.
+t trēsy | un fils, sujet
+t trēsi | un fils, objet ; des fils, sujet
+t trēsī | des fils, objet
+r Attention à deux mots proches : {kēli}, le chat ; {kēlio}, le lion. Kēlio suit āeksio : kēlia, des lions.
 e Kēl{a} ēdrusi. | Les chats dorment.
 e Trēs{i} eman. | J'ai un fils.
 e Āeks{ia} māzisi. | Les seigneurs arrivent.
@@ -125,18 +163,28 @@ p Les seigneurs ont des lions. | Āeksia + kēlia + ēzi.
 q Trēsy kēla ellas. | Le fils serre les chats dans ses bras. // Les fils serrent un chat dans leurs bras. // Le fils serre un lion dans ses bras.
 f pluriel-iy
 
-= grand-loup | Le grand loup | L'adjectif, famille de la lune
-a L'adjectif : il se place devant le nom et copie sa famille, son nombre et son rôle. D'abord avec la famille de la lune.
+= grand-loup | L'adjectif, genre lune | L'accord de l'adjectif, sa place, et ses fins avec un nom du genre lune
+a L'adjectif se place devant le nom et s'accorde avec lui : il copie son genre, son nombre et son cas. D'abord avec le genre lune.
 m rōva | grand, gros
 m byka | petit
 m lyka | calme, silencieux
 m dōna | doux, sucré
-r L'adjectif se place devant le nom et copie sa famille, son nombre et son rôle. Avec la famille de la lune :
-t rōva zokla | un grand loup (sujet)
-t rōve zokle | un grand loup (objet)
-t rōvi zokli | de grands loups (sujet)
-t rōvī zoklī | de grands loups (objet)
-r Il copie la famille, pas les lettres : byka {kēli}, un petit chat. Avec issa, pareil : zokla rōva issa, le loup est grand.
+h L'accord
+r L'adjectif {s'accorde} avec son nom : sa fin change selon le {genre} du nom (lune, soleil, terre, mer), son {nombre} (singulier ou pluriel) et son {cas} (sujet ou objet).
+r Il se place d'habitude devant le nom.
+h Avec un nom du genre lune
+t rōva zokla | un grand loup, sujet
+t rōve zokle | un grand loup, objet
+t rōvi zokli | de grands loups, sujet
+t rōvī zoklī | de grands loups, objet
+r Les fins de rōva sont celles de vala : -a, -e, -i, -ī.
+n L'adjectif copie le genre, pas les lettres : byka kēli, un petit chat. kēli finit par i, mais il est du genre lune, donc byka garde la fin -a.
+r Avec issa, l'adjectif est à la forme du sujet : Zokla rōva issa, le loup est grand.
+h Les autres genres, à venir
+r rōva appartient à la {classe I} des adjectifs : elle a des fins différentes pour chacun des quatre genres.
+t rōvys zaldrīzes | genre soleil | grand-dragon
+t rōvon lenton | genre terre | grande-mer
+t rōvor embar | genre mer | grande-mer
 e Rōv{a} zokl{a} māzis. | Un grand loup arrive.
 e Rōv{e} zokl{e} urnen. | Je vois un grand loup.
 c Deux chasseurs, immobiles dans la neige.
@@ -151,19 +199,25 @@ p Les petites filles rient. | Byki riñi sōpsi.
 q Byka kēli rōve zokle izūgas. | Le petit chat craint le grand loup. // Le grand loup craint le petit chat. // Les petits chats craignent le grand loup.
 f adj-lune
 
-= grand-dragon | Le grand dragon | L'adjectif, famille du soleil
-a Devant un nom de la famille du soleil, l'adjectif rōva prend d'autres fins.
+= grand-dragon | L'adjectif, genre soleil | Les fins de rōva devant un nom du genre soleil, et sȳz, kōz
+a Devant un nom du genre soleil, rōva prend d'autres fins : {rōvys}, {rōvi}, {rōvyz}, {rōvī}. Et deux adjectifs courts, sȳz et kōz.
 m sȳz | bon
 m kōz | mauvais
 m kostōba | puissant, fort
 m perzys | feu, flamme
-r Devant un nom de la famille du soleil, rōva change de fins :
-t rōvys zaldrīzes | un grand dragon (sujet)
-t rōvi zaldrīzī | un grand dragon (objet)
-t rōvyz zaldrīzesse | de grands dragons (sujet)
-t rōvī zaldrīzī | de grands dragons (objet)
-r Devant k, p, s ou t, -yz s'écrit -ys : rōv{ys} perzyssy, de grands feux.
-r {sȳz} et {kōz} sont courts : pareils au sujet et à l'objet. Au pluriel : sȳri, kōri.
+h Avec un nom du genre soleil
+t rōvys zaldrīzes | un grand dragon, sujet
+t rōvi zaldrīzī | un grand dragon, objet
+t rōvyz zaldrīzesse | de grands dragons, sujet
+t rōvī zaldrīzī | de grands dragons, objet
+n Ce sont les fins du genre soleil, pas celles du nom : rōvys va aussi avec vēzos ou perzys, parce qu'ils sont du genre soleil.
+h -yz ou -ys au pluriel
+r Au pluriel sujet, -yz s'écrit -ys devant un nom qui commence par k, p, s ou t : rōv{ys} perzyssy, de grands feux.
+h sȳz et kōz
+r {sȳz} (bon) et {kōz} (mauvais) appartiennent à une autre classe d'adjectifs. Ils ont moins de fins : la même au sujet et à l'objet, et la même pour lune et soleil.
+t sȳz, sȳri | bon : singulier, pluriel
+t kōz, kōri | mauvais : singulier, pluriel
+t sȳrior, sȳriar | bon, genres terre et mer : singulier, pluriel | grande-mer
 e Rōv{ys} zaldrīzes sōves. | Un grand dragon vole.
 e Rōv{i} perzi urnen. | Je vois un grand feu.
 e {Sȳz} raqiros iksā. | Tu es un bon ami.
@@ -179,19 +233,29 @@ p Les grands dragons dorment. | Rōvyz zaldrīzesse ēdrusi.
 q Kōz azantys sȳz dāri buqsa. | Le mauvais chevalier déteste le bon roi. // Le bon chevalier déteste le mauvais roi. // Le bon roi déteste le mauvais chevalier.
 f adj-soleil
 
-= grande-mer | Grande mer, grande maison | L'adjectif, familles de la terre et de la mer
-a L'adjectif avec les familles de la terre et de la mer. Et dire qu'on a froid ou chaud.
+= grande-mer | L'adjectif, genres terre et mer | Les dernières fins de rōva, et tout son tableau
+a Avec les genres terre et mer, l'adjectif est pareil au sujet et à l'objet : {rōvon}, {rōva} ; {rōvor}, {rōvra}. Et dire qu'on a froid ou chaud.
 m bōsa | long, grand (en hauteur)
 m mība | court
 m qapa | froid | Ce qu'on ressent : j'ai froid.
 m dija | chaud | Ce qu'on ressent : j'ai chaud.
-r Les dernières fins à connaître :
+h Avec les genres terre et mer
 t rōvon lenton | une grande maison (terre)
 t rōva lenta | de grandes maisons
 t rōvor embar | une grande mer (mer)
 t rōvra qelbri | de grandes rivières
-r Bonne nouvelle : ici, l'adjectif est pareil au sujet et à l'objet. Rōv{or} embri urnen, je vois la grande mer.
-r {qapa} et {dija} disent ce qu'on ressent : qapa iksan, j'ai froid.
+r Ici, l'adjectif a la même forme au sujet et à l'objet : Rōv{or} embri urnen, je vois la grande mer.
+n Un piège : au pluriel du genre terre, rōva ressemble au singulier du genre lune. Rōva lenta, ce sont des maisons ; rōva zokla, c'est un loup.
+h Tout le tableau de rōva, devant le nom
+t rōva, rōvi | lune : un, plusieurs (sujet)
+t rōve, rōvī | lune : objet
+t rōvys, rōvyz | soleil : sujet
+t rōvi, rōvī | soleil : objet
+t rōvon, rōva | terre : sujet et objet
+t rōvor, rōvra | mer : sujet et objet
+n Deux adjectifs ont une forme à part au pluriel du genre mer : dōna fait dōdra, et dija fait dija.
+h Froid et chaud
+r {qapa} et {dija} disent ce qu'on ressent. On les emploie avec être : qapa iksan, j'ai froid, mot à mot « je suis froid ».
 e Rōv{on} lenton emi. | Nous avons une grande maison.
 e Bōs{or} qelbri urnen. | Je vois une longue rivière.
 e Qap{a} iksan. | J'ai froid.
@@ -207,14 +271,20 @@ p J'ai froid. | (Nyke) qapa iksan.
 q Byka lenta urnī. | Nous voyons de petites maisons. // Nous voyons une petite maison. // La petite fille voit la maison.
 f adj-terre-mer
 
-= adjectif-apres | L'adjectif après le nom | Une forme plus solennelle
-a L'adjectif peut aussi venir après le nom, comme dans un vieux récit. Les fins restent presque les mêmes.
+= adjectif-apres | L'adjectif placé après le nom | Un ordre plus solennel, et sa seule fin différente
+a L'adjectif peut aussi suivre le nom : c'est plus solennel. Ses fins sont les mêmes, sauf une : au pluriel du genre soleil, {-yz} devient {-yzy}.
 m ēngenka | bon (au goût)
 m nēdys | personne courageuse | C'est un nom : nēdys issa, c'est quelqu'un de courageux.
 m blēnon | montagne
 m nāvar | lac
-r L'adjectif peut aussi suivre le nom. C'est plus solennel, comme dans un vieux récit : blēnon rōvon.
-r Ses fins sont les mêmes, sauf une : au pluriel de la famille du soleil, {-yz} devient {-yzy}. Zaldrīzesse rōvyzy, de grands dragons.
+h Devant ou après
+r D'habitude, l'adjectif vient devant le nom. Il peut aussi le suivre : la phrase sonne alors plus officielle, plus solennelle, comme dans un vieux récit. Blēnon rōvon, une grande montagne.
+h Fins courtes et fins complètes
+r Devant le nom, l'adjectif prend des fins raccourcies. Après le nom, il a ses fins complètes. Pour rōva, une seule fin change :
+t rōvyz | devant : de grands (genre soleil, sujet)
+t rōvyzy | après : de grands (genre soleil, sujet)
+r Toutes les autres fins sont les mêmes devant et après : zokla rōva, blēnon rōvon.
+n Après le nom, il n'y a plus de -ys devant k, p, s ou t : c'est toujours -yzy.
 e Blēnon rōv{on} urnen. | Je vois une grande montagne.
 e Zaldrīzesse rōv{yzy} sōvesi. | De grands dragons volent.
 e Havon ēngenk{on} ipradi. | Nous mangeons du bon pain.
@@ -230,17 +300,23 @@ p C'est un grand lac. (adjectif après le nom) | Nāvar rōvor issa.
 q Nēdyssy rōvī zaldrīzī kipsi. | Des gens courageux montent de grands dragons. // Un chevalier courageux monte un grand dragon. // Des gens courageux craignent de grands dragons.
 f adj-apres
 
-= beau-heureux | Beau et heureux | Les adjectifs en -e et -ie
-a Ces adjectifs changent moins : lune et soleil sont pareils, le sujet et l'objet aussi.
+= beau-heureux | Adjectifs en -e et en -ie (classes II et III) | Des adjectifs à deux jeux de fins seulement
+a Les adjectifs en {-e} et en {-ie} changent moins que rōva : lune et soleil ont les mêmes fins, et le sujet et l'objet aussi. Seul le pluriel les sépare.
 m gevie | beau
 m kirine | heureux
 m arlie | nouveau
 m litse | joli, mignon
-r Ces adjectifs ont moins de formes. Lune et soleil sont pareils, sujet et objet aussi : gevie ābra, gevie zaldrīzes.
-t gevie, kirine | lune et soleil, singulier
-t gevī, kirini | lune et soleil, pluriel
-t gevior, kirinior | terre et mer, singulier
-t geviar, kiriniar | terre et mer, pluriel
+h Deux jeux de fins au lieu de quatre
+r Ces adjectifs n'ont que deux jeux de fins : un pour lune et soleil, un pour terre et mer. Et ils ont la même forme au sujet et à l'objet.
+h Classe II : les adjectifs en -e
+t kirine, kirini | lune et soleil : singulier, pluriel
+t kirinior, kiriniar | terre et mer : singulier, pluriel
+r Le pluriel remplace le e par un {i} court. litse, joli, suit ce modèle : litsi.
+h Classe III : les adjectifs en -ie
+t gevie, gevī | lune et soleil : singulier, pluriel
+t gevior, geviar | terre et mer : singulier, pluriel
+r Le pluriel fond ie en un {ī} long. arlie, nouveau, suit ce modèle : arlī.
+n La différence entre les deux classes ne se voit qu'au pluriel de lune et soleil : kirini, i court ; gevī, ī long.
 e Gev{ie} ābra issa. | C'est une belle femme.
 e Arl{ior} lenton emi. | Nous avons une nouvelle maison.
 e Kirine iksan. | Je suis heureux.
@@ -256,15 +332,20 @@ p Nous avons de nouvelles maisons. | (Īlon) + arliar lenta + emi.
 q Litse dāria kirine issa. | La jolie reine est heureuse. // La reine heureuse est jolie. // Les jolies reines sont heureuses.
 f adj-e
 
-= couleurs | Les couleurs | Cinq mots pour toutes les couleurs
-a Les cinq mots de couleur, et le modèle que suit chacun.
+= couleurs | Les couleurs, et leur classe d'adjectif | Cinq grands mots de couleur, chacun avec son modèle
+a Le valyrien a cinq grands mots de couleur. Chacun suit un modèle déjà vu : rōva, kirine ou gevie.
 m kasta | vert, bleu
 m timpa | blanc, clair
 m zōbrie | noir, sombre | Aussi gris et violet foncé.
 m mele | rouge | Aussi orange foncé et brun foncé.
 m qeldlie | jaune, doré | Aussi orange et brun clair.
+h Cinq mots pour toutes les couleurs
 r Le valyrien n'a que cinq grands mots de couleur. Chacun en couvre plusieurs : {kasta} va du vert au bleu.
-r kasta et timpa suivent rōva. zōbrie, mele et qeldlie suivent gevie.
+h Leur modèle
+t kasta, timpa | classe I, comme rōva : quatre jeux de fins
+t mele | classe II, comme kirine : pluriel meli
+t zōbrie, qeldlie | classe III, comme gevie : pluriel zōbrī, qeldlī
+r Pour le genre mer, cela donne : kastor, timpor, melior, zōbrior, qeldlior.
 e Zōbr{ie} zaldrīzes sōves. | Un dragon noir vole.
 e Embar kast{or} issa. | La mer est bleue.
 e Ānogar mel{ior} issa. | Le sang est rouge.
@@ -280,17 +361,23 @@ p Le sang est rouge. | Ānogar melior issa.
 q Qeldlie kēlio melior parklon ipradas. | Le lion doré mange de la viande rouge. // Le lion rouge mange de la viande. // Les lions dorés mangent de la viande rouge.
 f adj-tous
 
-= ceci-cela | Ceci, cela | Vivant ou chose, près ou loin
-a Dire « ceci » et « cela » : un mot pour ce qui vit, un autre pour les choses, selon que c'est près ou loin.
+= ceci-cela | Démonstratifs : ceci, cela | Vivant ou chose, près ou loin
+a Dire « ceci » et « cela » : un mot pour ce qui vit, un autre pour les choses, et un autre encore selon que c'est près ou loin.
 m bisy | celui-ci (vivant)
 m bony | celui-là (vivant)
 m kesy | ceci (une chose)
 m kony | cela (une chose)
-r Deux questions : est-ce vivant ? est-ce près ?
-t bisy, bony | vivant : celui-ci, celui-là
-t kesy, kony | une chose : ceci, cela
-r Ils suivent le modèle d'egry : objet en {-i} (kesi), pluriel en {-i} (bisi), objet pluriel en {-ī}.
-r Ces mots remplacent le nom. « Ce chien », avec le nom, viendra plus tard.
+h Deux questions à se poser
+r Est-ce vivant ? Est-ce près de moi ?
+t bisy, bony | vivant : celui-ci (près), celui-là (loin)
+t kesy, kony | une chose : ceci (près), cela (loin)
+r Les mots en b- parlent d'êtres vivants, ceux en k- de choses. Pour un animal, c'est celui qui parle qui choisit.
+h Leurs formes
+r Ils suivent le modèle d'egry : objet en {-i}, pluriel en {-i}, objet pluriel en {-ī}.
+t kesy | ceci, sujet
+t kesi | ceci, objet ; ces choses-ci, sujet
+t kesī | ces choses-ci, objet
+r Ces mots remplacent le nom : bisy veut dire « celui-ci », sans nom après. « Ce chien », avec le nom, viendra plus tard.
 e {Bisy} raqiros issa. | Celui-ci est un ami.
 e Kes{i} sindin. | J'achète ceci.
 e Kon{i} blēna issi. | Ce sont des montagnes, là-bas.

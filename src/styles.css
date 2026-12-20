@@ -204,6 +204,14 @@ p { text-wrap: pretty; }
 .regle-ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid var(--trait); padding: 8px 0 0; }
 .regle-ligne > .hv { font-size: 21px; }
 .regle-ligne > span:last-child { color: var(--doux); text-align: right; }
+.regle p { margin: 0; line-height: 1.45; }
+.regle-sous { color: var(--braise); font-size: 18px; margin: -8px 0 16px; line-height: 1.35; }
+.regle-h { font-size: 21px; margin: 14px 0 -2px; color: var(--texte); }
+.regle-h:first-child { margin-top: 0; }
+.regle-note { background: var(--panneau); border-left: 4px solid var(--braise); border-radius: 6px 14px 14px 6px; padding: 10px 14px; }
+.regle-ligne.gris > .hv, .regle-ligne.gris > span { opacity: .55; }
+.regle-ligne > span:last-child small { display: block; font-size: 13px; font-style: italic; }
+.regle-ligne > span:last-child { flex: 1 1 auto; }
 .exemple { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--panneau); border-radius: 18px; padding: 12px 8px 12px 16px; }
 .exemple > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .exemple .hv { font-size: 20px; line-height: 1.25; }

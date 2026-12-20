@@ -9,7 +9,7 @@ import { useAppState } from '../lib/store'
 import { Nature, TexteRegle } from './Lesson'
 
 const PERSONNES = ['je', 'tu', 'il, elle', 'nous', 'vous', 'ils, elles']
-const simple = (s: string) => sansAccent(s.normalize('NFC').toLowerCase()).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+const simple = (s: string) => sansAccent(s.replace(/\u2060/g, '').normalize('NFC').toLowerCase()).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
 type Filtre = 'tous' | 'appris' | Force
 const FILTRES: [Filtre, string][] = [['tous', 'Tous'], ['appris', 'Appris'], ['fragile', 'Fragiles'], ['solide', 'Solides'], ['ancre', 'Ancrés'], ['nouveau', 'Pas encore vus']]
@@ -74,7 +74,7 @@ export function Lexique({ ouvrir }: { ouvrir: (id: string) => void }) {
               {(i === 0 || regles[i - 1].volcan !== l.volcan) && <h2>Volcan {l.volcan}</h2>}
               <button onClick={() => setRegle(l.id)}>
                 <span className={`force f-${s.lecons[l.id] ? 'solide' : 'nouveau'}`} aria-label={s.lecons[l.id] ? 'Vue' : 'Pas encore vue'} />
-                <span className="liste-regle"><b>{l.regle}</b><span>Leçon {l.rang}, {l.titre}</span></span>
+                <span className="liste-regle"><b>{l.titre}</b><span>{l.regle}</span></span>
               </button>
             </li>
           ))}
@@ -102,7 +102,8 @@ function FicheRegle({ l, ouverte, ouvrir }: { l: Lecon; ouverte: boolean; ouvrir
   return (
     <>
       <p className="doux petit">Volcan {l.volcan}, leçon {l.rang}</p>
-      <h2 className="titre-regle">{l.regle}</h2>
+      <h2 className="titre-regle">{l.titre}</h2>
+      <p className="regle-sous">{l.regle}</p>
       <TexteRegle l={l} />
       {ouverte && <button className="btn discret large" onClick={() => ouvrir(l.id)}>Ouvrir la leçon</button>}
     </>

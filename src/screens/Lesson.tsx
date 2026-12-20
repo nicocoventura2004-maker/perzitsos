@@ -19,7 +19,7 @@ import { Fin } from './Fin'
 /** Nature d'un mot, avec sa famille : « nom, famille soleil ». */
 export function Nature({ mot, famille = true }: { mot: string; famille?: boolean }) {
   const f = MOT_PAR_ID[mot].fiche
-  if (f.type === 'nom' && f.genre && famille) return <span className="nature"><IconeGenre genre={f.genre} taille={18} /> nom, famille {f.genre}</span>
+  if (f.type === 'nom' && f.genre && famille) return <span className="nature"><IconeGenre genre={f.genre} taille={18} /> nom, genre {f.genre}</span>
   return f.type === 'mot' ? null : <span className="nature">{f.type}</span>
 }
 
@@ -87,8 +87,15 @@ export function TexteRegle({ l }: { l: Lecon }) {
       {l.texte.map((t, i) =>
         t.genre === 'texte' ? (
           <p key={i}><Riche t={t.a} /></p>
+        ) : t.genre === 'titre' ? (
+          <h3 key={i} className="regle-h">{t.a}</h3>
+        ) : t.genre === 'note' ? (
+          <p key={i} className="regle-note"><Riche t={t.a} /></p>
         ) : t.genre === 'tableau' ? (
-          <p key={i} className="regle-ligne"><Riche t={t.a} hv /><span>{t.b}</span></p>
+          <p key={i} className={'regle-ligne' + (t.gris ? ' gris' : '')}>
+            <Riche t={t.a} hv />
+            <span>{t.b}{t.gris && t.ou && <small>à venir : {t.ou}</small>}</span>
+          </p>
         ) : (
           <div key={i} className="exemple">
             <div><Riche t={t.a} hv /><span>{t.b}</span></div>
@@ -105,7 +112,8 @@ function Regle({ l, onSuite }: { l: Lecon; onSuite: () => void }) {
     <div className="page-lecon">
       <div className="page-corps">
         <p className="exo-titre">La règle</p>
-        <h1 className="titre-regle">{l.regle}</h1>
+        <h1 className="titre-regle">{l.titre}</h1>
+        <p className="regle-sous">{l.regle}</p>
         <TexteRegle l={l} />
       </div>
       <div className="exo-boutons bas"><button className="btn principal" onClick={onSuite}>J’ai compris</button></div>

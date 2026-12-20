@@ -28,6 +28,14 @@ Révisions et erreurs (20 décembre 2026) :
 - Traduire en français : un mot (carte « c: ») ou une phrase (carte « g: »), et une phrase à la fin de chaque leçon. Correction souple dans `lib/francais.ts`. D'autres traductions s'écrivent après `//` côté français d'une ligne `p`. « J'avais juste » compte la réponse juste et l'envoie dans les retours : y regarder pour ajouter des variantes.
 - Une erreur revient à la fin de la leçon ou de la révision, comme sur Duolingo, jusqu'à trois fois (« Erreur précédente »). Le retour le dit : « On la reposera à la fin. »
 
+Règles de grammaire réécrites (20 décembre 2026), à la demande de Nicolas (« trop simplifiées, pas assez expliquées ») :
+- Une seule longue page par leçon, avec intertitres (`h`), encadrés pour les pièges et exceptions (`n`), vrais termes expliqués une fois (radical, terminaison, accusatif, genre, déclinaison…).
+- Tableaux complets : les formes pas encore apprises sont en gris, avec « à venir : volcan X, leçon Y » (3e champ d'une ligne `t`). Un test vérifie que chaque mot valyrien d'un tableau existe dans les tableaux des sources.
+- Titres : le nom de la règle (« Présent : il, elle (-s, -as) »), et un sous-titre qui dit ce que couvre la leçon. Les identifiants ne changent pas : la progression est gardée.
+- Corrigé : mele suit kirine (pluriel meli), pas gevie. Partout « genre » au lieu de « famille ».
+- Exemples inchangés : aucun son à refaire.
+- Pour les volcans suivants, écrire les règles de la même façon : pourquoi chaque forme, et chaque exception (lj devant i, voyelle qui tombe, -za après l et r…).
+
 ## Suite
 1. Essai sur iPhone, corrections.
 2. Sauvegarde en ligne et feedbacks : script installé dans le tableau « Perzitsos Feedbacks », adresse dans `src/config.ts`. Essayé en vrai le 19 décembre 2026 : sauvegarde, récupération et feedback. Pas encore essayé : le rapport par e-mail, et le tout sur iPhone. En ligne depuis ce jour.

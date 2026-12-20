@@ -102,7 +102,7 @@ export function formesDe(cle: string, mots: Mot[]): Forme[] {
     case 'genre':
       return mots
         .filter((m) => m.fiche.type === 'nom' && m.fiche.genre)
-        .map((m) => ({ id: `g:${m.id}`, mot: m.id, fr: m.fr, demande: 'sa famille', reponse: '', famille: m.fiche.genre }))
+        .map((m) => ({ id: `g:${m.id}`, mot: m.id, fr: m.fr, demande: 'son genre', reponse: '', famille: m.fiche.genre }))
     case 'adj-lune': return accords(mots, ['lune'], familleA)
     case 'adj-soleil': return accords(mots, ['soleil'], (m) => familleA(m) || m.id.endsWith('z'))
     case 'adj-terre-mer': return accords(mots, ['terre', 'mer'], familleA)

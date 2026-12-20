@@ -88,6 +88,21 @@ describe('leçons', () => {
     console.log('mots sans phrase :', oublis.join(', '))
     expect(oublis.length).toBeLessThan(25)
   })
+  it('chaque mot valyrien des tableaux de règles existe dans les tableaux des sources', () => {
+    const toutes = new Set<string>()
+    for (const [id, f] of Object.entries(FICHES))
+      for (const x of [id, ...Object.values(f.temps ?? {}).flat(), ...(f.cas ?? []).flat(), ...(f.avant ?? []).flat(), ...(f.apres ?? []).flat()])
+        for (const v of variantes(x)) toutes.add(normaliser(v))
+    const faux: string[] = []
+    for (const l of LECONS)
+      for (const t of l.texte.filter((x) => x.genre === 'tableau'))
+        for (const w of sansMarque(t.a).split(/[\s,]+/)) {
+          const m = normaliser(w.replace(/[.?!]/g, ''))
+          if (m.length < 3 || /^-|-$/.test(w) || !/\p{L}/u.test(m)) continue
+          if (!toutes.has(m)) faux.push(`${l.id} : ${w}`)
+        }
+    expect(faux).toEqual([])
+  })
   it('aucune forme n’a deux voyelles pareilles de suite', () => {
     const toutes = MOTS.flatMap((m) => [m.id, ...Object.values(m.fiche.temps ?? {}).flat(), ...(m.fiche.cas ?? []).flat(), ...(m.fiche.avant ?? []).flat()])
     expect(toutes.filter((x) => /aa|ee|ii|oo|uu|yy/i.test(x))).toEqual([])

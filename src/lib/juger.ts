@@ -132,7 +132,7 @@ export function etiquettes(f: Fiche, forme: string): string[] {
   f.temps?.Present?.forEach((c, i) => est(c) && out.push(`à ${PERSONNES[i]}`))
   f.cas?.forEach((ligne, c) => ligne.slice(0, 2).forEach((x, n) => c < 2 && est(x) && out.push(f.type === 'pronom' ? ROLES[c] : `${ROLES[c]}, au ${NOMBRES[n]}`)))
   const familles = ['lune', 'soleil', 'terre', 'mer']
-  ;(f.avant ?? []).slice(0, 2).forEach((ligne, c) => ligne.forEach((x, k) => est(x) && out.push(`famille ${familles[k >> 1]}, ${ROLES[c]}, au ${NOMBRES[k % 2]}`)))
+  ;(f.avant ?? []).slice(0, 2).forEach((ligne, c) => ligne.forEach((x, k) => est(x) && out.push(`genre ${familles[k >> 1]}, ${ROLES[c]}, au ${NOMBRES[k % 2]}`)))
   return out
 }
 
