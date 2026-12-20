@@ -9,6 +9,7 @@
 // d qui | valyrien | français               une réplique de la scène
 // p français | valyrien                     une phrase à taper. « + » sépare les groupes qui peuvent changer de place
 //                                           avant le verbe ; (x) = facultatif, caché ; [x] = facultatif, montré ; // = autre réponse
+//                                           côté français, « // » donne d'autres traductions acceptées (la première est montrée)
 // q valyrien | juste // faux // faux        une phrase à comprendre
 // f exercices de forme (voir lib/formes.ts)
 // Toutes les phrases sont écrites pour l'app ; les tests contrôlent que chaque forme est dans les tableaux.
@@ -120,9 +121,9 @@ d Un voisin | Taoba muñe jorrāelza. | Le garçon aime la mère.
 d Sa femme | Riña zokle rȳbas. | La fille entend un loup.
 d Sa femme | Zokla riñe urnes! | Le loup voit la fille !
 p L'homme voit la femme. | Vala + ābre + urnes.
-p Le garçon entend un loup. | Taoba + zokle + rȳbas.
+p Le garçon entend un loup. // Le garçon écoute un loup. | Taoba + zokle + rȳbas.
 p La fille aime le père. | Riña + kepe + jorrāelza.
-p Le père serre le garçon dans ses bras. | Kepa + taobe + ellas.
+p Le père serre le garçon dans ses bras. // Le père prend le garçon dans ses bras. | Kepa + taobe + ellas.
 q Ābra vale urnes. | La femme voit l'homme. // L'homme voit la femme. // Les femmes voient l'homme.
 f objet-a
 
@@ -188,7 +189,7 @@ d Le prêtre | Mentys azanti idakos! | Le soldat attaque le chevalier !
 d Un garde | Azantys morghūljas. | Le chevalier meurt.
 p Le roi voit le chevalier. | Dārys + azanti + urnes.
 p Le chevalier aime le roi. | Azantys + dāri + jorrāelza.
-p Le soldat entend le prêtre. | Mentys + vokti + rȳbas.
+p Le soldat entend le prêtre. // Le soldat écoute le prêtre. | Mentys + vokti + rȳbas.
 p Le dragon attaque le roi. | Zaldrīzes + dāri + idakos.
 q Dāri mentys jurnes. | Le soldat regarde le roi. // Le roi regarde le soldat. // Les soldats regardent le roi.
 f objet-ys
@@ -233,7 +234,7 @@ d Une dame | Atroksia vōlī idakos! | Un hibou attaque les corbeaux !
 d Une autre | Dāria līris. | La reine sourit.
 p La reine voit les hommes. | Dāria + valī + urnes.
 p Le chasseur voit les sangliers. | Arghurys + qryldī + urnes.
-p Les femmes entendent les loups. | Ābri + zoklī + rȳbis.
+p Les femmes entendent les loups. // Les femmes écoutent les loups. | Ābri + zoklī + rȳbis.
 p Les corbeaux regardent la reine. | Vōljesse + dārie + jurnesi.
 q Vali zoklī urnesi. | Les hommes voient les loups. // Les loups voient les hommes. // L'homme voit les loups.
 f objet-pluriel
@@ -257,7 +258,7 @@ d Le garde | Muña ēdrus, yn kepa ipradas. | La mère dort, mais le père mange
 d Son ami | Zokla iā gryves! | Un loup ou un ours !
 p L'homme et la femme dorment. | Vala ābrā ēdrusi. // Vala se ābra ēdrusi.
 p La fille sourit, mais le garçon pleure. | Riña līris, yn taoba limas.
-p Le dragon aussi dort. | Sesīr zaldrīzes ēdrus.
+p Le dragon aussi dort. // Le dragon dort aussi. | Sesīr zaldrīzes ēdrus.
 p Un roi ou une reine. | Dārys iā dāria.
 q Kepa muñā riñe jurnesi. | Le père et la mère regardent la fille. // Le père regarde la mère et la fille. // La mère regarde le père et la fille.
 
@@ -282,6 +283,6 @@ d Le visiteur | Kirimvose, yn… geros! | Merci, mais… au revoir !
 p Le dragon dort ici ? | Zaldrīzes + kesīr + ēdrus?
 p Oui, merci. | Issa, kirimvose.
 p Le roi mange maintenant. | Dārys + sīr + ipradas.
-p Ici, s'il te plaît. | Kesīr, kostilus.
+p Ici, s'il te plaît. // Ici, s'il vous plaît. | Kesīr, kostilus.
 q Ābra taobe rȳbas? | La femme entend le garçon ? // Le garçon entend la femme ? // Les femmes entendent le garçon ?
 `

@@ -6,12 +6,12 @@ import { SilentButton } from '../components/SilentButton'
 import { Barre, Ecouter, IconeGenre, PhraseTouche, Riche } from '../components/ui'
 import { FeedbackButton } from '../components/Feedback'
 import { LECON_PAR_ID, MOT_PAR_ID, sansMarque, type Lecon } from '../data/lecons'
-import type { Fini } from '../exercises/Exercices'
-import { Dictee, EcrireMot, QuestionChoix, QuestionForme, QuestionPhrase } from '../exercises/Questions'
+import { Reprise, type Fini } from '../exercises/Exercices'
+import { Dictee, EcrireMot, QuestionChoix, QuestionForme, QuestionPhrase, TraduirePhrase } from '../exercises/Questions'
 import { logAction, setPage, setWhere } from '../lib/feedback'
 import { preparerSons } from '../lib/fete'
 import { formesLecon } from '../lib/formes'
-import { avancer, commencer, lire, terminer } from '../lib/parcours'
+import { avancer, commencer, lire, REPRISES, terminer } from '../lib/parcours'
 import { autoSpeak, speakAll, stopSpeaking } from '../lib/speech'
 import { useAppState } from '../lib/store'
 import { Fin } from './Fin'
@@ -221,7 +221,8 @@ export function Lesson({ id, onFermer }: { id: string; onFermer: () => void }) {
   return (
     <div className="plein">
       <Barre part={c.faites / c.etapes.length} onFermer={onFermer} droite={<><SilentButton /><FeedbackButton /></>} />
-      {e.bis && <p className="bis">Deuxième chance</p>}
+      {e.bis > 0 && <p className="bis">Erreur précédente</p>}
+      <Reprise.Provider value={!c.test && e.bis < REPRISES}>
       <div className="etape" key={cle}>
         {e.type === 'scene' && <Scene l={l} cachee={false} onSuite={passer} />}
         {e.type === 'relire' && <Scene l={l} cachee onSuite={passer} />}
@@ -232,7 +233,9 @@ export function Lesson({ id, onFermer }: { id: string; onFermer: () => void }) {
         {e.type === 'phrase' && <QuestionPhrase lecon={id} i={Number(e.arg)} onFini={fini} />}
         {e.type === 'choix' && <QuestionChoix lecon={id} onFini={fini} />}
         {e.type === 'dictee' && <Dictee lecon={id} i={Number(e.arg)} onFini={fini} />}
+        {e.type === 'traduire' && <TraduirePhrase lecon={id} i={Number(e.arg)} onFini={fini} />}
       </div>
+      </Reprise.Provider>
     </div>
   )
 }

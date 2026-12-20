@@ -22,7 +22,7 @@ d La fille | Tegon issa? | C'est la terre ?
 d Le marin | Issa, tegon issa! | Oui, c'est la terre !
 p Je vois la lune. | (Nyke) + hūre + urnen.
 p C'est la mer. | Embar issa.
-p Le soleil arrive. | Vēzos māzis.
+p Le soleil arrive. // Le soleil vient. | Vēzos māzis.
 p La mer dort. | Embar ēdrus.
 q Vēzos hembis, se hūra māzis. | Le soleil part, et la lune arrive. // La lune part, et le soleil arrive. // Le soleil et la lune arrivent.
 f genre
@@ -71,7 +71,7 @@ d Le second | Ānogri urnen. Sīr henujī! | Je vois du sang. Nous partons maint
 p Je bois de l'eau. | (Nyke) + iēdri + mōzun.
 p Tu vois la rivière ? | (Ao) + qelbri + urnē?
 p Nous avons un bateau. | (Īlon) + lōgor + emi.
-p Les bateaux arrivent. | Lōgra māzisi.
+p Les bateaux arrivent. // Les bateaux viennent. | Lōgra māzisi.
 q Azantys ānogri urnes. | Le chevalier voit du sang. // Le chevalier boit de l'eau. // Les chevaliers voient du sang.
 f mer
 
@@ -95,7 +95,7 @@ d Lui | Issa, ondos jurnes. | Oui, il regarde la main.
 p J'ai un ami. | (Nyke) + raqiros + eman.
 p Les chiens courent. | Jaohossa dakosi.
 p Je vois les étoiles. | (Nyke) + qēlossa + urnen.
-p Les amis arrivent. | Raqirossa māzisi.
+p Les amis arrivent. // Les amis viennent. | Raqirossa māzisi.
 q Jaohossa ondos jurnesi. | Les chiens regardent la main. // Le chien regarde les mains. // Les chiens ont des mains.
 f pluriel-os
 
@@ -144,7 +144,7 @@ d Elle | Rōva zokla issa! | C'est un grand loup !
 d Lui | Yn lyka issa. | Mais il est calme.
 d Elle | Byke zokle jurnes. | Il regarde un petit loup.
 d Lui | Muña issa. Dōna muña issa. | C'est une mère. C'est une mère douce.
-p Un grand loup arrive. | Rōva zokla māzis.
+p Un grand loup arrive. // Un grand loup vient. | Rōva zokla māzis.
 p Je vois une petite fille. | (Nyke) + byke riñe + urnen.
 p Le garçon est calme. | Taoba lyka issa.
 p Les petites filles rient. | Byki riñi sōpsi.
@@ -299,9 +299,9 @@ d Le marchand | Kesy drōmon issa. | Ceci est un œuf.
 d La cliente | Se bony? | Et celui-là ?
 d Le marchand | Bony zaldrīzes issa! | Celui-là est un dragon !
 d La cliente | Kesi sindin. Geros! | J'achète ceci. Au revoir !
-p Ceci est une maison. | Kesy lenton issa.
+p Ceci est une maison. // C'est une maison. | Kesy lenton issa.
 p Celui-là est un roi. | Bony dārys issa.
-p J'achète cela. | (Nyke) + koni + sindin.
+p J'achète cela. // J'achète ça. | (Nyke) + koni + sindin.
 p Ceux-ci sont des amis. | Bisi raqirossa issi.
 q Boni zokli issi. | Ceux-là sont des loups. // Celui-là est un loup. // Ceux-ci sont des chiens.
 f ceci

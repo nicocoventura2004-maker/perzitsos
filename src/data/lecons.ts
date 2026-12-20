@@ -22,7 +22,8 @@ export type Fiche = {
 
 export type Mot = { id: string; fr: string; note: string; lecon: string; volcan: number; fiche: Fiche }
 export type Replique = { qui: string; hv: string; fr: string }
-export type Phrase = { fr: string; hv: string }
+/** `aussi` : autres traductions françaises acceptées */
+export type Phrase = { fr: string; aussi: string[]; hv: string }
 export type Ligne = { genre: 'texte' | 'tableau' | 'exemple'; a: string; b: string }
 export type Lecon = {
   id: string
@@ -108,7 +109,10 @@ for (const [i, brut] of [LECONS_1, LECONS_2, LECONS_3].entries()) {
     else if (k === 'a') l.apercu = joli(p.join('|'))
     else if (k === 'c') l.contexte = joli(p[0])
     else if (k === 'd') l.scene.push({ qui: joli(p[0]), hv: p[1], fr: joli(p[2]) })
-    else if (k === 'p') l.phrases.push({ fr: joli(p[0]), hv: p[1] })
+    else if (k === 'p') {
+      const [fr, ...aussi] = p[0].split('//').map((x) => joli(x.trim()))
+      l.phrases.push({ fr, aussi, hv: p[1] })
+    }
     else if (k === 'q') {
       const [bon, ...faux] = joli(p[1]).split('//').map((x) => x.trim())
       l.choix = { hv: p[0], bon, faux }

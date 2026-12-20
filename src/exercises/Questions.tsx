@@ -3,9 +3,10 @@ import { useState } from 'react'
 import { Ecouter, IconeGenre, PhraseTouche } from '../components/ui'
 import { GENRES, LECON_PAR_ID, MOT_PAR_ID, NOM_GENRE } from '../data/lecons'
 import type { Forme } from '../lib/formes'
+import { jugerMot, jugerPhrase } from '../lib/francais'
 import { modele } from '../lib/juger'
 import { melanger } from '../lib/srs'
-import { Choix, Saisie, type Fini } from './Exercices'
+import { Choix, Saisie, SaisieFr, type Fini } from './Exercices'
 
 export function EcrireMot({ mot, onFini }: { mot: string; onFini: Fini }) {
   const m = MOT_PAR_ID[mot]
@@ -83,4 +84,14 @@ export function QuestionChoix({ lecon, onFini }: { lecon: string; onFini: Fini }
 export function Dictee({ lecon, i, onFini }: { lecon: string; i: number; onFini: Fini }) {
   const r = LECON_PAR_ID[lecon].scene[i]
   return <Saisie titre="Écris ce que tu entends" consigne={null} son={r.hv} reponse={modele(r.hv)} onFini={onFini} />
+}
+
+export function TraduireMot({ mot, onFini }: { mot: string; onFini: Fini }) {
+  return <SaisieFr titre="Traduis en français" consigne={<p className="grand-hv hv">{mot}</p>} son={mot} juger={(t) => jugerMot(t, mot)} signal={mot} onFini={onFini} />
+}
+
+export function TraduirePhrase({ lecon, i, onFini }: { lecon: string; i: number; onFini: Fini }) {
+  const p = LECON_PAR_ID[lecon].phrases[i]
+  const hv = modele(p.hv)
+  return <SaisieFr titre="Traduis en français" consigne={<p className="grand-hv hv phrase">{hv}</p>} son={hv} juger={(t) => jugerPhrase(t, p.hv, [p.fr, ...p.aussi])} signal={hv} onFini={onFini} />
 }

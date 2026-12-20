@@ -27,7 +27,7 @@ function Paysage() {
   )
 }
 
-export function Accueil({ lecon, reviser, onglet }: { lecon: (id: string) => void; reviser: (libre: boolean) => void; onglet: (o: 'volcans') => void }) {
+export function Accueil({ lecon, reviser, onglet }: { lecon: (id: string) => void; reviser: () => void; onglet: (o: 'volcans') => void }) {
   const s = useAppState()
   const [coucou, setCoucou] = useState(0)
   const l = prochaineLecon(s)
@@ -66,7 +66,7 @@ export function Accueil({ lecon, reviser, onglet }: { lecon: (id: string) => voi
             <h2>{dues.length} carte{dues.length > 1 ? 's' : ''}</h2>
             <p>environ {Math.max(1, Math.round(dues.length * MINUTE_PAR_CARTE))} min</p>
           </div>
-          <button className="btn principal" onClick={() => reviser(false)}>Réviser</button>
+          <button className="btn principal" onClick={reviser}>Réviser</button>
         </section>
       )}
       {l ? (
@@ -89,7 +89,7 @@ export function Accueil({ lecon, reviser, onglet }: { lecon: (id: string) => voi
             <h2>Rien à réviser</h2>
             <p>{apres ? `Prochaine révision ${formatIntervalle(apres - Date.now())}.` : ''}</p>
           </div>
-          <button className="btn discret" onClick={() => reviser(true)}>S’entraîner</button>
+          <button className="btn discret" onClick={reviser}>S’entraîner</button>
         </section>
       )}
 

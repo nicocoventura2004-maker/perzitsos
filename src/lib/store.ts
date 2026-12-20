@@ -25,6 +25,14 @@ export type DayStat = {
   revues: number
 }
 
+/** Types d'exercices des révisions. */
+export type Quoi = 'ecrire' | 'lire' | 'ecouter' | 'francais' | 'grammaire'
+export const QUOI: Quoi[] = ['ecrire', 'lire', 'ecouter', 'francais', 'grammaire']
+/** Dernier choix fait avant de réviser. `ou` : « tout », « volcan:1 » ou « lecon:identifiant ». `minutes` : 0 pour tout. */
+export type ChoixRevision = { minutes: number; quoi: Record<Quoi, boolean>; ou: string }
+export const CHOIX_DEFAUT: ChoixRevision = { minutes: 0, quoi: { ecrire: true, lire: true, ecouter: true, francais: true, grammaire: true }, ou: 'tout' }
+export const DUREES = [5, 10, 15, 0]
+
 export type Settings = {
   rate: number
   autoAudio: boolean
@@ -32,6 +40,7 @@ export type Settings = {
   silent: boolean
   /** cartes revues par jour au maximum */
   limite: number
+  revision: ChoixRevision
 }
 
 export type LeconFaite = { at: number; good: number; total: number }
@@ -57,7 +66,7 @@ const KEY = 'perzitsos:v1'
 /** Copie d'une sauvegarde illisible, pour pouvoir la récupérer à la main. */
 const BROKEN_KEY = 'perzitsos:illisible'
 
-export const DEFAULT_SETTINGS: Settings = { rate: 1, autoAudio: true, silent: false, limite: 60 }
+export const DEFAULT_SETTINGS: Settings = { rate: 1, autoAudio: true, silent: false, limite: 60, revision: CHOIX_DEFAUT }
 
 export function fresh(): AppState {
   return { version: 1, cards: {}, appris: {}, days: {}, settings: { ...DEFAULT_SETTINGS }, lecons: {}, cours: null, serieVue: '' }

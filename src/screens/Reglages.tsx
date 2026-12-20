@@ -9,7 +9,7 @@ import { speak } from '../lib/speech'
 import { dayKey, exportState, importState, reglage, resetState, useAppState } from '../lib/store'
 import { etatHorsLigne, type EtatHorsLigne } from '../lib/update'
 
-function Bascule({ nom, aide, on, change }: { nom: string; aide?: string; on: boolean; change: (v: boolean) => void }) {
+export function Bascule({ nom, aide, on, change }: { nom: string; aide?: string; on: boolean; change: (v: boolean) => void }) {
   return (
     <button className="reglage" role="switch" aria-checked={on} onClick={() => change(!on)}>
       <span><b>{nom}</b>{aide && <small>{aide}</small>}</span><i className={on ? 'bascule on' : 'bascule'} />
@@ -17,7 +17,7 @@ function Bascule({ nom, aide, on, change }: { nom: string; aide?: string; on: bo
   )
 }
 
-function Options({ nom, aide, valeur, options, change }: { nom: string; aide?: string; valeur: number; options: [number, string][]; change: (v: number) => void }) {
+export function Options({ nom, aide, valeur, options, change }: { nom: string; aide?: string; valeur: number; options: [number, string][]; change: (v: number) => void }) {
   return (
     <div className="reglage colonne">
       <span><b>{nom}</b>{aide && <small>{aide}</small>}</span>

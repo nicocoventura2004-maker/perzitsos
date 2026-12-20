@@ -19,7 +19,7 @@ d Elle | Hobrī maghan. Zaldrīzes ipradas! | J'apporte le bouc. Le dragon mange
 p Je bois. | (Nyke) mōzun.
 p Je vois un dragon. | (Nyke) + zaldrīzī + urnen.
 p J'aime la reine. | (Nyke) + dārie + jorrāelan.
-p Moi, j'achète le bouc. | [Nyke] + hobrī + sindin.
+p Moi, j'achète le bouc. // J'achète le bouc. | [Nyke] + hobrī + sindin.
 q Voktī rȳban. | J'entends les prêtres. // Les prêtres entendent. // Le prêtre entend.
 f je
 
@@ -42,7 +42,7 @@ d Elle | Issa. Nyke kesīr jumban. | Oui. Moi, j'attends ici.
 p Tu dors ? | (Ao) ēdrū?
 p Tu attends le roi. | (Ao) + dāri + jumbā.
 p Tu vois le dragon ? | (Ao) + zaldrīzī + urnē?
-p Toi, tu lis. | [Ao] pikībā.
+p Toi, tu lis. // Tu lis. | [Ao] pikībā.
 q Vōlī jurnē. | Tu regardes le corbeau. // Il regarde le corbeau. // Le corbeau regarde.
 f tu
 
@@ -66,7 +66,7 @@ d Le garde | Zentyssy jumbis! | Les invités attendent !
 p Il aide la mère. | (Ziry) + muñe + baelza.
 p Elle cuisine le sanglier. | (Ziry) + qryldī + kerza.
 p Il donne le corbeau. | (Ziry) + vōlī + tepsa.
-p Elle, elle attend. | [Ziry] jumbas.
+p Elle, elle attend. // Elle attend. // Lui, il attend. | [Ziry] jumbas.
 q Riña taobe baelza. | La fille aide le garçon. // Le garçon aide la fille. // Les filles aident le garçon.
 f il
 
@@ -89,7 +89,7 @@ d Un soldat | Issa. Dārie dohaeri. | Oui. Nous servons la reine.
 p Nous servons le roi. | (Īlon) + dāri + dohaeri.
 p Nous dormons ici. | (Īlon) + kesīr + ēdrī.
 p Nous voyons les chevaliers. | (Īlon) + azantī + urnī.
-p Nous, nous nous battons. | [Īlon] vīlībi.
+p Nous, nous nous battons. // Nous nous battons. | [Īlon] vīlībi.
 q Azantī baeli. | Nous aidons les chevaliers. // Les chevaliers aident. // Tu aides les chevaliers.
 f nous
 
@@ -109,10 +109,10 @@ d Le garde | Hepāt? | Vous grimpez ?
 d Les enfants | Issa! Hepi! | Oui ! Nous grimpons !
 d Le garde | Jeme sōpāt, yn nyke jumban. | Vous, vous riez, mais moi, j'attends.
 d Les enfants | Kesīr umbi. | Nous restons ici.
-p Vous restez ici ? | (Jeme) + kesīr + umbāt?
+p Vous restez ici ? // Vous attendez ici ? | (Jeme) + kesīr + umbāt?
 p Vous voyez l'ours ? | (Jeme) + gryvī + urnēt?
 p Vous riez. | (Jeme) sōpāt.
-p Vous grimpez, mais nous restons. | [Jeme] hepāt, yn [īlon] umbi.
+p Vous grimpez, mais nous restons. // Vous grimpez, mais nous attendons. | [Jeme] hepāt, yn [īlon] umbi.
 q Dārie jorrāelāt? | Vous aimez la reine ? // La reine aime ? // Tu aimes la reine ?
 f vous
 
@@ -135,7 +135,7 @@ d Le second | Issa! Pōnta bughesi! | Oui ! Eux, ils nagent !
 p Les dragons volent. | Zaldrīzesse sōvesi.
 p Ils courent. | (Pōnta) dakosi.
 p Les ours nagent. | Gryvesse bughesi.
-p Eux, ils rient. | [Pōnta] sōpsi.
+p Eux, ils rient. // Ils rient. // Elles, elles rient. | [Pōnta] sōpsi.
 q Hontesse sōvesi, yn qryldes dakos. | Les oiseaux volent, mais le sanglier court. // Le sanglier vole, mais les oiseaux courent. // L'oiseau vole, mais les sangliers courent.
 f ils
 
@@ -163,7 +163,7 @@ d Elle | Dārie dohaerzi? | Ils servent la reine ?
 p Je suis valyrien. | (Nyke) Valyry iksan.
 p Tu es chevalier ? | (Ao) azantys iksā?
 p Nous sommes des soldats. | (Īlon) mentyssy iksi.
-p Ce sont des Immaculés. | (Pōnta) Dovaogēdi issi.
+p Ce sont des Immaculés. // Ils sont des Immaculés. // C'est des Immaculés. | (Pōnta) Dovaogēdi issi.
 q Jentyssy iksāt? | Vous êtes des chefs ? // Ce sont des chefs ? // Nous sommes des chefs ?
 f etre
 
@@ -217,8 +217,8 @@ d Le garde | Sīr henujā? | Tu pars maintenant ?
 d La voyageuse | Issa, dekurūban. | Oui, je vais à pied.
 d Le garde | Zaldrīzesse māzisi! | Des dragons arrivent !
 d La voyageuse | Jān! Geros! | J'y vais ! Au revoir !
-p Le roi arrive. | Dārys māzis.
-p J'y vais. | (Nyke) jān.
+p Le roi arrive. // Le roi vient. | Dārys māzis.
+p J'y vais. // Je vais. | (Nyke) jān.
 p Nous partons maintenant. | (Īlon) + sīr + henujī.
 p Les invités partent. | Zentyssy hembisi.
 q Mentyssy isi. | Les soldats y vont. // Ce sont des soldats. // Les soldats arrivent.
@@ -247,7 +247,7 @@ d Le roi | Egri gūrō? | Tu prends un couteau ?
 d Le scribe | Issa, hontī nekton. | Oui, je coupe l'oiseau.
 p Je parle au roi. | (Nyke) + dāri + ȳdran.
 p Tu écris ? | (Ao) bardū?
-p Il prend le couteau. | (Ziry) + egri + gūros.
+p Il prend le couteau. // Il ramasse le couteau. | (Ziry) + egri + gūros.
 p Ils coupent le sanglier. | (Pōnta) + qryldī + nektosi.
 q Voktī ȳdrī. | Nous parlons aux prêtres. // Les prêtres parlent. // Tu parles aux prêtres.
 f personnes
@@ -274,9 +274,9 @@ d Lui | Yne buqā! | Tu me détestes !
 d Elle | Avy raqan, yn zaldrīzes avy izūgas. | Je t'aime bien, mais le dragon a peur de toi.
 d Lui | Gīmin. Se ao ziry izūgā? | Je sais. Et toi, tu as peur de lui ?
 d Elle | Ziry jorrāelan. | Je l'aime.
-p Je t'aime bien. | (Nyke) + avy + raqan.
+p Je t'aime bien. // Je t'apprécie. | (Nyke) + avy + raqan.
 p Il me voit. | (Ziry) + yne + urnes.
-p Nous les craignons. | (Īlon) + pōnte + izūgi.
+p Nous les craignons. // Nous avons peur d'eux. // Nous avons peur d'elles. | (Īlon) + pōnte + izūgi.
 p Tu nous détestes ? | (Ao) + īlōn + buqā?
 q Zokli avy rȳbis. | Les loups t'entendent. // Tu entends les loups. // Les loups nous entendent.
 f pronoms
@@ -299,7 +299,7 @@ d L'élève | Issa, jollōran se jurnen. | Oui, j'étudie et je regarde.
 d Le maître | Nyke zaldrīzī kisikan, yn ao iderēbā. | Moi, je nourris le dragon, mais c'est toi qui choisis.
 d L'élève | Zaldrīzes yne jurnes! | Le dragon me regarde !
 p Je nourris le dragon. | (Nyke) + zaldrīzī + kisikan.
-p C'est toi qui choisis. | Ao iderēbā.
+p C'est toi qui choisis. // Tu choisis. | Ao iderēbā.
 p Ils étudient. | (Pōnta) jollōrzi.
 p Nous sommes debout ici. | (Īlon) + kesīr + iōri.
 q Hontī kisiksi. | Ils nourrissent les oiseaux. // Les oiseaux nourrissent. // Il nourrit les oiseaux.

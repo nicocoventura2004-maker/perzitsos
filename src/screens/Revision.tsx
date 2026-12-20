@@ -1,30 +1,36 @@
-// Séance de révision, ou entraînement libre (qui ne change pas le calendrier).
+// Séance de révision, ou entraînement libre (qui ne change pas le calendrier), selon le choix fait avant (ChoixRevision).
 import { useEffect, useRef, useState } from 'react'
 import { FeedbackButton } from '../components/Feedback'
 import { SilentButton } from '../components/SilentButton'
 import { Barre } from '../components/ui'
-import type { Fini } from '../exercises/Exercices'
-import { ComprendreMot, EcrireMot, QuestionForme, QuestionPhrase } from '../exercises/Questions'
+import { Reprise, type Fini } from '../exercises/Exercices'
+import { ComprendreMot, EcrireMot, QuestionForme, QuestionPhrase, TraduireMot, TraduirePhrase } from '../exercises/Questions'
 import { setPage, setWhere } from '../lib/feedback'
 import { preparerSons } from '../lib/fete'
+import { REPRISES } from '../lib/parcours'
 import { stopSpeaking } from '../lib/speech'
 import { aRevoir, entrainement, question, Rating, reviser, type Question } from '../lib/srs'
 import { bumpDay, getState } from '../lib/store'
 import { FinRevision } from './Fin'
 
+/** Cartes d'un entraînement libre, selon la durée choisie. */
+export const cartesEntrainement = (minutes: number) => (minutes ? minutes * 4 : 30)
+
 export function Revision({ libre, onFermer }: { libre: boolean; onFermer: () => void }) {
-  // `bis` : nombre de reprises d'une carte ratée. Deux au plus, sans changer encore son calendrier : elle revient demain
+  const [choix] = useState(() => getState().settings.revision)
+  // `bis` : nombre d'erreurs déjà faites sur cette carte. Elle revient à la fin de la séance, comme sur Duolingo,
+  // sans changer encore son calendrier : seule la première réponse compte pour lui.
   const [file, setFile] = useState<{ q: Question; bis: number }[]>(() => {
     const s = getState()
-    return (libre ? entrainement(s) : aRevoir(s)).map((k) => ({ q: question(k, s), bis: 0 }))
+    return (libre ? entrainement(s, cartesEntrainement(choix.minutes), Math.random, choix) : aRevoir(s, Date.now(), choix)).map((k) => ({ q: question(k, s, Math.random, choix), bis: 0 }))
   })
   const [i, setI] = useState(0)
   const [bonnes, setBonnes] = useState(0)
-  const [total] = useState(file.length)
+  const [premieres, setPremieres] = useState(0)
   const debut = useRef(Date.now())
   const temps = useRef(0)
   useEffect(() => {
-    setPage(libre ? 'Entraînement' : 'Révisions')
+    setPage(libre ? 'Entraînement' : 'Révisions', { state: { ...choix } })
     const annuler = preparerSons()
     return () => { annuler(); stopSpeaking() }
   }, [libre])
@@ -34,7 +40,7 @@ export function Revision({ libre, onFermer }: { libre: boolean; onFermer: () => 
     if (e) setWhere({ exercise: e.q.type, word: e.q.cle, state: {} })
   }, [i])
 
-  if (!e) return <FinRevision bonnes={bonnes} total={total} ms={temps.current} libre={libre} onFermer={onFermer} />
+  if (!e) return <FinRevision bonnes={bonnes} total={premieres} ms={temps.current} libre={libre} onFermer={onFermer} />
 
   const fini: Fini = (v, aide) => {
     stopSpeaking()
@@ -42,6 +48,7 @@ export function Revision({ libre, onFermer }: { libre: boolean; onFermer: () => 
     temps.current += ms
     const juste = v !== 'faux'
     if (!e.bis) {
+      setPremieres((n) => n + 1)
       if (juste) setBonnes((n) => n + 1)
       if (libre) bumpDay({ reviews: 1, correct: juste ? 1 : 0, ms })
       else {
@@ -50,20 +57,28 @@ export function Revision({ libre, onFermer }: { libre: boolean; onFermer: () => 
         bumpDay({ ms })
       }
     } else bumpDay({ ms })
-    if (!juste && e.bis < 2) setFile((f) => { const g = [...f]; g.splice(Math.min(i + 5, g.length), 0, { q: e.q, bis: e.bis + 1 }); return g })
+    let suite = [...file]
+    if (!juste && e.bis < REPRISES) suite.push({ q: e.q, bis: e.bis + 1 })
+    // Durée écoulée : on garde seulement les erreurs à reprendre
+    if (choix.minutes && temps.current >= choix.minutes * 60_000) suite = [...suite.slice(0, i + 1), ...suite.slice(i + 1).filter((x) => x.bis > 0)]
+    setFile(suite)
     setI(i + 1)
   }
   const q = e.q
   return (
     <div className="plein">
       <Barre part={i / file.length} onFermer={onFermer} droite={<><SilentButton /><FeedbackButton /></>} />
-      {e.bis > 0 && <p className="bis">Encore une fois</p>}
-      <div className="etape" key={i}>
-        {q.type === 'ecrire' && <EcrireMot mot={q.mot} onFini={fini} />}
-        {q.type === 'comprendre' && <ComprendreMot mot={q.mot} oreille={q.oreille} choix={q.choix} onFini={fini} />}
-        {q.type === 'forme' && <QuestionForme forme={q.forme} onFini={fini} />}
-        {q.type === 'phrase' && <QuestionPhrase lecon={q.lecon} i={q.i} onFini={fini} />}
-      </div>
+      {e.bis > 0 && <p className="bis">Erreur précédente</p>}
+      <Reprise.Provider value={e.bis < REPRISES}>
+        <div className="etape" key={i}>
+          {q.type === 'ecrire' && <EcrireMot mot={q.mot} onFini={fini} />}
+          {q.type === 'comprendre' && <ComprendreMot mot={q.mot} oreille={q.oreille} choix={q.choix} onFini={fini} />}
+          {q.type === 'forme' && <QuestionForme forme={q.forme} onFini={fini} />}
+          {q.type === 'phrase' && <QuestionPhrase lecon={q.lecon} i={q.i} onFini={fini} />}
+          {q.type === 'francais' && <TraduireMot mot={q.mot} onFini={fini} />}
+          {q.type === 'inverse' && <TraduirePhrase lecon={q.lecon} i={q.i} onFini={fini} />}
+        </div>
+      </Reprise.Provider>
     </div>
   )
 }

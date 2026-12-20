@@ -7,15 +7,16 @@ import { aUnSon, fichierAudio, textesAudio } from '../lib/audio'
 import { formesLecon } from '../lib/formes'
 import { juger, modele } from '../lib/juger'
 import { migrate } from '../lib/migrate'
-import { avancer, commencer, estQuestion, etapes, lire, terminer, valable } from '../lib/parcours'
+import { avancer, commencer, estQuestion, etapes, lire, REPRISES, terminer, valable } from '../lib/parcours'
 import { serieAMontrer } from '../lib/serie'
 import { aRevoir, choixSens, entrainement, ouverte, prochaineLecon, question, Rating, reviser } from '../lib/srs'
+import { CHOIX_DEFAUT } from '../lib/store'
 import { dayKey, exportState, fresh, getState, importState, resetState, setState, streak } from '../lib/store'
 
 const JOUR = 86400_000
 function finir(id: string, juste: (e: string) => boolean = () => true, test = false) {
   commencer(id, test)
-  for (let n = 0; n < 60; n++) {
+  for (let n = 0; n < 300; n++) {
     const c = getState().cours!
     const e = lire(c.etapes[c.faites])
     const r = avancer(estQuestion(e.type) ? juste(c.etapes[c.faites]) : undefined, 1000)
@@ -49,6 +50,12 @@ describe('sauvegarde', () => {
     expect(s.cards['c:vala'].due).toBe(5)
     expect(s.appris.vala).toBe('2026-12-19')
     expect(s.settings).toEqual({ ...fresh().settings, limite: 30 })
+    // Choix des révisions : absent avant, puis gardé ; un choix abîmé revient au choix par défaut
+    expect(s.settings.revision).toEqual(CHOIX_DEFAUT)
+    const garde = { minutes: 10, quoi: { ...CHOIX_DEFAUT.quoi, lire: false }, ou: 'volcan:2' }
+    expect(migrate({ version: 1, settings: { revision: garde } }, fresh()).settings.revision).toEqual(garde)
+    const abime = migrate({ version: 1, settings: { revision: { minutes: 7, quoi: { ecrire: false, lire: false, ecouter: false, francais: false, grammaire: false }, ou: 3 } } }, fresh()).settings.revision
+    expect(abime).toEqual(CHOIX_DEFAUT)
   })
 })
 
@@ -64,10 +71,34 @@ describe('parcours', () => {
     expect(prochaineLecon(getState())).toBeNull()
     expect(Object.keys(getState().appris)).toHaveLength(MOTS.length)
   })
-  it('une erreur revient une fois, puis la leçon finit quand même', () => {
+  it('une erreur revient à la fin, trois fois au plus, puis la leçon finit quand même', () => {
     const b = finir(LECONS[3].id, () => false)!
     expect(b.good).toBe(0)
     expect(getState().lecons[LECONS[3].id]).toBeTruthy()
+  })
+  it('une erreur est reposée à la fin, avant la relecture, jusqu’à ce qu’elle soit juste', () => {
+    commencer(LECONS[3].id)
+    const debut = getState().cours!.etapes
+    const q = debut.findIndex((e) => estQuestion(lire(e).type))
+    for (let n = 0; n < q; n++) avancer()
+    avancer(false)
+    let c = getState().cours!
+    expect(c.etapes.at(-1)).toBe('relire')
+    expect(c.etapes.at(-2)).toBe(debut[q] + '!')
+    // Ratée encore : elle revient encore, puis plus après REPRISES fois
+    while (getState().cours!.faites < getState().cours!.etapes.length - 2) {
+      const x = getState().cours!
+      avancer(estQuestion(lire(x.etapes[x.faites]).type) ? true : undefined)
+    }
+    avancer(false)
+    c = getState().cours!
+    expect(c.etapes.at(-2)).toBe(debut[q] + '!!')
+    expect(lire(c.etapes.at(-2)!).bis).toBe(2)
+    expect(REPRISES).toBe(3)
+    expect(c.asked).toBe(c.etapes.slice(0, c.faites).filter((e) => estQuestion(lire(e).type) && !lire(e).bis).length)
+  })
+  it('chaque leçon finit par une phrase à traduire en français', () => {
+    for (const l of LECONS) expect(etapes(l).at(-2), l.id).toMatch(/^traduire\|/)
   })
   it('« je connais déjà » : une erreur renvoie à la leçon, sans la valider', () => {
     expect(finir(LECONS[0].id, () => false, true)).toBeNull()
@@ -136,6 +167,36 @@ describe('révisions', () => {
       expect(c).toContain(m.fr)
       expect(new Set(c).size).toBe(4)
     }
+  })
+  it('le choix des révisions filtre les exercices et l’endroit', () => {
+    for (const l of LECONS.slice(0, 14)) finir(l.id)
+    const t = Date.now() + 40 * JOUR
+    setState((s) => ({ ...s, settings: { ...s.settings, limite: 1000 } }))
+    const s = getState()
+    const seul = (q: keyof typeof CHOIX_DEFAUT.quoi, ou = 'tout') => ({ ou, quoi: { ecrire: false, lire: false, ecouter: false, francais: false, grammaire: false, [q]: true } })
+    // Écrire : seulement les cartes « e: »
+    expect(aRevoir(s, t, seul('ecrire')).every((k) => k[0] === 'e')).toBe(true)
+    // Traduire en français : mots à comprendre et règles, toujours posés en français
+    const fr = aRevoir(s, t, seul('francais'))
+    expect(fr.some((k) => k[0] === 'c') && fr.some((k) => k[0] === 'g') && fr.every((k) => k[0] !== 'e')).toBe(true)
+    for (const k of fr) expect(['francais', 'inverse']).toContain(question(k, s, Math.random, seul('francais')).type)
+    // Grammaire seule : des phrases et des formes, jamais en français
+    for (const k of aRevoir(s, t, seul('grammaire'))) expect(['phrase', 'forme']).toContain(question(k, s, Math.random, seul('grammaire')).type)
+    // Un volcan, une leçon
+    const v2 = aRevoir(s, t, { ...CHOIX_DEFAUT, ou: 'volcan:2' })
+    expect(v2.length).toBeGreaterThan(0)
+    for (const k of v2) expect(LECON_PAR_ID[k[0] === 'g' ? k.slice(2) : MOTS.find((m) => m.id === k.slice(2))!.lecon].volcan).toBe(2)
+    expect(aRevoir(s, t, { ...CHOIX_DEFAUT, ou: `lecon:${LECONS[0].id}` }).every((k) => k === `g:${LECONS[0].id}` || LECONS[0].mots.includes(k.slice(2)))).toBe(true)
+    expect(entrainement(s, 15, Math.random, seul('ecrire', 'volcan:1')).every((k) => k[0] === 'e')).toBe(true)
+    // Mode silencieux : l'écoute seule ne donne rien
+    setState((x) => ({ ...x, settings: { ...x.settings, silent: true } }))
+    expect(aRevoir(getState(), t, seul('ecouter'))).toEqual([])
+  })
+  it('sans choix, comprendre un mot tourne entre écouter, lire et traduire', () => {
+    finir(LECONS[0].id)
+    const k = `c:${LECONS[0].mots[0]}`
+    const avec = (reps: number) => question(k, { ...getState(), cards: { ...getState().cards, [k]: { ...getState().cards[k], reps } } })
+    expect([0, 1, 2].map((r) => { const q = avec(r); return q.type === 'comprendre' ? (q.oreille ? 'ecouter' : 'lire') : q.type })).toEqual(['ecouter', 'lire', 'francais'])
   })
   it('l’entraînement libre prend quinze cartes sans toucher au calendrier', () => {
     for (const l of LECONS.slice(0, 8)) finir(l.id)

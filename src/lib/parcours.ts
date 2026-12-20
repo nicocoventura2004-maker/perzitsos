@@ -1,17 +1,21 @@
 // Déroulé d'une leçon : une suite d'étapes écrites en texte, pour pouvoir reprendre au même endroit.
-// « type|argument », avec « ! » à la fin pour une deuxième chance.
+// « type|argument », avec un « ! » à la fin par erreur déjà faite : l'étape est reposée.
 import { LECON_PAR_ID, type Lecon } from '../data/lecons'
 import { formesLecon, type Forme } from './formes'
 import { normaliser } from './juger'
 import { apprendre, melanger } from './srs'
 import { bumpDay, getState, setState, type Cours } from './store'
 
-export type TypeEtape = 'scene' | 'mot' | 'ecrire' | 'regle' | 'forme' | 'phrase' | 'choix' | 'dictee' | 'relire'
-export type Etape = { type: TypeEtape; arg: string; bis: boolean }
+export type TypeEtape = 'scene' | 'mot' | 'ecrire' | 'regle' | 'forme' | 'phrase' | 'traduire' | 'choix' | 'dictee' | 'relire'
+/** `bis` : nombre de fois où l'étape a déjà été ratée */
+export type Etape = { type: TypeEtape; arg: string; bis: number }
+
+/** Une erreur est reposée à la fin, comme sur Duolingo, jusqu'à ce nombre de fois. */
+export const REPRISES = 3
 
 export function lire(e: string): Etape {
-  const bis = e.endsWith('!')
-  const [type, arg = ''] = (bis ? e.slice(0, -1) : e).split('|')
+  const bis = e.length - e.replace(/!+$/, '').length
+  const [type, arg = ''] = e.slice(0, e.length - bis).split('|')
   return { type: type as TypeEtape, arg, bis }
 }
 
@@ -48,7 +52,7 @@ export function etapes(l: Lecon, silencieux = false, hasard = Math.random): stri
   // La première leçon explique d'abord comment taper les voyelles longues
   const debut = l.id === 'premiers-sons' ? ['regle'] : []
   const milieu = debut.length ? [] : ['regle']
-  return ['scene', ...debut, ...mots([a, b]), ...mots(c), ...milieu, ...formes, ph[0], 'choix', ph[1], ...dictee, ...ph.slice(2), 'relire']
+  return ['scene', ...debut, ...mots([a, b]), ...mots(c), ...milieu, ...formes, ph[0], 'choix', ph[1], ...dictee, ...ph.slice(2), `traduire|${Math.min(1, ph.length - 1)}`, 'relire']
 }
 
 /** « Je connais déjà » : les mots et deux phrases, sans rien montrer avant. */
@@ -64,7 +68,7 @@ export function valable(lecon: string, e: string): boolean {
   if (!l) return false
   const { type, arg } = lire(e)
   if (type === 'mot' || type === 'ecrire') return l.mots.includes(arg)
-  if (type === 'phrase') return !!l.phrases[Number(arg)]
+  if (type === 'phrase' || type === 'traduire') return !!l.phrases[Number(arg)]
   if (type === 'dictee') return !!l.scene[Number(arg)]
   if (type === 'forme') return !!formeParId(lecon, arg)
   return ['scene', 'regle', 'choix', 'relire'].includes(type)
@@ -85,7 +89,7 @@ export function commencer(id: string, test = false, zero = false) {
 
 /**
  * Étape suivante. `juste` : réponse bonne (ou accent oublié), absent pour une étape sans question.
- * Une erreur revient une fois, trois étapes plus loin. Renvoie « rate » si le test « Je connais déjà » échoue.
+ * Une erreur revient à la fin de la leçon, avant la relecture, jusqu'à REPRISES fois. Renvoie « rate » si le test « Je connais déjà » échoue.
  */
 export function avancer(juste?: boolean, ms = 0): 'ok' | 'rate' {
   const c = getState().cours
@@ -101,10 +105,10 @@ export function avancer(juste?: boolean, ms = 0): 'ok' | 'rate' {
   }
   const etapesSuite = [...c.etapes]
   const rates = [...c.rates]
-  if (q && !juste && !e.bis) {
-    const fin = etapesSuite.length - 1
-    etapesSuite.splice(Math.min(c.faites + 4, fin), 0, brut + '!')
-    rates.push(e.type === 'ecrire' ? e.arg : 'regle')
+  if (q && !juste && e.bis < REPRISES) {
+    const fin = etapesSuite.at(-1) === 'relire' ? etapesSuite.length - 1 : etapesSuite.length
+    etapesSuite.splice(Math.max(fin, c.faites + 1), 0, brut + '!')
+    if (!e.bis) rates.push(e.type === 'ecrire' ? e.arg : 'regle')
   }
   setState((s) => ({
     ...s,

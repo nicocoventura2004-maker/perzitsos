@@ -23,6 +23,11 @@
 
 Début de leçon (20 décembre 2026) : « Au programme » montre les mots et un résumé de la grammaire (ligne `a` de chaque leçon, testée), avec un exemple de la règle. Une leçon commencée propose « Reprendre » ou « Recommencer depuis le début ».
 
+Révisions et erreurs (20 décembre 2026) :
+- Avant de réviser ou de s'entraîner, un écran de choix : durée, types d'exercices (écrire en valyrien, mot lu, mot entendu, traduire en français, grammaire), endroit (tout, un volcan, une leçon). Gardé dans `settings.revision`, lu par `migrate.ts`, testé.
+- Traduire en français : un mot (carte « c: ») ou une phrase (carte « g: »), et une phrase à la fin de chaque leçon. Correction souple dans `lib/francais.ts`. D'autres traductions s'écrivent après `//` côté français d'une ligne `p`. « J'avais juste » compte la réponse juste et l'envoie dans les retours : y regarder pour ajouter des variantes.
+- Une erreur revient à la fin de la leçon ou de la révision, comme sur Duolingo, jusqu'à trois fois (« Erreur précédente »). Le retour le dit : « On la reposera à la fin. »
+
 ## Suite
 1. Essai sur iPhone, corrections.
 2. Sauvegarde en ligne et feedbacks : script installé dans le tableau « Perzitsos Feedbacks », adresse dans `src/config.ts`. Essayé en vrai le 19 décembre 2026 : sauvegarde, récupération et feedback. Pas encore essayé : le rapport par e-mail, et le tout sur iPhone. En ligne depuis ce jour.

@@ -11,6 +11,7 @@ import { Lesson } from './screens/Lesson'
 import { Lexique } from './screens/Lexique'
 import { Progres } from './screens/Progres'
 import { Reglages } from './screens/Reglages'
+import { ChoixRevision } from './screens/ChoixRevision'
 import { Revision } from './screens/Revision'
 import { Volcans } from './screens/Volcans'
 
@@ -22,7 +23,7 @@ const ONGLETS: { id: Onglet; nom: string; icone: string }[] = [
   { id: 'progres', nom: 'Progrès', icone: 'chart' },
   { id: 'reglages', nom: 'Réglages', icone: 'gear' },
 ]
-type Vue = { type: 'lecon'; id: string } | { type: 'revision'; libre: boolean } | { type: 'serie'; n: number } | null
+type Vue = { type: 'lecon'; id: string } | { type: 'choix' } | { type: 'revision'; libre: boolean } | { type: 'serie'; n: number } | null
 
 export default function App() {
   const [onglet, setOnglet] = useState<Onglet>('accueil')
@@ -72,6 +73,8 @@ export default function App() {
     <>
       {vue?.type === 'lecon' ? (
         <Lesson key={vue.id} id={vue.id} onFermer={sortir} />
+      ) : vue?.type === 'choix' ? (
+        <ChoixRevision onGo={(libre) => setVue({ type: 'revision', libre })} onFermer={() => setVue(null)} />
       ) : vue?.type === 'revision' ? (
         <Revision libre={vue.libre} onFermer={sortir} />
       ) : vue?.type === 'serie' ? (
@@ -80,7 +83,7 @@ export default function App() {
         <div className="app">
           <FeedbackButton floating />
           <main className={onglet === 'volcans' ? 'contenu fixe' : 'contenu'}>
-            {onglet === 'accueil' && <Accueil lecon={lecon} reviser={(libre) => setVue({ type: 'revision', libre })} onglet={setOnglet} />}
+            {onglet === 'accueil' && <Accueil lecon={lecon} reviser={() => setVue({ type: 'choix' })} onglet={setOnglet} />}
             {onglet === 'volcans' && <Volcans ouvrir={lecon} />}
             {onglet === 'lexique' && <Lexique ouvrir={lecon} />}
             {onglet === 'progres' && <Progres />}
