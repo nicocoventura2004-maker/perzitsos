@@ -1,4 +1,4 @@
-// Volcan 3, « Les quatre familles ». Format décrit en tête de lecons1.ts.
+// Volcan 3, « Les quatre genres ». Format décrit en tête de lecons1.ts.
 export const LECONS_3 = `
 = quatre-familles | Les quatre genres des noms | Lune, soleil, terre, mer : les reconnaître, et à quoi ils servent
 a Chaque nom a un genre : lune, soleil, terre ou mer. La dernière lettre le donne le plus souvent. Le genre décide des fins de l'adjectif.

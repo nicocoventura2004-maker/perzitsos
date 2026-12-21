@@ -50,7 +50,7 @@ export type Volcan = { n: number; titre: string; resume: string; citation: strin
 export const VOLCANS: Volcan[] = [
   { n: 1, titre: 'Qui fait quoi', resume: 'La phrase de base : sujet, objet, verbe', citation: 'Valar morghūlis. Valar dohaeris.', traduction: 'Tous les hommes meurent. Tous les hommes servent.', source: 'Thoros et Melisandre, Game of Thrones, saison 3' },
   { n: 2, titre: 'Moi, toi, nous', resume: 'Tout le présent, et les verbes être, avoir, aller', citation: 'Nyke Daenerys Jelmāzmo hen Targārio Lentrot, hen Valyrio Uēpo ānogār iksan.', traduction: 'Je suis Daenerys du Typhon, de la maison Targaryen, du sang de l’antique Valyria.', source: 'Daenerys, Game of Thrones, saison 3' },
-  { n: 3, titre: 'Les quatre familles', resume: 'Lune, soleil, terre, mer, et les adjectifs', citation: 'Drakarys!', traduction: 'Feu-dragon !', source: 'Daenerys, Game of Thrones, saison 3' },
+  { n: 3, titre: 'Les quatre genres', resume: 'Lune, soleil, terre, mer, et les adjectifs', citation: 'Drakarys!', traduction: 'Feu-dragon !', source: 'Daenerys, Game of Thrones, saison 3' },
   { n: 4, titre: 'À qui ?', resume: 'Le possesseur et le destinataire', citation: '', traduction: '', source: '' },
   { n: 5, titre: 'Non, et pourquoi', resume: 'La négation et tous les mots de question', citation: '', traduction: '', source: '' },
   { n: 6, titre: 'Ordonner', resume: 'L’impératif et l’appel : la langue des dragons et des armées', citation: '', traduction: '', source: '' },

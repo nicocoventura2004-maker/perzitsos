@@ -65,3 +65,51 @@ export function motPalier(n: number): string {
   }
   return mots[n] ?? `${n} jours d’affilée, c’est énorme !`
 }
+
+// Calendrier des séries (écran ouvert en touchant la flamme)
+const jourApres = (k: string, n = 1) => {
+  const [a, m, j] = k.split('-').map(Number)
+  return cle(new Date(a, m - 1, j + n))
+}
+const faits = (s: AppState) => Object.keys(s.days).filter((k) => s.days[k].reviews > 0).sort()
+
+/** La plus longue série de jours d'affilée. */
+export function record(s: AppState): number {
+  let max = 0
+  let n = 0
+  let avant = ''
+  for (const k of faits(s)) {
+    n = avant && jourApres(avant) === k ? n + 1 : 1
+    max = Math.max(max, n)
+    avant = k
+  }
+  return max
+}
+
+/** Le nombre de jours où elle a travaillé. */
+export const joursFaits = (s: AppState) => faits(s).length
+
+/** Le premier mois qui a un jour travaillé (année, mois de 0 à 11) ; le mois en cours s'il n'y en a pas. */
+export function premierMois(s: AppState, t = Date.now()): [number, number] {
+  const k = faits(s)[0] ?? dayKey(t)
+  const [a, m] = k.split('-').map(Number)
+  return [a, m - 1]
+}
+
+export type CaseJour = { jour: number; fait: boolean; aujourdhui: boolean; futur: boolean; lieAvant: boolean; lieApres: boolean }
+
+/** Les cases d'un mois, du lundi au dimanche ; null avant le 1er. Un jour fait est relié à ses voisins faits de la même semaine. */
+export function moisCalendrier(s: AppState, annee: number, mois: number, t = Date.now()): (CaseJour | null)[] {
+  const auj = dayKey(t)
+  const fait = (k: string) => !!s.days[k]?.reviews
+  const decalage = (new Date(annee, mois, 1).getDay() + 6) % 7
+  const nb = new Date(annee, mois + 1, 0).getDate()
+  const cases: (CaseJour | null)[] = Array(decalage).fill(null)
+  for (let j = 1; j <= nb; j++) {
+    const k = cle(new Date(annee, mois, j))
+    const col = (decalage + j - 1) % 7
+    const f = fait(k)
+    cases.push({ jour: j, fait: f, aujourdhui: k === auj, futur: k > auj, lieAvant: f && col > 0 && j > 1 && fait(jourApres(k, -1)), lieApres: f && col < 6 && j < nb && fait(jourApres(k)) })
+  }
+  return cases
+}

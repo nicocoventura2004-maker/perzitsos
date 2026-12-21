@@ -370,6 +370,38 @@ p { text-wrap: pretty; }
 .bloc h2 { font-size: 20px; }
 .serie-bloc { flex-direction: row; align-items: center; }
 .serie-bloc b { font: 600 22px/1.2 var(--hv); }
+button.serie-bloc { width: 100%; text-align: left; color: inherit; font: inherit; border: 0; cursor: pointer; }
+.serie-bloc > div { flex: 1; }
+.serie-bloc .voir { color: var(--braise); font-weight: 700; font-size: 15px; }
+button.serie-mini { color: inherit; border: 0; cursor: pointer; }
+
+/* Calendrier des séries */
+.calendrier .page-corps { display: flex; flex-direction: column; gap: 16px; }
+.cal-tete { display: flex; align-items: center; gap: 14px; }
+.cal-tete h1 { margin: 0 0 4px; font-size: 28px; }
+.cal-tete p { margin: 0; }
+.cal-chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cal-chiffres .bloc { gap: 2px; padding: 14px; }
+.cal-chiffres b { font: 600 24px/1.1 var(--hv); color: var(--braise); }
+.cal-chiffres span { color: var(--doux); font-size: 15px; }
+.cal-nav { display: flex; align-items: center; justify-content: space-between; }
+.cal-nav h2 { margin: 0; text-transform: capitalize; }
+.cal-nav .rond:disabled { opacity: .3; }
+.cal-nav .suivant svg { transform: scaleX(-1); }
+.cal-grille { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 6px; text-align: center; }
+.cal-lettre { color: var(--doux); font-size: 13px; font-weight: 700; padding-bottom: 2px; }
+.cal-jour { position: relative; display: grid; place-items: center; height: 40px; }
+.cal-jour i { position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 600; }
+.cal-jour.fait i { background: var(--bouton); color: var(--nuit); }
+.cal-jour.lie-avant::before, .cal-jour.lie-apres::after { content: ''; position: absolute; top: 2px; height: 36px; width: 50%; background: var(--bouton); opacity: .45; }
+.cal-jour.lie-avant::before { left: 0; }
+.cal-jour.lie-apres::after { right: 0; }
+.cal-jour.auj i { box-shadow: 0 0 0 2px var(--braise); }
+.cal-jour.fait.auj i { box-shadow: 0 0 0 3px var(--panneau), 0 0 0 5px var(--braise); }
+.cal-jour.futur { color: var(--doux); opacity: .45; }
+.calendrier .palier { max-width: none; gap: 10px; }
+.calendrier .palier p { margin: 0; }
+.calendrier .palier .jauge { flex: none; }
 .gros { font: 600 34px/1 var(--hv); color: var(--braise); }
 .barres-force > div, .ligne-volcan { display: grid; grid-template-columns: 70px 1fr 34px; align-items: center; gap: 10px; min-height: 30px; }
 .ligne-volcan { grid-template-columns: 150px 1fr 40px; }

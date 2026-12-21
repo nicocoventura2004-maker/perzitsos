@@ -8,7 +8,7 @@ import { formesLecon } from '../lib/formes'
 import { juger, modele } from '../lib/juger'
 import { migrate } from '../lib/migrate'
 import { avancer, commencer, estQuestion, etapes, lire, REPRISES, terminer, valable } from '../lib/parcours'
-import { serieAMontrer } from '../lib/serie'
+import { joursFaits, moisCalendrier, premierMois, record, serieAMontrer } from '../lib/serie'
 import { aRevoir, choixSens, entrainement, ouverte, prochaineLecon, question, Rating, reviser } from '../lib/srs'
 import { CHOIX_DEFAUT } from '../lib/store'
 import { dayKey, exportState, fresh, getState, importState, resetState, setState, streak } from '../lib/store'
@@ -242,5 +242,38 @@ describe('sons', () => {
       for (const r of l.scene) expect(aUnSon(r.hv), r.hv).toBe(true)
       for (const p of l.phrases) expect(aUnSon(modele(p.hv)), p.hv).toBe(true)
     }
+  })
+})
+
+describe('calendrier des séries', () => {
+  const jour = { reviews: 3, correct: 2, ms: 60000, newWords: 0, revues: 0 }
+  const etat = (cles: string[]) => ({ ...fresh(), days: Object.fromEntries(cles.map((k) => [k, jour])) })
+  // 21 décembre 2026 à midi, un lundi
+  const t = new Date(2026, 11, 21, 12).getTime()
+
+  it('compte le record, même à cheval sur deux mois, et les jours travaillés', () => {
+    const s = etat(['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-05', '2026-12-20', '2026-12-21'])
+    expect(record(s)).toBe(3)
+    expect(joursFaits(s)).toBe(6)
+    expect(premierMois(s, t)).toEqual([2026, 10])
+    expect(record(fresh())).toBe(0)
+    expect(premierMois(fresh(), t)).toEqual([2026, 11])
+    // un jour sans réponse ne compte pas
+    expect(joursFaits({ ...s, days: { ...s.days, '2026-12-10': { ...jour, reviews: 0 } } })).toBe(6)
+  })
+
+  it('place les jours du lundi au dimanche et relie les jours faits de la même semaine', () => {
+    const s = etat(['2026-12-20', '2026-12-21', '2026-12-22'])
+    const c = moisCalendrier(s, 2026, 11, t)
+    // le 1er décembre 2026 est un mardi : une case vide avant
+    expect(c[0]).toBeNull()
+    expect(c[1]?.jour).toBe(1)
+    expect(c.filter(Boolean)).toHaveLength(31)
+    const j = (n: number) => c.find((x) => x?.jour === n)!
+    // dimanche 20 : pas relié au lundi 21, qui est sur la ligne d'après
+    expect(j(20)).toMatchObject({ fait: true, lieAvant: false, lieApres: false })
+    expect(j(21)).toMatchObject({ fait: true, aujourdhui: true, lieAvant: false, lieApres: true, futur: false })
+    expect(j(22)).toMatchObject({ fait: true, lieAvant: true, futur: true })
+    expect(j(19)).toMatchObject({ fait: false, lieApres: false })
   })
 })

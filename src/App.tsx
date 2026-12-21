@@ -11,6 +11,7 @@ import { Lesson } from './screens/Lesson'
 import { Lexique } from './screens/Lexique'
 import { Progres } from './screens/Progres'
 import { Reglages } from './screens/Reglages'
+import { Calendrier } from './screens/Calendrier'
 import { ChoixRevision } from './screens/ChoixRevision'
 import { Revision } from './screens/Revision'
 import { Volcans } from './screens/Volcans'
@@ -23,7 +24,7 @@ const ONGLETS: { id: Onglet; nom: string; icone: string }[] = [
   { id: 'progres', nom: 'Progrès', icone: 'chart' },
   { id: 'reglages', nom: 'Réglages', icone: 'gear' },
 ]
-type Vue = { type: 'lecon'; id: string } | { type: 'choix' } | { type: 'revision'; libre: boolean } | { type: 'serie'; n: number } | null
+type Vue = { type: 'lecon'; id: string } | { type: 'choix' } | { type: 'revision'; libre: boolean } | { type: 'serie'; n: number } | { type: 'calendrier' } | null
 
 export default function App() {
   const [onglet, setOnglet] = useState<Onglet>('accueil')
@@ -77,16 +78,18 @@ export default function App() {
         <ChoixRevision onGo={(libre) => setVue({ type: 'revision', libre })} onFermer={() => setVue(null)} />
       ) : vue?.type === 'revision' ? (
         <Revision libre={vue.libre} onFermer={sortir} />
+      ) : vue?.type === 'calendrier' ? (
+        <Calendrier onFermer={() => setVue(null)} />
       ) : vue?.type === 'serie' ? (
         <SerieScreen n={vue.n} onFermer={() => setVue(null)} />
       ) : (
         <div className="app">
           <FeedbackButton floating />
           <main className={onglet === 'volcans' ? 'contenu fixe' : 'contenu'}>
-            {onglet === 'accueil' && <Accueil lecon={lecon} reviser={() => setVue({ type: 'choix' })} onglet={setOnglet} />}
+            {onglet === 'accueil' && <Accueil lecon={lecon} reviser={() => setVue({ type: 'choix' })} onglet={setOnglet} calendrier={() => setVue({ type: 'calendrier' })} />}
             {onglet === 'volcans' && <Volcans ouvrir={lecon} />}
             {onglet === 'lexique' && <Lexique ouvrir={lecon} />}
-            {onglet === 'progres' && <Progres />}
+            {onglet === 'progres' && <Progres calendrier={() => setVue({ type: 'calendrier' })} />}
             {onglet === 'reglages' && <Reglages />}
           </main>
           <nav className="onglets">

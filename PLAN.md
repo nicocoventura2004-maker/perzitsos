@@ -36,6 +36,8 @@ Règles de grammaire réécrites (20 décembre 2026), à la demande de Nicolas (
 - Exemples inchangés : aucun son à refaire.
 - Pour les volcans suivants, écrire les règles de la même façon : pourquoi chaque forme, et chaque exception (lj devant i, voyelle qui tombe, -za après l et r…).
 
+Calendrier des séries (21 décembre 2026) : toucher la flamme (Aujourd'hui, Progrès) ouvre `screens/Calendrier.tsx`. Série en cours, record, jours travaillés, un mois à la fois (flèches, du premier mois travaillé au mois en cours), jours faits en orange, reliés dans la même semaine, prochain palier. Lu dans `days`, aucun changement de sauvegarde. Logique dans `lib/serie.ts`, testée. Volcan 3 renommé « Les quatre genres ».
+
 ## Suite
 1. Essai sur iPhone, corrections.
 2. Sauvegarde en ligne et feedbacks : script installé dans le tableau « Perzitsos Feedbacks », adresse dans `src/config.ts`. Essayé en vrai le 19 décembre 2026 : sauvegarde, récupération et feedback. Pas encore essayé : le rapport par e-mail, et le tout sur iPhone. En ligne depuis ce jour.

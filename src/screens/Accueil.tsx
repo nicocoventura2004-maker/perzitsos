@@ -27,7 +27,7 @@ function Paysage() {
   )
 }
 
-export function Accueil({ lecon, reviser, onglet }: { lecon: (id: string) => void; reviser: () => void; onglet: (o: 'volcans') => void }) {
+export function Accueil({ lecon, reviser, onglet, calendrier }: { lecon: (id: string) => void; reviser: () => void; onglet: (o: 'volcans') => void; calendrier: () => void }) {
   const s = useAppState()
   const [coucou, setCoucou] = useState(0)
   const l = prochaineLecon(s)
@@ -52,7 +52,7 @@ export function Accueil({ lecon, reviser, onglet }: { lecon: (id: string) => voi
       <Paysage />
       <header className="tete-accueil">
         <h1>Perzītsos</h1>
-        <span className="serie-mini" aria-label={`Série : ${serie} jour${serie > 1 ? 's' : ''}`}><Flamme taille={26} eteinte={!jour.reviews} /> {serie}</span>
+        <button className="serie-mini" onClick={calendrier} aria-label={`Série : ${serie} jour${serie > 1 ? 's' : ''}. Ouvrir le calendrier`}><Flamme taille={26} eteinte={!jour.reviews} /> {serie}</button>
       </header>
       <div className="salut">
         <button className={`salut-dragon c${coucou}`} key={coucou} onClick={() => setCoucou(coucou + 1)} aria-label="Perzītsos"><Dragon taille={132} humeur={humeur} /></button>

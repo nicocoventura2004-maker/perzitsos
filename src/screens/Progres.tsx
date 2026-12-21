@@ -7,7 +7,7 @@ import { dayKey, jourDe, streak, useAppState } from '../lib/store'
 
 const FORCES: Force[] = ['fragile', 'solide', 'ancre']
 
-export function Progres() {
+export function Progres({ calendrier }: { calendrier: () => void }) {
   const s = useAppState()
   const serie = streak(s)
   const appris = Object.keys(s.appris).filter((m) => MOT_PAR_ID[m])
@@ -23,10 +23,11 @@ export function Progres() {
   return (
     <div className="ecran progres">
       <h1>Progrès</h1>
-      <section className="bloc serie-bloc">
+      <button className="bloc serie-bloc" onClick={calendrier}>
         <Flamme taille={54} eteinte={!jourDe(s).reviews} />
         <div><b>{serie} jour{serie > 1 ? 's' : ''} de suite</b><p className="doux">Prochain palier : {prochainPalier(serie)} jours</p></div>
-      </section>
+        <span className="voir">Calendrier</span>
+      </button>
       <section className="bloc">
         <h2>Les mots</h2>
         <p><b className="gros">{appris.length}</b> appris sur {MOTS.length}</p>
