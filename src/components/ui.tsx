@@ -4,6 +4,7 @@ import { NOM_GENRE, type Genre } from '../data/lecons'
 import { aUnSon } from '../lib/audio'
 import { baseDe, etiquettes, normaliser } from '../lib/juger'
 import { speak } from '../lib/speech'
+import type { Lettre } from '../lib/store'
 import { Icon } from './icons'
 
 /** Texte avec ses parties en couleur : « vala ābr{e} ». */
@@ -30,6 +31,11 @@ const DESSIN: Record<Genre, ReactNode> = {
   soleil: <><circle cx="12" cy="12" r="5" /><path d="M12 1l2 4h-4zM12 23l2-4h-4zM1 12l4-2v4zM23 12l-4-2v4z" /></>,
   terre: <path d="M1 21L9 6l4 7 3-4 7 12z" />,
   mer: <path d="M1 10c4-5 7-5 11 0s7 5 11 0v5c-4 5-7 5-11 0s-7-5-11 0z" />,
+}
+
+/** Note d'une carte, de F à A. Sans lettre : pas encore appris. */
+export function Note({ lettre, grand = false }: { lettre: Lettre | null; grand?: boolean }) {
+  return lettre ? <span className={`note-lettre n-${lettre}${grand ? ' grand' : ''}`} aria-label={`Note ${lettre}`}>{lettre}</span> : <span className="note-lettre non-vu" aria-label="Pas encore appris" />
 }
 
 export function IconeGenre({ genre, taille = 22 }: { genre: Genre; taille?: number }) {

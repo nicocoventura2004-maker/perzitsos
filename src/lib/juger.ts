@@ -1,8 +1,9 @@
 // Correction d'une réponse tapée en valyrien.
-// Trois verdicts : juste ; accent (bonnes lettres, mais un trait ou un tilde oublié) ; faux.
+// Quatre verdicts : juste ; accent (bonnes lettres, mais un trait ou un tilde oublié) ; presque (une lettre de travers :
+// en trop, en moins, changée ou deux lettres inversées, sans que ce soit un autre mot ou une autre forme) ; faux.
 import { MOTS, variantes, type Fiche } from '../data/lecons'
 
-export type Verdict = 'juste' | 'accent' | 'faux'
+export type Verdict = 'juste' | 'accent' | 'presque' | 'faux'
 export type Marque = { mot: string; etat: Verdict }
 export type Jugement = {
   verdict: Verdict
@@ -98,7 +99,7 @@ export function distance(a: string, b: string): number {
   return ligne[b.length]
 }
 
-function etat(tape: string | undefined, attendu: string): Verdict {
+function etat(tape: string | undefined, attendu: string): 'juste' | 'accent' | 'faux' {
   if (!tape) return 'faux'
   if (canon(tape) === canon(attendu)) return 'juste'
   return sansAccent(canon(tape)) === sansAccent(canon(attendu)) ? 'accent' : 'faux'
@@ -151,6 +152,14 @@ function memeMot(tape: string, attendu: string): string {
 }
 const lister = (l: string[]) => [...new Set(l)].slice(0, 2).join(', ou ')
 
+/** Une seule lettre de travers : ajoutée, enlevée, changée, ou deux lettres voisines inversées. */
+function uneLettre(a: string, b: string): boolean {
+  if (distance(a, b) === 1) return true
+  if (a.length !== b.length) return false
+  const ecarts = [...a].map((x, i) => (x === b[i] ? -1 : i)).filter((i) => i >= 0)
+  return ecarts.length === 2 && ecarts[1] === ecarts[0] + 1 && a[ecarts[0]] === b[ecarts[1]] && a[ecarts[1]] === b[ecarts[0]]
+}
+
 export function juger(saisie: string, brut: string): Jugement {
   const tape = normaliser(saisie)
   const liste = acceptees(brut)
@@ -171,7 +180,7 @@ export function juger(saisie: string, brut: string): Jugement {
   const capitales = new Map(m.split(/[\s]+/).map((x) => [normaliser(x), x.replace(/[^\p{L}\p{M}]/gu, '')]))
   const detail: Marque[] = attendus.map((mot, i) => ({ mot: capitales.get(mot) ?? mot, etat: etat(faces[i], mot) }))
   const juste = c(tape) === c(proche)
-  const verdict: Verdict = juste ? 'juste' : tape && sansAccent(c(tape)) === sansAccent(c(proche)) ? 'accent' : 'faux'
+  let verdict: Verdict = juste ? 'juste' : tape && sansAccent(c(tape)) === sansAccent(c(proche)) ? 'accent' : 'faux'
   let aide = ''
   if (verdict === 'faux') {
     if (tapes.length > 1 && trier(tapes) === trier(attendus)) aide = 'Les mots sont bons, mais pas leur ordre : le verbe va à la fin.'
@@ -186,6 +195,12 @@ export function juger(saisie: string, brut: string): Jugement {
           break
         }
       }
+    // Ni autre mot, ni autre forme, ni ordre : juste une lettre de travers
+    const i = detail.findIndex((x) => x.etat === 'faux')
+    if (!aide && tape && i >= 0 && faces[i] && uneLettre(sansAccent(c(tape)), sansAccent(c(proche)))) {
+      verdict = 'presque'
+      aide = `Une lettre de travers : ${detail[i].mot}, et non ${faces[i]}.`
+    }
   } else if (verdict === 'accent') {
     const i = detail.findIndex((x) => x.etat === 'accent')
     if (i >= 0) {

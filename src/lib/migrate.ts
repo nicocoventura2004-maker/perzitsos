@@ -1,6 +1,6 @@
 // Lecture d'une sauvegarde : ce qui manque prend sa valeur par défaut, ce qui est abîmé est laissé de côté.
 // Tout changement de format passe par ici, avec un test.
-import { CHOIX_DEFAUT, DUREES, QUOI, type AppState, type ChoixRevision, type Cours, type DayStat, type LeconFaite, type SCard } from './store'
+import { CHOIX_DEFAUT, DUREES, LETTRES, QUOI, type AppState, type ChoixRevision, type Cours, type DayStat, type LeconFaite, type SCard } from './store'
 
 const objet = (x: unknown): Record<string, unknown> => (x && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : {})
 const nombre = (x: unknown, d = 0) => (typeof x === 'number' && Number.isFinite(x) ? x : d)
@@ -52,11 +52,39 @@ function choixRevision(x: unknown): ChoixRevision {
   const c = objet(x)
   const q = objet(c.quoi)
   const quoi = Object.fromEntries(QUOI.map((k) => [k, typeof q[k] === 'boolean' ? q[k] : true])) as ChoixRevision['quoi']
+  const l = objet(c.lettres)
+  const lettres = Object.fromEntries(LETTRES.map((k) => [k, typeof l[k] === 'boolean' ? l[k] : true])) as ChoixRevision['lettres']
   return {
     minutes: DUREES.includes(c.minutes as number) ? (c.minutes as number) : CHOIX_DEFAUT.minutes,
     quoi: QUOI.some((k) => quoi[k]) ? quoi : { ...CHOIX_DEFAUT.quoi },
     ou: typeof c.ou === 'string' && /^(tout|volcan:\d+|lecon:[\w-]+)$/.test(c.ou) ? c.ou : 'tout',
+    lettres: LETTRES.some((k) => lettres[k]) ? lettres : { ...CHOIX_DEFAUT.lettres },
   }
+}
+
+/**
+ * Une carte par mot depuis le 21 décembre 2026 : « e:mot » (écrire) et « c:mot » (comprendre) deviennent « m:mot ».
+ * On garde la plus faible des deux (mémoire la plus courte, révision la plus proche), pour ne rien surestimer.
+ */
+export function fusionner(cards: Record<string, SCard>): Record<string, SCard> {
+  const out: Record<string, SCard> = {}
+  const anciennes: Record<string, SCard[]> = {}
+  for (const [k, c] of Object.entries(cards)) {
+    if (k.startsWith('e:') || k.startsWith('c:')) (anciennes[k.slice(2)] ??= []).push(c)
+    else out[k] = c
+  }
+  for (const [mot, l] of Object.entries(anciennes)) {
+    if (out[`m:${mot}`]) continue
+    const faible = l.reduce((a, b) => (b.stability < a.stability ? b : a))
+    out[`m:${mot}`] = {
+      ...faible,
+      due: Math.min(...l.map((c) => c.due)),
+      reps: Math.max(...l.map((c) => c.reps)),
+      lapses: Math.max(...l.map((c) => c.lapses)),
+      last_review: l.some((c) => c.last_review !== undefined) ? Math.max(...l.map((c) => c.last_review ?? 0)) : undefined,
+    }
+  }
+  return out
 }
 
 export function migrate(brut: unknown, base: AppState): AppState {
@@ -67,7 +95,7 @@ export function migrate(brut: unknown, base: AppState): AppState {
   for (const [k, v] of Object.entries(objet(s.appris))) if (typeof v === 'string') appris[k] = v
   return {
     version: 1,
-    cards: tous(s.cards, carte),
+    cards: fusionner(tous(s.cards, carte)),
     appris,
     days: tous(s.days, jour),
     settings: {

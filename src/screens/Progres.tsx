@@ -2,10 +2,10 @@
 import { Flamme } from '../components/Flamme'
 import { leconsDu, MOTS, MOT_PAR_ID, VOLCANS, VOLCANS_PRETS } from '../data/lecons'
 import { prochainPalier } from '../lib/serie'
-import { force, NOM_FORCE, type Force } from '../lib/srs'
+import { Note } from '../components/ui'
+import { lettreMot, LETTRES } from '../lib/srs'
 import { dayKey, jourDe, streak, useAppState } from '../lib/store'
 
-const FORCES: Force[] = ['fragile', 'solide', 'ancre']
 
 export function Progres({ calendrier }: { calendrier: () => void }) {
   const s = useAppState()
@@ -32,12 +32,12 @@ export function Progres({ calendrier }: { calendrier: () => void }) {
         <h2>Les mots</h2>
         <p><b className="gros">{appris.length}</b> appris sur {MOTS.length}</p>
         <div className="barres-force">
-          {FORCES.map((f) => {
-            const n = appris.filter((m) => force(s, m) === f).length
-            return <div key={f}><span>{NOM_FORCE[f]}</span><span className="piste"><i className={`f-${f}`} style={{ width: `${(100 * n) / Math.max(1, appris.length)}%` }} /></span><b>{n}</b></div>
+          {[...LETTRES].reverse().map((x) => {
+            const n = appris.filter((m) => lettreMot(s, m) === x).length
+            return <div key={x}><Note lettre={x} /><span className="piste"><i className={`n-${x}`} style={{ width: `${(100 * n) / Math.max(1, appris.length)}%` }} /></span><b>{n}</b></div>
           })}
         </div>
-        <p className="doux petit">Fragile : moins d’une semaine en mémoire. Ancré : plus d’un mois.</p>
+        <p className="doux petit">La note résume la mémoire calculée comme dans Anki. F : à revoir demain. C : tient deux semaines. A : plus de trois mois. Une bonne réponse fait monter, une erreur fait baisser.</p>
       </section>
       <section className="bloc">
         <h2>Les volcans</h2>

@@ -9,7 +9,8 @@ import { juger, modele } from '../lib/juger'
 import { migrate } from '../lib/migrate'
 import { avancer, commencer, estQuestion, etapes, lire, REPRISES, sansDictee, terminer, valable } from '../lib/parcours'
 import { joursFaits, moisCalendrier, premierMois, record, serieAMontrer } from '../lib/serie'
-import { aRevoir, choixSens, entrainement, ouverte, prochaineLecon, question, Rating, reviser } from '../lib/srs'
+import { aRevoir, choixSens, entrainement, lettre, lettreMot, LETTRES, ouverte, prochaineLecon, question, reviser, SEUILS } from '../lib/srs'
+import { resultat } from '../screens/Revision'
 import { CHOIX_DEFAUT } from '../lib/store'
 import { dayKey, exportState, fresh, getState, importState, resetState, setState, streak } from '../lib/store'
 
@@ -47,15 +48,28 @@ describe('sauvegarde', () => {
   it('des champs abîmés sont remplacés, le reste est gardé', () => {
     const s = migrate({ version: 1, cards: { 'e:vala': { due: 'x' }, 'c:vala': { due: 5, stability: 1, difficulty: 1, scheduled_days: 1, learning_steps: 0, reps: 1, lapses: 0, state: 2 } }, appris: { vala: '2026-12-19' }, settings: { limite: 30 } }, fresh())
     expect(s.cards['e:vala']).toBeUndefined()
-    expect(s.cards['c:vala'].due).toBe(5)
+    expect(s.cards['c:vala']).toBeUndefined()
+    expect(s.cards['m:vala'].due).toBe(5)
     expect(s.appris.vala).toBe('2026-12-19')
     expect(s.settings).toEqual({ ...fresh().settings, limite: 30 })
     // Choix des révisions : absent avant, puis gardé ; un choix abîmé revient au choix par défaut
     expect(s.settings.revision).toEqual(CHOIX_DEFAUT)
-    const garde = { minutes: 10, quoi: { ...CHOIX_DEFAUT.quoi, lire: false }, ou: 'volcan:2' }
+    const garde = { minutes: 10, quoi: { ...CHOIX_DEFAUT.quoi, lire: false }, ou: 'volcan:2', lettres: { ...CHOIX_DEFAUT.lettres, A: false, B: false } }
     expect(migrate({ version: 1, settings: { revision: garde } }, fresh()).settings.revision).toEqual(garde)
-    const abime = migrate({ version: 1, settings: { revision: { minutes: 7, quoi: { ecrire: false, lire: false, ecouter: false, francais: false, grammaire: false }, ou: 3 } } }, fresh()).settings.revision
+    // Avant les notes : toutes les lettres
+    const { lettres: _l, ...sans } = garde
+    expect(migrate({ version: 1, settings: { revision: sans } }, fresh()).settings.revision.lettres).toEqual(CHOIX_DEFAUT.lettres)
+    const abime = migrate({ version: 1, settings: { revision: { minutes: 7, quoi: { ecrire: false, lire: false, ecouter: false, francais: false, grammaire: false }, ou: 3, lettres: { F: false, E: false, D: false, C: false, B: false, A: false } } } }, fresh()).settings.revision
     expect(abime).toEqual(CHOIX_DEFAUT)
+  })
+  it('une carte par mot : écrire et comprendre fusionnent en gardant la plus faible, sans rien perdre d’autre', () => {
+    const carte = (stability: number, due: number, reps: number, last_review?: number) => ({ due, stability, difficulty: 5, scheduled_days: 3, learning_steps: 0, reps, lapses: reps - 1, state: 2, last_review })
+    const s = migrate({ version: 1, cards: { 'e:vala': carte(20, 900, 3, 100), 'c:vala': carte(4, 500, 5, 200), 'c:ābrar': carte(8, 300, 1), 'g:x': carte(2, 50, 1) } }, fresh())
+    expect(Object.keys(s.cards).sort()).toEqual(['g:x', 'm:vala', 'm:ābrar'])
+    expect(s.cards['m:vala']).toMatchObject({ stability: 4, due: 500, reps: 5, lapses: 4, last_review: 200 })
+    expect(s.cards['m:ābrar']).toMatchObject({ stability: 8, due: 300, last_review: undefined })
+    // Relire la sauvegarde ne change plus rien
+    expect(migrate(JSON.parse(JSON.stringify(s)), fresh()).cards).toEqual(s.cards)
   })
 })
 
@@ -162,7 +176,7 @@ describe('révisions', () => {
       const t = Date.now() + j * JOUR
       const mots = aRevoir(getState(), t).filter((k) => k[0] !== 'g').map((k) => k.slice(2))
       expect(new Set(mots).size).toBe(mots.length)
-      for (const k of aRevoir(getState(), t)) reviser(k, Rating.Good, t)
+      for (const k of aRevoir(getState(), t)) reviser(k, 'bien', t)
       expect(aRevoir(getState(), t)).toHaveLength(0)
     }
   })
@@ -194,11 +208,13 @@ describe('révisions', () => {
     setState((s) => ({ ...s, settings: { ...s.settings, limite: 1000 } }))
     const s = getState()
     const seul = (q: keyof typeof CHOIX_DEFAUT.quoi, ou = 'tout') => ({ ou, quoi: { ecrire: false, lire: false, ecouter: false, francais: false, grammaire: false, [q]: true } })
-    // Écrire : seulement les cartes « e: »
-    expect(aRevoir(s, t, seul('ecrire')).every((k) => k[0] === 'e')).toBe(true)
-    // Traduire en français : mots à comprendre et règles, toujours posés en français
+    // Écrire : seulement des mots, toujours à écrire
+    const ec = aRevoir(s, t, seul('ecrire'))
+    expect(ec.length > 0 && ec.every((k) => k[0] === 'm')).toBe(true)
+    for (const k of ec) expect(question(k, s, Math.random, seul('ecrire')).type).toBe('ecrire')
+    // Traduire en français : mots et règles, toujours posés en français
     const fr = aRevoir(s, t, seul('francais'))
-    expect(fr.some((k) => k[0] === 'c') && fr.some((k) => k[0] === 'g') && fr.every((k) => k[0] !== 'e')).toBe(true)
+    expect(fr.some((k) => k[0] === 'm') && fr.some((k) => k[0] === 'g')).toBe(true)
     for (const k of fr) expect(['francais', 'inverse']).toContain(question(k, s, Math.random, seul('francais')).type)
     // Grammaire seule : des phrases et des formes, jamais en français
     for (const k of aRevoir(s, t, seul('grammaire'))) expect(['phrase', 'forme']).toContain(question(k, s, Math.random, seul('grammaire')).type)
@@ -207,25 +223,100 @@ describe('révisions', () => {
     expect(v2.length).toBeGreaterThan(0)
     for (const k of v2) expect(LECON_PAR_ID[k[0] === 'g' ? k.slice(2) : MOTS.find((m) => m.id === k.slice(2))!.lecon].volcan).toBe(2)
     expect(aRevoir(s, t, { ...CHOIX_DEFAUT, ou: `lecon:${LECONS[0].id}` }).every((k) => k === `g:${LECONS[0].id}` || LECONS[0].mots.includes(k.slice(2)))).toBe(true)
-    expect(entrainement(s, 15, Math.random, seul('ecrire', 'volcan:1')).every((k) => k[0] === 'e')).toBe(true)
+    expect(entrainement(s, 15, Math.random, seul('ecrire', 'volcan:1')).every((k) => k[0] === 'm')).toBe(true)
     // Mode silencieux : l'écoute seule ne donne rien
     setState((x) => ({ ...x, settings: { ...x.settings, silent: true } }))
     expect(aRevoir(getState(), t, seul('ecouter'))).toEqual([])
   })
-  it('sans choix, comprendre un mot tourne entre écouter, lire et traduire', () => {
+  it('sans choix, un mot tourne : écrire 2 fois sur 5, lire, écouter, traduire', () => {
     finir(LECONS[0].id)
-    const k = `c:${LECONS[0].mots[0]}`
+    const k = `m:${LECONS[0].mots[0]}`
     const avec = (reps: number) => question(k, { ...getState(), cards: { ...getState().cards, [k]: { ...getState().cards[k], reps } } })
-    expect([0, 1, 2].map((r) => { const q = avec(r); return q.type === 'comprendre' ? (q.oreille ? 'ecouter' : 'lire') : q.type })).toEqual(['ecouter', 'lire', 'francais'])
+    expect([0, 1, 2, 3, 4].map((r) => { const q = avec(r); return q.type === 'comprendre' ? (q.oreille ? 'ecouter' : 'lire') : q.type })).toEqual(['ecrire', 'lire', 'ecouter', 'ecrire', 'francais'])
   })
-  it('l’entraînement libre prend quinze cartes sans toucher au calendrier', () => {
+  it('l’entraînement prend des cartes pas encore dues, et toutes avec « Tout »', () => {
     for (const l of LECONS.slice(0, 8)) finir(l.id)
     const avant = getState().cards
     expect(entrainement(getState())).toHaveLength(15)
+    expect(entrainement(getState(), Infinity)).toHaveLength(Object.keys(avant).length)
     expect(getState().cards).toBe(avant)
   })
   it('les formes demandées ont toutes une réponse', () => {
     for (const l of LECONS) for (const f of formesLecon(l.id)) expect(f.famille || f.reponse, `${l.id} ${f.id}`).toBeTruthy()
+  })
+})
+
+describe('notes de F à A', () => {
+  const jour = (n: number) => Date.now() + n * JOUR
+  it('une leçon finie donne E, une erreur dans la leçon F, « Je connais déjà » plus haut', () => {
+    finir(LECONS[0].id)
+    expect(lettre(getState(), `m:${LECONS[0].mots[0]}`)).toBe('E')
+    expect(lettre(getState(), `g:${LECONS[0].id}`)).toBe('E')
+    expect(lettreMot(getState(), LECONS[0].mots[0])).toBe('E')
+    expect(lettreMot(getState(), LECONS[5].mots[0])).toBeNull()
+    finir(LECONS[1].id, () => false)
+    expect(lettre(getState(), `m:${LECONS[1].mots[0]}`)).toBe('F')
+  })
+  it('juste à chaque fois : la note monte de F à A', () => {
+    finir(LECONS[0].id)
+    const k = `m:${LECONS[0].mots[0]}`
+    const vues: string[] = [lettre(getState(), k)!]
+    let t = getState().cards[k].due
+    for (let i = 0; i < 12; i++) {
+      const r = reviser(k, 'bien', t)
+      expect(LETTRES.indexOf(r.apres)).toBeGreaterThanOrEqual(LETTRES.indexOf(r.avant!))
+      vues.push(r.apres)
+      t = getState().cards[k].due
+    }
+    expect(vues.at(-1)).toBe('A')
+    // Comme dans Anki, chaque réussite allonge beaucoup l'intervalle : E, D, B puis A en trois révisions (environ 50 jours)
+    expect(vues[0]).toBe('E')
+    expect(vues.indexOf('A')).toBeGreaterThanOrEqual(3)
+    expect(vues.indexOf('A')).toBeLessThanOrEqual(5)
+  })
+  it('petite erreur : un cran de moins ; grosse erreur : au moins deux, et le mot revient plus tôt', () => {
+    finir(LECONS[0].id)
+    const k = `m:${LECONS[0].mots[0]}`
+    const t = Date.now() + 40 * JOUR
+    // Une carte à B (tient 40 jours), due aujourd'hui
+    setState((s) => ({ ...s, cards: { ...s.cards, [k]: { ...s.cards[k], stability: 40, scheduled_days: 40, due: t, reps: 4, state: 2, last_review: t - 40 * JOUR } } }))
+    const avant = getState().cards[k]
+    const petite = reviser(k, 'petite', t)
+    expect(petite).toEqual({ avant: 'B', apres: 'C' })
+    expect(getState().cards[k].stability).toBeLessThan(SEUILS[4])
+    expect(getState().cards[k].due).toBeLessThan(t + SEUILS[4] * JOUR)
+    setState((s) => ({ ...s, cards: { ...s.cards, [k]: avant } }))
+    const grosse = reviser(k, 'grosse', t)
+    expect(grosse.avant).toBe('B')
+    expect(LETTRES.indexOf(grosse.apres)).toBeLessThanOrEqual(LETTRES.indexOf('D'))
+    // À F, une petite erreur garde F
+    setState((s) => ({ ...s, cards: { ...s.cards, [k]: { ...avant, stability: 0.5 } } }))
+    expect(reviser(k, 'petite', jour(1)).apres).toBe('F')
+  })
+  it('verdicts : juste, indice, accent ou une lettre, autre mot', () => {
+    expect(resultat('juste', false)).toBe('bien')
+    expect(resultat('juste', true)).toBe('aide')
+    expect(resultat('accent', false)).toBe('petite')
+    expect(resultat('presque', false)).toBe('petite')
+    expect(resultat('faux', false)).toBe('grosse')
+  })
+  it('choisir des lettres : seulement ces notes, en révision comme en entraînement', () => {
+    for (const l of LECONS.slice(0, 3)) finir(l.id)
+    finir(LECONS[3].id, () => false)
+    const s = getState()
+    const seulF = { ...CHOIX_DEFAUT, lettres: { F: true, E: false, D: false, C: false, B: false, A: false } }
+    const e = entrainement(s, Infinity, Math.random, seulF)
+    expect(e.length).toBeGreaterThan(0)
+    expect(e.every((k) => lettre(s, k) === 'F')).toBe(true)
+    expect(aRevoir(s, jour(3), seulF).every((k) => lettre(s, k) === 'F')).toBe(true)
+    expect(aRevoir(s, jour(3), { ...CHOIX_DEFAUT, lettres: { ...seulF.lettres, F: false, A: true } })).toEqual([])
+  })
+  it('l’entraînement fait bouger la note sans compter dans la limite du jour', () => {
+    finir(LECONS[0].id)
+    const k = `m:${LECONS[0].mots[0]}`
+    reviser(k, 'grosse', Date.now(), false)
+    expect(lettre(getState(), k)).toBe('F')
+    expect(getState().days[dayKey()].revues).toBe(0)
   })
 })
 

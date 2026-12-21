@@ -143,7 +143,7 @@ function Retour({ j, vide, onSuite, onFrappe }: { j: Jugement; vide: boolean; on
   return (
     <div className={`retour ${j.verdict}`} role="status">
       <div className="retour-tete">
-        <b>{j.verdict === 'juste' ? bravo : j.verdict === 'accent' ? 'Presque : un accent' : vide ? 'La réponse' : 'Pas tout à fait'}</b>
+        <b>{j.verdict === 'juste' ? bravo : j.verdict === 'accent' ? 'Presque : un accent' : j.verdict === 'presque' ? 'Presque : une lettre' : vide ? 'La réponse' : 'Pas tout à fait'}</b>
         <Ecouter texte={j.modele} />
       </div>
       <p className="retour-modele"><PhraseTouche hv={j.modele} /></p>
@@ -153,7 +153,7 @@ function Retour({ j, vide, onSuite, onFrappe }: { j: Jugement; vide: boolean; on
         </p>
       )}
       {j.aide && <p className="retour-aide">{j.aide}</p>}
-      {j.verdict === 'faux' && <Reposee />}
+      {(j.verdict === 'faux' || j.verdict === 'presque') && <Reposee />}
       <div className="exo-boutons">
         {onFrappe && <button className="btn discret" onClick={onFrappe}>Faute de frappe</button>}
         <button className="btn principal" autoFocus onClick={onSuite}>Continuer</button>

@@ -28,9 +28,16 @@ export type DayStat = {
 /** Types d'exercices des révisions. */
 export type Quoi = 'ecrire' | 'lire' | 'ecouter' | 'francais' | 'grammaire'
 export const QUOI: Quoi[] = ['ecrire', 'lire', 'ecouter', 'francais', 'grammaire']
-/** Dernier choix fait avant de réviser. `ou` : « tout », « volcan:1 » ou « lecon:identifiant ». `minutes` : 0 pour tout. */
-export type ChoixRevision = { minutes: number; quoi: Record<Quoi, boolean>; ou: string }
-export const CHOIX_DEFAUT: ChoixRevision = { minutes: 0, quoi: { ecrire: true, lire: true, ecouter: true, francais: true, grammaire: true }, ou: 'tout' }
+/** Note d'une carte, de F (fragile) à A (ancrée) : résumé de sa mémoire FSRS (voir srs.ts). */
+export type Lettre = 'F' | 'E' | 'D' | 'C' | 'B' | 'A'
+export const LETTRES: Lettre[] = ['F', 'E', 'D', 'C', 'B', 'A']
+/**
+ * Dernier choix fait avant de réviser. `ou` : « tout », « volcan:1 » ou « lecon:identifiant ». `minutes` : 0 pour tout.
+ * `lettres` : notes à réviser (ajouté le 21 décembre 2026).
+ */
+export type ChoixRevision = { minutes: number; quoi: Record<Quoi, boolean>; ou: string; lettres: Record<Lettre, boolean> }
+export const TOUTES_LETTRES: Record<Lettre, boolean> = { F: true, E: true, D: true, C: true, B: true, A: true }
+export const CHOIX_DEFAUT: ChoixRevision = { minutes: 0, quoi: { ecrire: true, lire: true, ecouter: true, francais: true, grammaire: true }, ou: 'tout', lettres: TOUTES_LETTRES }
 export const DUREES = [5, 10, 15, 0]
 
 export type Settings = {
@@ -50,7 +57,7 @@ export type Cours = { lecon: string; etapes: string[]; faites: number; good: num
 
 export type AppState = {
   version: 1
-  /** cartes de révision : « e:mot » écrire, « c:mot » comprendre, « g:leçon » règle */
+  /** cartes de révision : « m:mot » un mot, « g:leçon » une règle (avant le 21 décembre 2026 : « e:mot » écrire et « c:mot » comprendre, fusionnées par migrate.ts) */
   cards: Record<string, SCard>
   /** mot -> jour (AAAA-MM-JJ) où il a été appris */
   appris: Record<string, string>

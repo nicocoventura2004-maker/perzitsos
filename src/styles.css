@@ -235,7 +235,7 @@ p { text-wrap: pretty; }
 .champ:focus { border-color: var(--braise); }
 .champ::placeholder { color: #a582a4; }
 .champ.juste { border-color: var(--bien); }
-.champ.accent { border-color: var(--accent); }
+.champ.accent, .champ.presque { border-color: var(--accent); }
 .champ.faux { border-color: var(--mal); }
 .touches { display: flex; gap: 6px; }
 .touche { flex: 1; min-width: 0; height: 46px; border-radius: 12px; background: var(--panneau); font-size: 22px; text-align: center; }
@@ -244,11 +244,11 @@ p { text-wrap: pretty; }
 .indice { display: flex; flex-wrap: wrap; gap: 4px 16px; background: var(--panneau); border-radius: 14px; padding: 10px 14px; font-size: 16px; color: var(--doux); }
 .indice b { color: var(--texte); font-size: 18px; font-weight: 500; }
 .retour { border-radius: 22px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; background: var(--panneau); border: 2px solid var(--bien); margin-top: auto; animation: monte 0.25s ease-out; }
-.retour.accent { border-color: var(--accent); }
+.retour.accent, .retour.presque { border-color: var(--accent); }
 .retour.faux { border-color: var(--mal); }
 @keyframes monte { from { opacity: 0; transform: translateY(20px); } }
 .retour-tete { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 20px; color: var(--bien); }
-.accent > .retour-tete { color: var(--accent); }
+.accent > .retour-tete, .presque > .retour-tete { color: var(--accent); }
 .faux > .retour-tete { color: var(--mal); }
 .retour-modele { font-size: 21px; line-height: 1.3; }
 .retour-detail { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 18px; color: var(--doux); }
@@ -336,6 +336,8 @@ p { text-wrap: pretty; }
 .recherche input { flex: 1; min-width: 0; height: 46px; border: 0; background: none; color: var(--texte); font: inherit; outline: none; }
 .recherche input::placeholder { color: #a582a4; }
 .filtres { display: flex; gap: 8px; overflow-x: auto; margin: 0 -18px; padding: 2px 18px; scrollbar-width: none; }
+.filtres-notes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+.filtres-notes .puce { display: grid; place-items: center; min-width: 0; padding: 4px 0; font-weight: 700; }
 .puce { flex: none; min-height: 38px; padding: 4px 14px; border-radius: 20px; background: var(--panneau); color: var(--doux); font-size: 16px; }
 .puce.on { background: var(--braise); color: var(--nuit); font-weight: 700; }
 .liste li > button { width: 100%; min-height: 54px; display: flex; align-items: center; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--trait); }
@@ -350,6 +352,17 @@ p { text-wrap: pretty; }
 .f-fragile { background: var(--accent); }
 .f-solide { background: var(--bouton); }
 .f-ancre { background: var(--bien); }
+/* Notes de F à A : du rouge doux au vert */
+.note-lettre { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font: 800 14px/1 'Alegreya Sans', sans-serif; color: var(--nuit); }
+.note-lettre.grand { width: 34px; height: 34px; border-radius: 10px; font-size: 19px; }
+.note-lettre.non-vu { background: transparent; box-shadow: inset 0 0 0 2px var(--fumee); }
+.n-F { --n: var(--mal); background: var(--n); }
+.n-E { --n: color-mix(in oklab, var(--mal) 50%, var(--accent)); background: var(--n); }
+.n-D { --n: var(--accent); background: var(--n); }
+.n-C { --n: color-mix(in oklab, var(--accent) 67%, var(--bien)); background: var(--n); }
+.n-B { --n: color-mix(in oklab, var(--accent) 33%, var(--bien)); background: var(--n); }
+.n-A { --n: var(--bien); background: var(--n); }
+.ligne-note { display: flex; align-items: center; gap: 10px; margin: 6px 0; color: var(--doux); }
 .vide { color: var(--doux); text-align: center; padding: 30px 0; }
 .voile { position: fixed; inset: 0; z-index: 40; background: rgba(20, 6, 26, 0.65); display: flex; align-items: flex-end; justify-content: center; animation: fondu 0.2s; }
 @keyframes fondu { from { opacity: 0; } }
@@ -403,13 +416,14 @@ button.serie-mini { color: inherit; border: 0; cursor: pointer; }
 .calendrier .palier p { margin: 0; }
 .calendrier .palier .jauge { flex: none; }
 .gros { font: 600 34px/1 var(--hv); color: var(--braise); }
-.barres-force > div, .ligne-volcan { display: grid; grid-template-columns: 70px 1fr 34px; align-items: center; gap: 10px; min-height: 30px; }
+.barres-force > div, .ligne-volcan { display: grid; grid-template-columns: 24px 1fr 34px; align-items: center; gap: 10px; min-height: 30px; }
 .ligne-volcan { grid-template-columns: 150px 1fr 40px; }
 .barres-force b, .ligne-volcan b { text-align: right; font-variant-numeric: tabular-nums; }
 .piste { height: 10px; border-radius: 9px; background: var(--trait); overflow: hidden; }
 .piste i { display: block; height: 100%; border-radius: 9px; background: var(--bouton); }
 .piste .f-fragile { background: var(--accent); }
 .piste .f-ancre { background: var(--bien); }
+.piste i[class^='n-'] { background: var(--n); }
 .jours { display: flex; gap: 4px; height: 120px; align-items: stretch; }
 .jours > div { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .jours i { width: 100%; border-radius: 5px 5px 0 0; background: var(--trait); flex: 0 1 auto; }
@@ -554,3 +568,14 @@ button.serie-mini { color: inherit; border: 0; cursor: pointer; }
 /* Erreur reposée, comme sur Duolingo ; réponse en français */
 .reposee { color: var(--doux); font-size: 15px; margin: 4px 0 0; }
 .champ.fr { font-family: inherit; }
+
+/* Révisions : la note qui vient de bouger, un instant en haut à droite */
+.change-note { position: absolute; z-index: 3; top: calc(var(--haut) + 62px); right: 18px; max-width: calc(100% - 36px); display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 10px 6px 14px; border-radius: 12px; background: var(--panneau); box-shadow: 0 6px 18px #0006; pointer-events: none; animation: change-note 2.6s ease forwards; }
+.change-note > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+@keyframes change-note { 0% { opacity: 0; transform: translateY(-6px); } 10%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .change-note { animation-duration: 3s; animation-timing-function: steps(1, end); } }
+
+/* Choix des notes à réviser */
+.choix-notes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 4px 0 8px; }
+.choix-notes button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0 6px; border-radius: 12px; background: transparent; box-shadow: inset 0 0 0 2px var(--trait); color: var(--doux); font-variant-numeric: tabular-nums; opacity: .5; }
+.choix-notes button.on { background: var(--trait); box-shadow: inset 0 0 0 2px var(--fumee); color: var(--texte); opacity: 1; }

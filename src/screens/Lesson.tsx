@@ -221,7 +221,7 @@ export function Lesson({ id, onFermer }: { id: string; onFermer: () => void }) {
     const b = terminer()
     if (b) setBilan(b)
   }
-  const fini: Fini = (v) => suite(v !== 'faux')
+  const fini: Fini = (v) => suite(v === 'juste' || v === 'accent')
   if (!c || !e) return null
   const cle = `${c.faites}:${brut}`
   const passer = () => suite()

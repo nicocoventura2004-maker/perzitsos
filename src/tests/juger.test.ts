@@ -21,6 +21,16 @@ describe('correction', () => {
     expect(j.detail.map((d) => d.etat)).toEqual(['accent', 'juste'])
     expect(juger('muna issa', 'Muña issa.').verdict).toBe('accent')
   })
+  it('une lettre de travers : petite erreur, pas une autre forme', () => {
+    for (const [tape, attendu] of [['vlaa', 'vala'], ['valla', 'vala'], ['zaldrīzī urnn', 'Zaldrīzī urnen.'], ['kēlla ipradis', 'Kēla ipradis.']]) {
+      const j = juger(tape, attendu)
+      expect(j.verdict, tape).toBe('presque')
+      expect(j.aide, tape).toContain('Une lettre de travers')
+    }
+    // Deux lettres fausses, ou une autre forme du mot : grosse erreur
+    expect(juger('vulo', 'vala').verdict).toBe('faux')
+    expect(juger('vala ābra urnes', 'Vala + ābre + urnes.').verdict).toBe('faux')
+  })
   it('mauvaise fin : dit laquelle', () => {
     const j = juger('vala ābra urnes', 'Vala + ābre + urnes.')
     expect(j.verdict).toBe('faux')

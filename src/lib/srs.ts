@@ -1,10 +1,11 @@
-// Révisions espacées (FSRS, l'algorithme d'Anki). Trois cartes : « e:mot » écrire le mot en valyrien,
-// « c:mot » le comprendre (lu, entendu, ou à traduire en français), « g:leçon » appliquer la règle
+// Révisions espacées (FSRS, l'algorithme d'Anki). Deux sortes de cartes : « m:mot », un mot (à écrire en valyrien,
+// à comprendre lu ou entendu, à traduire en français : les exercices tournent), et « g:leçon », la règle de la leçon
 // (une phrase à traduire dans un sens ou dans l'autre, ou un exercice de forme). Le choix des révisions filtre ces exercices.
+// La note de chaque carte, c'est sa mémoire FSRS (stabilité, en jours) ; la lettre de F à A en est le résumé (`lettre`).
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs'
 import { LECONS, LECON_PAR_ID, MOTS, MOT_PAR_ID, RANG, type Lecon } from '../data/lecons'
 import { formesLecon, type Forme } from './formes'
-import { bumpDay, dayKey, endOfStudyDay, getState, jourDe, setState, type AppState, type ChoixRevision, type Quoi, type SCard } from './store'
+import { bumpDay, endOfStudyDay, dayKey, getState, jourDe, LETTRES, setState, type AppState, type ChoixRevision, type Lettre, type Quoi, type SCard } from './store'
 
 export { Rating }
 export type { Grade }
@@ -37,17 +38,55 @@ export function formatIntervalle(ms: number): string {
   return m < 12 ? `dans ${m} mois` : 'dans un an'
 }
 
-/** Enregistre une réponse en révision et renvoie la carte mise à jour. */
-export function reviser(cle: string, note: Grade, t = Date.now()): SCard {
-  const c = getState().cards[cle]
-  const now = new Date(t)
-  const next = fromCard(scheduler.next(c ? toCard(c) : createEmptyCard(now), now, note).card)
-  setState((s) => ({ ...s, cards: { ...s.cards, [cle]: next } }))
-  bumpDay({ reviews: 1, correct: note >= Rating.Good ? 1 : 0, revues: 1 })
-  return next
+// ——— Lettres, de F à A ———
+export { LETTRES, type Lettre }
+/** Stabilité (jours où la mémoire tient à 90 %) à partir de laquelle on a chaque lettre. */
+export const SEUILS = [0, 2, 5, 12, 30, 90]
+const rangDe = (stabilite: number) => SEUILS.reduce((r, x, i) => (stabilite >= x ? i : r), 0)
+export const lettreCarte = (c: SCard) => LETTRES[rangDe(c.stability)]
+export const lettre = (s: AppState, cle: string): Lettre | null => (s.cards[cle] ? lettreCarte(s.cards[cle]) : null)
+export const AIDE_LETTRE: Record<Lettre, string> = {
+  F: 'à revoir demain',
+  E: 'tient 2 à 5 jours',
+  D: 'tient 5 à 12 jours',
+  C: 'tient 12 à 30 jours',
+  B: 'tient 1 à 3 mois',
+  A: 'tient plus de 3 mois',
 }
 
-/** Les mots d'une leçon finie passent en révision : écrire et règle dès demain, comprendre après-demain. */
+/**
+ * Résultat d'une réponse. bien : juste ; aide : juste avec l'indice ; petite : accent oublié ou une lettre de travers ;
+ * grosse : autre mot, rien, mauvais choix.
+ */
+export type Resultat = 'bien' | 'aide' | 'petite' | 'grosse'
+const NOTE: Record<Resultat, Grade> = { bien: Rating.Good, aide: Rating.Hard, petite: Rating.Hard, grosse: Rating.Again }
+/** Lettres perdues au moins : une petite erreur fait toujours baisser d'un cran, une grosse de deux. */
+const BAISSE: Partial<Record<Resultat, number>> = { petite: 1, grosse: 2 }
+
+/**
+ * Enregistre une réponse : FSRS calcule la nouvelle mémoire, comme Anki (petite erreur = « Difficile », grosse = « À revoir »).
+ * Une erreur fait en plus baisser la lettre : la mémoire est ramenée sous le seuil, et le mot revient plus tôt.
+ * `limite` : compte pour la limite du jour (pas l'entraînement).
+ */
+export function reviser(cle: string, r: Resultat, t = Date.now(), limite = true): { avant: Lettre | null; apres: Lettre } {
+  const c = getState().cards[cle]
+  const now = new Date(t)
+  let next = fromCard(scheduler.next(c ? toCard(c) : createEmptyCard(now), now, NOTE[r]).card)
+  const baisse = BAISSE[r]
+  if (c && baisse) {
+    const max = Math.max(0, rangDe(c.stability) - baisse)
+    if (rangDe(next.stability) > max) {
+      const stability = Math.min(next.stability, (SEUILS[max + 1] ?? Infinity) * 0.98)
+      const jours = Math.max(1, Math.round(stability))
+      next = { ...next, stability, scheduled_days: jours, due: Math.min(next.due, t + jours * JOUR) }
+    }
+  }
+  setState((s) => ({ ...s, cards: { ...s.cards, [cle]: next } }))
+  bumpDay({ reviews: 1, correct: r === 'bien' || r === 'aide' ? 1 : 0, revues: limite ? 1 : 0 })
+  return { avant: c ? lettreCarte(c) : null, apres: lettreCarte(next) }
+}
+
+/** Les mots et la règle d'une leçon finie passent en révision dès demain. */
 export function apprendre(l: Lecon, rates: string[], connu: boolean, t = Date.now()) {
   const now = new Date(t)
   const s = getState()
@@ -60,8 +99,7 @@ export function apprendre(l: Lecon, rates: string[], connu: boolean, t = Date.no
     cards[cle] = connu ? c : { ...c, due: Math.min(c.due, t + jours * JOUR) }
   }
   for (const m of l.mots) {
-    creer(`e:${m}`, 1, rates.includes(m))
-    creer(`c:${m}`, 2, false)
+    creer(`m:${m}`, 1, rates.includes(m))
     if (!appris[m]) {
       appris[m] = dayKey(t)
       nouveaux++
@@ -87,54 +125,48 @@ export const NOM_QUOI: Record<Quoi, { nom: string; aide: string }> = {
 }
 
 type Sorte = 'ecrire' | 'lire' | 'ecouter' | 'francais' | 'forme' | 'phrase' | 'inverse'
+/** Tour des exercices d'un mot : écrire 2 fois sur 5, comprendre (lu, traduit) 2 fois, écouter 1 fois. */
+const TOUR_MOT: ('ecrire' | 'lire' | 'ecouter' | 'francais')[] = ['ecrire', 'lire', 'ecouter', 'ecrire', 'francais']
 
 /** Les exercices possibles pour une carte, dans l'ordre où ils tournent, selon le choix. */
 function sortes(cle: string, s: AppState, choix?: Pick<ChoixRevision, 'quoi'>): Sorte[] {
   const q = (x: Quoi) => !choix || choix.quoi[x]
   const out: (Sorte | false)[] =
-    cle[0] === 'e'
-      ? [q('ecrire') && 'ecrire']
-      : cle[0] === 'c'
-        ? [q('ecouter') && !s.settings.silent && 'ecouter', q('lire') && 'lire', q('francais') && 'francais']
-        : [q('grammaire') && formesLecon(cle.slice(2)).some((f) => !f.famille) && 'forme', q('grammaire') && 'phrase', q('francais') && 'inverse']
+    cle[0] === 'm'
+      ? TOUR_MOT.map((x) => q(x) && !(x === 'ecouter' && s.settings.silent) && x)
+      : [q('grammaire') && formesLecon(cle.slice(2)).some((f) => !f.famille) && 'forme', q('grammaire') && 'phrase', q('francais') && 'inverse']
   return out.filter((x): x is Sorte => !!x)
 }
 
 /** La leçon d'une carte. */
 const leconDe = (cle: string) => (cle[0] === 'g' ? cle.slice(2) : MOT_PAR_ID[cle.slice(2)]?.lecon)
 
-/** La carte entre-t-elle dans le choix (types d'exercices et endroit) ? */
-export function dansChoix(cle: string, s: AppState, choix?: Pick<ChoixRevision, 'quoi' | 'ou'>): boolean {
-  if (!valable(cle)) return false
+type Filtre = Pick<ChoixRevision, 'quoi' | 'ou'> & Partial<Pick<ChoixRevision, 'lettres'>>
+
+/** La carte entre-t-elle dans le choix (types d'exercices, endroit, lettres) ? */
+export function dansChoix(cle: string, s: AppState, choix?: Filtre): boolean {
+  if (!valable(cle) || (cle[0] !== 'm' && cle[0] !== 'g')) return false
   if (!choix) return true
   const l = leconDe(cle)
   const ou = choix.ou === 'tout' || choix.ou === `lecon:${l}` || choix.ou === `volcan:${LECON_PAR_ID[l]?.volcan}`
-  return ou && sortes(cle, s, choix).length > 0
+  const x = lettre(s, cle)
+  return ou && (!choix.lettres || !x || choix.lettres[x]) && sortes(cle, s, choix).length > 0
 }
 
-/** Cartes à revoir aujourd'hui, les plus en retard d'abord. Un mot n'est demandé qu'une fois par jour. */
-export function aRevoir(s: AppState, t = Date.now(), choix?: Pick<ChoixRevision, 'quoi' | 'ou'>): string[] {
+/** Cartes à revoir aujourd'hui, les plus en retard d'abord. */
+export function aRevoir(s: AppState, t = Date.now(), choix?: Filtre): string[] {
   const reste = Math.max(0, s.settings.limite - jourDe(s, dayKey(t)).revues)
   const fin = endOfStudyDay(t)
-  const auj = dayKey(t)
-  const pris = new Set<string>()
-  for (const [k, c] of Object.entries(s.cards)) if (k[0] !== 'g' && c.last_review && dayKey(c.last_review) === auj) pris.add(k.slice(2))
-  const out: string[] = []
-  for (const [k, c] of Object.entries(s.cards).sort((a, b) => a[1].due - b[1].due)) {
-    if (c.due > fin || !dansChoix(k, s, choix)) continue
-    if (k[0] !== 'g') {
-      if (pris.has(k.slice(2))) continue
-      pris.add(k.slice(2))
-    }
-    out.push(k)
-    if (out.length >= reste) break
-  }
-  return out.slice(0, reste)
+  return Object.entries(s.cards)
+    .filter(([k, c]) => c.due <= fin && dansChoix(k, s, choix))
+    .sort((a, b) => a[1].due - b[1].due)
+    .slice(0, reste)
+    .map(([k]) => k)
 }
 
 /** Prochaine carte à venir, pour dire quand revenir. */
 export function prochaine(s: AppState): number | null {
-  const d = Object.entries(s.cards).filter(([k]) => valable(k)).map(([, c]) => c.due)
+  const d = Object.entries(s.cards).filter(([k]) => dansChoix(k, s)).map(([, c]) => c.due)
   return d.length ? Math.min(...d) : null
 }
 
@@ -183,26 +215,21 @@ export function question(cle: string, s: AppState, hasard = Math.random, choix?:
   return { cle, type: sorte === 'inverse' ? 'inverse' : 'phrase', lecon: id, i: Math.floor(hasard() * l.phrases.length) }
 }
 
-/** Entraînement libre : des cartes au hasard parmi ce qui est appris, les plus fragiles plus souvent. */
-export function entrainement(s: AppState, n = 15, hasard = Math.random, choix?: Pick<ChoixRevision, 'quoi' | 'ou'>): string[] {
-  const cles = Object.keys(s.cards).filter((k) => dansChoix(k, s, choix))
-  const pris = new Set<string>()
-  return cles
+/**
+ * Entraînement : des cartes du choix, même pas encore dues, les plus faibles plus souvent. Les réponses comptent
+ * pour la note, comme en révision. `n` : nombre de cartes (Infinity : toutes).
+ */
+export function entrainement(s: AppState, n = 15, hasard = Math.random, choix?: Filtre): string[] {
+  return Object.keys(s.cards)
+    .filter((k) => dansChoix(k, s, choix))
     .map((k) => ({ k, p: hasard() * (1 + Math.min(60, s.cards[k].stability) / 10) }))
     .sort((a, b) => a.p - b.p)
-    .filter(({ k }) => !pris.has(k.slice(2)) && pris.add(k.slice(2)))
     .slice(0, n)
     .map(({ k }) => k)
 }
 
-/** Force d'un mot, pour le Lexique et les Progrès. */
-export type Force = 'nouveau' | 'fragile' | 'solide' | 'ancre'
-export const NOM_FORCE: Record<Force, string> = { nouveau: 'Pas encore vu', fragile: 'Fragile', solide: 'Solide', ancre: 'Ancré' }
-export function force(s: AppState, mot: string): Force {
-  if (!s.appris[mot]) return 'nouveau'
-  const j = Math.min(s.cards[`e:${mot}`]?.stability ?? 0, s.cards[`c:${mot}`]?.stability ?? 0)
-  return j >= 30 ? 'ancre' : j >= 7 ? 'solide' : 'fragile'
-}
+/** Lettre d'un mot, pour le Lexique et les Progrès (null : pas encore appris). */
+export const lettreMot = (s: AppState, mot: string) => (s.appris[mot] ? lettre(s, `m:${mot}`) ?? 'F' : null)
 
 /** La prochaine leçon du parcours : la première pas encore faite. */
 export const prochaineLecon = (s: AppState) => LECONS.find((l) => !s.lecons[l.id]) ?? null

@@ -1,18 +1,18 @@
 // Lexique : tous les mots avec leurs tableaux complets, et toutes les règles.
 import { useMemo, useState, type ReactNode } from 'react'
 import { Icon } from '../components/icons'
-import { Ecouter, IconeGenre } from '../components/ui'
+import { Ecouter, IconeGenre, Note } from '../components/ui'
 import { CAS, GENRES, LECONS, LECON_PAR_ID, MOTS, MOT_PAR_ID, NOM_GENRE, TEMPS, variantes, type Genre, type Lecon, type Mot } from '../data/lecons'
 import { sansAccent } from '../lib/juger'
-import { force, formatIntervalle, NOM_FORCE, ouverte, type Force } from '../lib/srs'
-import { useAppState } from '../lib/store'
+import { AIDE_LETTRE, formatIntervalle, lettre, lettreMot, LETTRES, ouverte } from '../lib/srs'
+import { useAppState, type Lettre } from '../lib/store'
 import { Nature, TexteRegle } from './Lesson'
 
 const PERSONNES = ['je', 'tu', 'il, elle', 'nous', 'vous', 'ils, elles']
 const simple = (s: string) => sansAccent(s.replace(/\u2060/g, '').normalize('NFC').toLowerCase()).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
-type Filtre = 'tous' | 'appris' | Force
-const FILTRES: [Filtre, string][] = [['tous', 'Tous'], ['appris', 'Appris'], ['fragile', 'Fragiles'], ['solide', 'Solides'], ['ancre', 'Ancrés'], ['nouveau', 'Pas encore vus']]
+type Filtre = 'tous' | 'appris' | 'nouveau' | Lettre
+const FILTRES: [Filtre, string][] = [['tous', 'Tous'], ['appris', 'Appris'], ['nouveau', 'Pas encore vus']]
 
 export function Lexique({ ouvrir }: { ouvrir: (id: string) => void }) {
   const s = useAppState()
@@ -26,8 +26,8 @@ export function Lexique({ ouvrir }: { ouvrir: (id: string) => void }) {
     const t = simple(q.trim())
     return MOTS.filter((m) => {
       if (t && !simple(m.id).includes(t) && !simple(m.fr).includes(t)) return false
-      const f = force(s, m.id)
-      return filtre === 'tous' || (filtre === 'appris' ? f !== 'nouveau' : f === filtre)
+      const f = lettreMot(s, m.id)
+      return filtre === 'tous' || (filtre === 'appris' ? !!f : filtre === 'nouveau' ? !f : f === filtre)
     }).sort((a, b) => simple(a.id).localeCompare(simple(b.id)))
   }, [q, filtre, s])
   const regles = LECONS.filter((l) => !q.trim() || simple(`${l.regle} ${l.titre}`).includes(simple(q.trim())))
@@ -45,9 +45,14 @@ export function Lexique({ ouvrir }: { ouvrir: (id: string) => void }) {
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={onglet === 'mots' ? 'Valyrien ou français' : 'Chercher une règle'} aria-label="Chercher" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
         </label>
         {onglet === 'mots' && (
-          <div className="filtres">
-            {FILTRES.map(([f, nom]) => <button key={f} className={filtre === f ? 'puce on' : 'puce'} aria-pressed={filtre === f} onClick={() => setFiltre(f)}>{nom}</button>)}
-          </div>
+          <>
+            <div className="filtres">
+              {FILTRES.map(([f, nom]) => <button key={f} className={filtre === f ? 'puce on' : 'puce'} aria-pressed={filtre === f} onClick={() => setFiltre(f)}>{nom}</button>)}
+            </div>
+            <div className="filtres-notes" aria-label="Note">
+              {LETTRES.map((x) => <button key={x} className={filtre === x ? 'puce on' : 'puce'} aria-pressed={filtre === x} aria-label={`Note ${x}`} onClick={() => setFiltre(filtre === x ? 'tous' : x)}>{x}</button>)}
+            </div>
+          </>
         )}
       </div>
       {onglet === 'mots' ? (
@@ -57,7 +62,7 @@ export function Lexique({ ouvrir }: { ouvrir: (id: string) => void }) {
             {liste.map((m) => (
               <li key={m.id}>
                 <button onClick={() => setMot(m.id)}>
-                  <span className={`force f-${force(s, m.id)}`} aria-label={NOM_FORCE[force(s, m.id)]} />
+                  <Note lettre={lettreMot(s, m.id)} />
                   <span className="hv">{m.id}</span>
                   <span className="liste-fr">{m.fr}</span>
                   {m.fiche.genre && m.fiche.type === 'nom' && <IconeGenre genre={m.fiche.genre} taille={18} />}
@@ -73,7 +78,7 @@ export function Lexique({ ouvrir }: { ouvrir: (id: string) => void }) {
             <li key={l.id}>
               {(i === 0 || regles[i - 1].volcan !== l.volcan) && <h2>Volcan {l.volcan}</h2>}
               <button onClick={() => setRegle(l.id)}>
-                <span className={`force f-${s.lecons[l.id] ? 'solide' : 'nouveau'}`} aria-label={s.lecons[l.id] ? 'Vue' : 'Pas encore vue'} />
+                <Note lettre={s.lecons[l.id] ? lettre(s, `g:${l.id}`) ?? 'F' : null} />
                 <span className="liste-regle"><b>{l.titre}</b><span>{l.regle}</span></span>
               </button>
             </li>
@@ -98,10 +103,25 @@ function Feuille({ onFermer, children }: { onFermer: () => void; children: React
   )
 }
 
+/** « Note C : tient 12 à 30 jours, prochaine révision dans 9 jours » */
+function LigneNote({ cle }: { cle: string }) {
+  const s = useAppState()
+  const carte = s.cards[cle]
+  const x = lettre(s, cle)
+  if (!carte || !x) return null
+  return (
+    <p className="ligne-note">
+      <Note lettre={x} />
+      <span>Note {x} : {AIDE_LETTRE[x]}, prochaine révision {carte.due < Date.now() ? 'aujourd’hui' : formatIntervalle(carte.due - Date.now())}</span>
+    </p>
+  )
+}
+
 function FicheRegle({ l, ouverte, ouvrir }: { l: Lecon; ouverte: boolean; ouvrir: (id: string) => void }) {
   return (
     <>
       <p className="doux petit">Volcan {l.volcan}, leçon {l.rang}</p>
+      <LigneNote cle={`g:${l.id}`} />
       <h2 className="titre-regle">{l.titre}</h2>
       <p className="regle-sous">{l.regle}</p>
       <TexteRegle l={l} />
@@ -115,7 +135,6 @@ const Case = ({ c }: { c: string | undefined }) => <td className="hv">{variantes
 function FicheMot({ m }: { m: Mot }) {
   const s = useAppState()
   const f = m.fiche
-  const carte = s.cards[`e:${m.id}`]
   const l = LECON_PAR_ID[m.lecon]
   const phrases = LECONS.flatMap((x) => [...x.texte.filter((t) => t.genre === 'exemple').map((t) => ({ hv: t.a.replace(/[{}]/g, ''), fr: t.b })), ...x.scene.map((r) => ({ hv: r.hv, fr: r.fr }))])
     .filter((p) => p.hv.toLowerCase().split(/[^\p{L}]+/u).includes(m.id.toLowerCase()))
@@ -129,7 +148,8 @@ function FicheMot({ m }: { m: Mot }) {
       {f.ipa && <p className="api">{f.ipa}</p>}
       <p className="sens">{m.fr}</p>
       {m.note && <p className="note">{m.note}</p>}
-      <p className="doux petit">{NOM_FORCE[force(s, m.id)]}{carte && `, prochaine révision ${carte.due < Date.now() ? 'aujourd’hui' : formatIntervalle(carte.due - Date.now())}`} · volcan {m.volcan}, leçon {l.rang}</p>
+      <LigneNote cle={`m:${m.id}`} />
+      <p className="doux petit">{s.appris[m.id] ? '' : 'Pas encore vu · '}Volcan {m.volcan}, leçon {l.rang}</p>
       {phrases.map((p) => <div key={p.hv} className="exemple"><div><span className="hv">{p.hv}</span><span>{p.fr}</span></div><Ecouter texte={p.hv} /></div>)}
       {f.cas && <TableauNom cas={f.cas} />}
       {f.temps && <TableauVerbe temps={f.temps} />}
