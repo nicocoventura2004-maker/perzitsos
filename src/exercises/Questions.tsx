@@ -21,7 +21,7 @@ export function EcrireMot({ mot, onFini }: { mot: string; onFini: Fini }) {
   )
 }
 
-export function ComprendreMot({ mot, oreille, choix, onFini }: { mot: string; oreille: boolean; choix: string[]; onFini: Fini }) {
+export function ComprendreMot({ mot, oreille, choix, pasEcoute, onFini }: { mot: string; oreille: boolean; choix: string[]; pasEcoute?: () => void; onFini: Fini }) {
   const m = MOT_PAR_ID[mot]
   return (
     <Choix
@@ -31,6 +31,7 @@ export function ComprendreMot({ mot, oreille, choix, onFini }: { mot: string; or
       options={choix.map((c) => ({ id: c, vue: c }))}
       bon={m.fr}
       apres={<p className="retour-modele"><b className="hv">{mot}</b> : {m.fr}</p>}
+      pasEcoute={oreille ? pasEcoute : undefined}
       onFini={onFini}
     />
   )
@@ -81,9 +82,9 @@ export function QuestionChoix({ lecon, onFini }: { lecon: string; onFini: Fini }
   )
 }
 
-export function Dictee({ lecon, i, onFini }: { lecon: string; i: number; onFini: Fini }) {
+export function Dictee({ lecon, i, pasEcoute, onFini }: { lecon: string; i: number; pasEcoute?: () => void; onFini: Fini }) {
   const r = LECON_PAR_ID[lecon].scene[i]
-  return <Saisie titre="Écris ce que tu entends" consigne={null} son={r.hv} reponse={modele(r.hv)} onFini={onFini} />
+  return <Saisie titre="Écris ce que tu entends" consigne={null} son={r.hv} reponse={modele(r.hv)} pasEcoute={pasEcoute} onFini={onFini} />
 }
 
 export function TraduireMot({ mot, onFini }: { mot: string; onFini: Fini }) {

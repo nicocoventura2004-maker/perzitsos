@@ -7,7 +7,7 @@ import { aUnSon, fichierAudio, textesAudio } from '../lib/audio'
 import { formesLecon } from '../lib/formes'
 import { juger, modele } from '../lib/juger'
 import { migrate } from '../lib/migrate'
-import { avancer, commencer, estQuestion, etapes, lire, REPRISES, terminer, valable } from '../lib/parcours'
+import { avancer, commencer, estQuestion, etapes, lire, REPRISES, sansDictee, terminer, valable } from '../lib/parcours'
 import { joursFaits, moisCalendrier, premierMois, record, serieAMontrer } from '../lib/serie'
 import { aRevoir, choixSens, entrainement, ouverte, prochaineLecon, question, Rating, reviser } from '../lib/srs'
 import { CHOIX_DEFAUT } from '../lib/store'
@@ -70,6 +70,26 @@ describe('parcours', () => {
     }
     expect(prochaineLecon(getState())).toBeNull()
     expect(Object.keys(getState().appris)).toHaveLength(MOTS.length)
+  })
+  it('« Je ne peux pas écouter maintenant » enlève la dictée en cours et les suivantes, sans erreur', () => {
+    const l = LECONS.find((x) => etapes(x, false).some((e) => e.startsWith('dictee')))!
+    const ici = () => getState().cours!
+    const type = () => lire(ici().etapes[ici().faites]).type
+    commencer(l.id)
+    while (type() !== 'dictee') avancer(estQuestion(type()) ? true : undefined)
+    avancer(false) // dictée ratée : elle est reposée plus loin
+    while (type() !== 'dictee') avancer(estQuestion(type()) ? true : undefined)
+    const avant = ici()
+    expect(avant.etapes.slice(avant.faites).filter((e) => e.startsWith('dictee'))).toHaveLength(1)
+    const jour = getState().days[dayKey()]
+    sansDictee()
+    const c = ici()
+    expect(c.faites).toBe(avant.faites)
+    expect(c.etapes.slice(c.faites).some((e) => e.startsWith('dictee'))).toBe(false)
+    expect(c.etapes.slice(0, c.faites)).toEqual(avant.etapes.slice(0, avant.faites))
+    expect(getState().days[dayKey()]).toEqual(jour)
+    while (ici().faites < ici().etapes.length) avancer(estQuestion(type()) ? true : undefined)
+    expect(terminer()).toBeTruthy()
   })
   it('une erreur revient à la fin, trois fois au plus, puis la leçon finit quand même', () => {
     const b = finir(LECONS[3].id, () => false)!

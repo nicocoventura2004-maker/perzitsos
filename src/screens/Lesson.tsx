@@ -11,7 +11,7 @@ import { Dictee, EcrireMot, QuestionChoix, QuestionForme, QuestionPhrase, Tradui
 import { logAction, setPage, setWhere } from '../lib/feedback'
 import { preparerSons } from '../lib/fete'
 import { formesLecon } from '../lib/formes'
-import { avancer, commencer, lire, REPRISES, terminer } from '../lib/parcours'
+import { avancer, commencer, lire, REPRISES, sansDictee, terminer } from '../lib/parcours'
 import { autoSpeak, speakAll, stopSpeaking } from '../lib/speech'
 import { useAppState } from '../lib/store'
 import { Fin } from './Fin'
@@ -225,6 +225,12 @@ export function Lesson({ id, onFermer }: { id: string; onFermer: () => void }) {
   if (!c || !e) return null
   const cle = `${c.faites}:${brut}`
   const passer = () => suite()
+  const pasEcoute = () => {
+    logAction('je ne peux pas écouter')
+    sansDictee()
+    const b = terminer()
+    if (b) setBilan(b)
+  }
 
   return (
     <div className="plein">
@@ -240,7 +246,7 @@ export function Lesson({ id, onFermer }: { id: string; onFermer: () => void }) {
         {e.type === 'forme' && forme && <QuestionForme forme={forme} onFini={fini} />}
         {e.type === 'phrase' && <QuestionPhrase lecon={id} i={Number(e.arg)} onFini={fini} />}
         {e.type === 'choix' && <QuestionChoix lecon={id} onFini={fini} />}
-        {e.type === 'dictee' && <Dictee lecon={id} i={Number(e.arg)} onFini={fini} />}
+        {e.type === 'dictee' && <Dictee lecon={id} i={Number(e.arg)} pasEcoute={pasEcoute} onFini={fini} />}
         {e.type === 'traduire' && <TraduirePhrase lecon={id} i={Number(e.arg)} onFini={fini} />}
       </div>
       </Reprise.Provider>

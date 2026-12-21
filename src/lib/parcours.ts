@@ -126,6 +126,14 @@ export function avancer(juste?: boolean, ms = 0): 'ok' | 'rate' {
 }
 
 /** Fin de leçon : elle est notée faite, ses mots passent en révision. Renvoie le bilan. */
+/** « Je ne peux pas écouter maintenant » : enlève la dictée en cours et celles qui restent dans la leçon, sans les compter. */
+export function sansDictee() {
+  const c = getState().cours
+  if (!c) return
+  const etapesSuite = [...c.etapes.slice(0, c.faites), ...c.etapes.slice(c.faites).filter((x) => lire(x).type !== 'dictee')]
+  setState((s) => ({ ...s, cours: s.cours && { ...s.cours, etapes: etapesSuite } }))
+}
+
 export function terminer(): { lecon: string; good: number; asked: number; ms: number } | null {
   const c = getState().cours
   if (!c || c.faites < c.etapes.length) return null

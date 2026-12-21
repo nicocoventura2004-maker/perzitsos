@@ -5,7 +5,7 @@ import { SilentButton } from '../components/SilentButton'
 import { Barre } from '../components/ui'
 import { Reprise, type Fini } from '../exercises/Exercices'
 import { ComprendreMot, EcrireMot, QuestionForme, QuestionPhrase, TraduireMot, TraduirePhrase } from '../exercises/Questions'
-import { setPage, setWhere } from '../lib/feedback'
+import { logAction, setPage, setWhere } from '../lib/feedback'
 import { preparerSons } from '../lib/fete'
 import { REPRISES } from '../lib/parcours'
 import { stopSpeaking } from '../lib/speech'
@@ -25,6 +25,8 @@ export function Revision({ libre, onFermer }: { libre: boolean; onFermer: () => 
     return (libre ? entrainement(s, cartesEntrainement(choix.minutes), Math.random, choix) : aRevoir(s, Date.now(), choix)).map((k) => ({ q: question(k, s, Math.random, choix), bis: 0 }))
   })
   const [i, setI] = useState(0)
+  // « Je ne peux pas écouter maintenant » : les cartes d'écoute deviennent des cartes de lecture jusqu'à la fin de la séance
+  const [sansEcoute, setSansEcoute] = useState(false)
   const [bonnes, setBonnes] = useState(0)
   const [premieres, setPremieres] = useState(0)
   const debut = useRef(Date.now())
@@ -72,7 +74,7 @@ export function Revision({ libre, onFermer }: { libre: boolean; onFermer: () => 
       <Reprise.Provider value={e.bis < REPRISES}>
         <div className="etape" key={i}>
           {q.type === 'ecrire' && <EcrireMot mot={q.mot} onFini={fini} />}
-          {q.type === 'comprendre' && <ComprendreMot mot={q.mot} oreille={q.oreille} choix={q.choix} onFini={fini} />}
+          {q.type === 'comprendre' && <ComprendreMot mot={q.mot} oreille={q.oreille && !sansEcoute} choix={q.choix} pasEcoute={() => { logAction('je ne peux pas écouter'); setSansEcoute(true) }} onFini={fini} />}
           {q.type === 'forme' && <QuestionForme forme={q.forme} onFini={fini} />}
           {q.type === 'phrase' && <QuestionPhrase lecon={q.lecon} i={q.i} onFini={fini} />}
           {q.type === 'francais' && <TraduireMot mot={q.mot} onFini={fini} />}

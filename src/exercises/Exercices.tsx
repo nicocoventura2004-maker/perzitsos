@@ -6,7 +6,7 @@ import { MOTS, MOT_PAR_ID } from '../data/lecons'
 import { addFeedback, noteState } from '../lib/feedback'
 import type { JugementFr } from '../lib/francais'
 import { doubler, indices, juger, normaliser, type Jugement, type Verdict } from '../lib/juger'
-import { autoSpeak } from '../lib/speech'
+import { autoSpeak, stopSpeaking } from '../lib/speech'
 
 export type Fini = (verdict: Verdict, aide: boolean) => void
 
@@ -27,7 +27,7 @@ function autreMot(tape: string, cible: string | undefined): string | null {
   return m && c && m.id !== c.id && sens(m.fr).some((s) => sens(c.fr).includes(s)) ? m.id : null
 }
 
-export function Saisie({ titre, consigne, reponse, mot, indice = false, son, onFini }: {
+export function Saisie({ titre, consigne, reponse, mot, indice = false, son, pasEcoute, onFini }: {
   titre: string
   consigne: ReactNode
   /** au format de juger.ts */
@@ -38,6 +38,8 @@ export function Saisie({ titre, consigne, reponse, mot, indice = false, son, onF
   indice?: boolean
   /** dictée : texte à écouter */
   son?: string
+  /** bouton « Je ne peux pas écouter maintenant » */
+  pasEcoute?: () => void
   onFini: Fini
 }) {
   const [texte, setTexte] = useState('')
@@ -125,6 +127,7 @@ export function Saisie({ titre, consigne, reponse, mot, indice = false, son, onF
               <button type="submit" className="btn principal" onPointerDown={(e) => e.preventDefault()} disabled={!texte.trim()}>Vérifier</button>
             </div>
             <button type="button" className="lien" onPointerDown={(e) => e.preventDefault()} onClick={() => { const r = juger('', reponse); setJ(r); champ.current?.blur(); autoSpeak(r.modele) }}>Je ne sais pas</button>
+            {pasEcoute && <PasEcoute onClick={pasEcoute} />}
           </>
         )}
       </form>
@@ -159,10 +162,17 @@ function Retour({ j, vide, onSuite, onFrappe }: { j: Jugement; vide: boolean; on
   )
 }
 
-export function Choix({ titre, consigne, son, options, bon, apres, onFini }: {
+/** Comme sur Duolingo : passe l'exercice d'écoute, sans erreur, et les suivants jusqu'à la fin de la séance. */
+function PasEcoute({ onClick }: { onClick: () => void }) {
+  return <button type="button" className="lien" onPointerDown={(e) => e.preventDefault()} onClick={() => { stopSpeaking(); onClick() }}>Je ne peux pas écouter maintenant</button>
+}
+
+export function Choix({ titre, consigne, son, options, bon, apres, pasEcoute, onFini }: {
   titre: string
   consigne: ReactNode
   son?: string
+  /** bouton « Je ne peux pas écouter maintenant » */
+  pasEcoute?: () => void
   options: { id: string; vue: ReactNode }[]
   bon: string
   /** montré après la réponse */
@@ -191,6 +201,7 @@ export function Choix({ titre, consigne, son, options, bon, apres, onFini }: {
           </button>
         ))}
       </div>
+      {!pris && pasEcoute && <PasEcoute onClick={pasEcoute} />}
       {pris && (
         <div className={`retour ${juste ? 'juste' : 'faux'}`} role="status">
           <div className="retour-tete"><b>{juste ? 'Bien !' : 'Pas tout à fait'}</b></div>
